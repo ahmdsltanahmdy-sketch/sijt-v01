@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>سامانه هوشمند قضایی ISF | نسخه پرچم‌دار v5.0 Enterprise</title>
+    <title>سامانه هوشمند قضایی SIJ | نسخه پرچم‌دار v5.0 Enterprise</title>
 
     <!-- متاتگ‌های تلگرام مینی‌اپ، PWA و بهینه‌سازی ویوپورت -->
     <meta name="theme-color" content="#060913">
@@ -941,7 +941,7 @@
                         <i class="fa-solid fa-scale-balanced text-lg"></i>
                     </div>
                     <div>
-                        <h2 class="text-sm font-black text-slate-800 dark:text-white m-0">سامانه قضایی ISF</h2>
+                        <h2 class="text-sm font-black text-slate-800 dark:text-white m-0">سامانه قضایی SIJ</h2>
                         <span class="text-xs text-amber-600 dark:text-amber-500 font-bold block">دستیار تخصصی دادرسی</span>
                     </div>
                 </div>
@@ -2139,7 +2139,7 @@
                         <div id="chatMessagesContainer" class="ultra-glass rounded-3xl p-3.5 h-80 overflow-y-auto space-y-2.5 selectable-text text-xs leading-relaxed border border-black/5 dark:border-white/10 shadow-inner">
                             <div class="chat-msg-bubble flex justify-start">
                                 <div class="bg-white dark:bg-slate-800 border border-black/5 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-2xl rounded-bl-none p-3.5 max-w-[90%] shadow-sm leading-relaxed">
-                                    سلام! من دستیار هوشمند حقوقی سامانه قضایی ISF هستم. شرح موضوع، ماده قانونی مدنظر، یا سوال پیرامون صلاحیت مراجع دادرسی را مطرح فرمایید تا بررسی دقیق انجام دهم.
+                                    سلام! من دستیار هوشمند حقوقی سامانه قضایی SIJ هستم. شرح موضوع، ماده قانونی مدنظر، یا سوال پیرامون صلاحیت مراجع دادرسی را مطرح فرمایید تا بررسی دقیق انجام دهم.
                                 </div>
                             </div>
                         </div>
@@ -2559,7 +2559,7 @@
                 <i id="onboardIcon" class="fa-solid fa-scale-balanced"></i>
             </div>
             <div class="space-y-1.5">
-                <h3 id="onboardTitle" class="text-sm font-black text-slate-900 dark:text-white m-0">خوش آمدید به سامانه هوشمند قضایی ISF</h3>
+                <h3 id="onboardTitle" class="text-sm font-black text-slate-900 dark:text-white m-0">خوش آمدید به سامانه هوشمند قضایی SIJ</h3>
                 <p id="onboardDesc" class="text-xs leading-loose text-slate-600 dark:text-slate-300 m-0">
                     دستیار جامع محاسبات دادرسی، بانک قوانین ۱۴۰۵، هوش مصنوعی تحلیل پرونده و کارتابل شخصی وکلا و شهروندان.
                 </p>
@@ -2590,7 +2590,7 @@
                 </button>
             </div>
             <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 m-0">
-                با اشتراک‌گذاری لینک اختصاصی زیر، همکاران خود را به سامانه هوشمند قضایی ISF دعوت کنید. تعداد دعوت‌های موفق شما در سرور ثبت می‌شود:
+                با اشتراک‌گذاری لینک اختصاصی زیر، همکاران خود را به سامانه هوشمند قضایی SIJ دعوت کنید. تعداد دعوت‌های موفق شما در سرور ثبت می‌شود:
             </p>
             <div class="sub-box flex items-center justify-between text-xs font-bold">
                 <span>تعداد همکاران دعوت‌شده توسط شما:</span>
@@ -2682,10 +2682,10 @@
 
         function getPersistentUserId() {
             if (tg?.initDataUnsafe?.user?.id) return String(tg.initDataUnsafe.user.id);
-            let savedGuestId = localStorage.getItem('isf_guest_uid');
+            let savedGuestId = localStorage.getItem('SIJ_guest_uid');
             if (!savedGuestId) {
                 savedGuestId = 'guest_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 10000);
-                try { localStorage.setItem('isf_guest_uid', savedGuestId); } catch (e) {}
+                try { localStorage.setItem('SIJ_guest_uid', savedGuestId); } catch (e) {}
             }
             return savedGuestId;
         }
@@ -3037,7 +3037,7 @@
 
             if (!viewedStories.includes(story.id)) {
                 viewedStories.push(story.id);
-                await AppStorage.set('isf_viewed_stories', viewedStories);
+                await AppStorage.set('SIJ_viewed_stories', viewedStories);
                 renderStoriesBar();
             }
 
@@ -3120,7 +3120,7 @@
         let currentOnboardStep = 0;
 
         window.openOnboardingModal = function(manual = false) {
-            if (!manual && localStorage.getItem('isf_onboarding_done') === '1') return;
+            if (!manual && localStorage.getItem('SIJ_onboarding_done') === '1') return;
             currentOnboardStep = 0;
             renderOnboardingStep();
             document.getElementById('onboardingModal')?.classList.remove('hidden');
@@ -3154,7 +3154,7 @@
 
         window.closeOnboardingModal = function() {
             document.getElementById('onboardingModal')?.classList.add('hidden');
-            try { localStorage.setItem('isf_onboarding_done', '1'); } catch (e) {}
+            try { localStorage.setItem('SIJ_onboarding_done', '1'); } catch (e) {}
         };
 
         // سیستم دعوت از دوستان (Referral)
@@ -3163,7 +3163,7 @@
             const input = document.getElementById('referralLinkInput');
             if (input) input.value = refLink;
 
-            const savedCount = parseInt(localStorage.getItem('isf_ref_count') || '0');
+            const savedCount = parseInt(localStorage.getItem('SIJ_ref_count') || '0');
             const countEl = document.getElementById('userReferralCount');
             if (countEl) countEl.innerText = `${savedCount.toLocaleString('fa-IR')} نفر`;
 
@@ -3185,7 +3185,7 @@
 
         window.shareReferralTelegram = function() {
             const val = document.getElementById('referralLinkInput')?.value || '';
-            const text = 'سامانه هوشمند قضایی ISF (محاسبات دادرسی، مهریه، دیات ۱۴۰۵، بانک قوانین و هوش مصنوعی حقوقی) را از طریق لینک زیر باز کنید:';
+            const text = 'سامانه هوشمند قضایی SIJ (محاسبات دادرسی، مهریه، دیات ۱۴۰۵، بانک قوانین و هوش مصنوعی حقوقی) را از طریق لینک زیر باز کنید:';
             const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(val)}&text=${encodeURIComponent(text)}`;
             if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
             else window.open(shareUrl, '_blank');
@@ -3195,7 +3195,7 @@
             if (!startParam || !startParam.startsWith('ref_')) return;
             const referrerId = startParam.replace('ref_', '').trim();
             if (!referrerId || referrerId === userId) return;
-            if (localStorage.getItem('isf_ref_registered') === '1') return;
+            if (localStorage.getItem('SIJ_ref_registered') === '1') return;
 
             try {
                 await fetch(API_URL, {
@@ -3209,7 +3209,7 @@
                         newUserName: userName
                     })
                 });
-                localStorage.setItem('isf_ref_registered', '1');
+                localStorage.setItem('SIJ_ref_registered', '1');
             } catch (e) {}
         }
 
@@ -3224,7 +3224,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     if (typeof data.count === 'number') {
-                        localStorage.setItem('isf_ref_count', String(data.count));
+                        localStorage.setItem('SIJ_ref_count', String(data.count));
                         const countEl = document.getElementById('userReferralCount');
                         if (countEl) countEl.innerText = `${data.count.toLocaleString('fa-IR')} نفر`;
                     }
@@ -3311,7 +3311,7 @@
                 time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
             });
             recentCalculations = recentCalculations.slice(0, 5);
-            await AppStorage.set('isf_recent_calcs', recentCalculations);
+            await AppStorage.set('SIJ_recent_calcs', recentCalculations);
             renderRecentCalculations();
         }
 
@@ -3346,7 +3346,7 @@
 
         window.clearRecentCalculations = async function() {
             recentCalculations = [];
-            await AppStorage.set('isf_recent_calcs', []);
+            await AppStorage.set('SIJ_recent_calcs', []);
             renderRecentCalculations();
         };
 
@@ -3451,7 +3451,7 @@
                         <p class="text-slate-600 dark:text-slate-300 m-0 leading-relaxed pt-1 border-t border-black/5 dark:border-white/5 relative z-10">${escapeHTML(details)}</p>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>کد استناد: ISF-JUR-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>کد استناد: SIJ-JUR-${Date.now().toString(36).toUpperCase()}</span>
                             <span>مطابق قانون شوراها ۱۴۰۲</span>
                         </div>
                     </div>
@@ -3513,7 +3513,7 @@
                         <p class="text-slate-600 dark:text-slate-300 text-xs m-0 leading-relaxed pt-1 relative z-10">${escapeHTML(details)}</p>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>کد وصول: ISF-EXE-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>کد وصول: SIJ-EXE-${Date.now().toString(36).toUpperCase()}</span>
                             <span>اجرای احکام مدنی دادگستری</span>
                         </div>
                     </div>
@@ -3568,7 +3568,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه سند: ISF-522-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه سند: SIJ-522-${Date.now().toString(36).toUpperCase()}</span>
                             <span>استناد رسمی بانک مرکزی</span>
                         </div>
                     </div>
@@ -3629,7 +3629,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه تمبر: ISF-FEE-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه تمبر: SIJ-FEE-${Date.now().toString(36).toUpperCase()}</span>
                             <span>قانون وصول درآمدهای دولت</span>
                         </div>
                     </div>
@@ -3681,7 +3681,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>کد گواهی: ISF-PRE-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>کد گواهی: SIJ-PRE-${Date.now().toString(36).toUpperCase()}</span>
                             <span>مصوب مجلس شورای اسلامی</span>
                         </div>
                     </div>
@@ -3734,7 +3734,7 @@
                             </div>
                             <div class="perforated-line"></div>
                             <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                                <span>شناسه ثبتی: ISF-MHR-${Date.now().toString(36).toUpperCase()}</span>
+                                <span>شناسه ثبتی: SIJ-MHR-${Date.now().toString(36).toUpperCase()}</span>
                                 <span>آیین‌نامه اجرایی قوه قضائیه</span>
                             </div>
                         </div>
@@ -3769,7 +3769,7 @@
                             </div>
                             <div class="perforated-line"></div>
                             <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                                <span>شناسه سند: ISF-COIN-${Date.now().toString(36).toUpperCase()}</span>
+                                <span>شناسه سند: SIJ-COIN-${Date.now().toString(36).toUpperCase()}</span>
                                 <span>نرخ رسمی اتحادیه طلا</span>
                             </div>
                         </div>
@@ -3825,7 +3825,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST-${Date.now().toString(36).toUpperCase()}</span>
                             <span>امور حسبی دادگاه صلح</span>
                         </div>
                     </div>
@@ -3846,7 +3846,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST-${Date.now().toString(36).toUpperCase()}</span>
                             <span>قانون مدنی</span>
                         </div>
                     </div>
@@ -3867,7 +3867,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST-${Date.now().toString(36).toUpperCase()}</span>
                             <span>قانون مدنی</span>
                         </div>
                     </div>
@@ -3888,7 +3888,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST2-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST2-${Date.now().toString(36).toUpperCase()}</span>
                             <span>طبقه دوم وراث</span>
                         </div>
                     </div>
@@ -3908,7 +3908,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST2M-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST2M-${Date.now().toString(36).toUpperCase()}</span>
                             <span>برابری ذکور و اناث در کلاله امی</span>
                         </div>
                     </div>
@@ -3929,7 +3929,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST3-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST3-${Date.now().toString(36).toUpperCase()}</span>
                             <span>طبقه سوم وراث</span>
                         </div>
                     </div>
@@ -3950,7 +3950,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-EST-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-EST-${Date.now().toString(36).toUpperCase()}</span>
                             <span>مطابق قانون مدنی</span>
                         </div>
                     </div>
@@ -4065,7 +4065,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه: ISF-DIYA-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه: SIJ-DIYA-${Date.now().toString(36).toUpperCase()}</span>
                             <span>دیه کامل ۱۴۰۵: ۲.۱ میلیارد تومان</span>
                         </div>
                     </div>
@@ -4120,7 +4120,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>کد وکالت: ISF-BAR-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>کد وکالت: SIJ-BAR-${Date.now().toString(36).toUpperCase()}</span>
                             <span>آیین‌نامه تعرفه قوه قضائیه</span>
                         </div>
                     </div>
@@ -4164,7 +4164,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه ارزیابی: ISF-EXP-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه ارزیابی: SIJ-EXP-${Date.now().toString(36).toUpperCase()}</span>
                             <span>مصوب قوه قضائیه</span>
                         </div>
                     </div>
@@ -4213,7 +4213,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه خسارت: ISF-CAR-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه خسارت: SIJ-CAR-${Date.now().toString(36).toUpperCase()}</span>
                             <span>دادگاه صلح امور تصادفات</span>
                         </div>
                     </div>
@@ -4289,7 +4289,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>کد اخطاریه: ISF-NOT-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>کد اخطاریه: SIJ-NOT-${Date.now().toString(36).toUpperCase()}</span>
                             <span>مواد ۴۴۴ و ۴۴۵ ق.آ.د.م</span>
                         </div>
                     </div>
@@ -4369,7 +4369,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه اعسار: ISF-INS-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه اعسار: SIJ-INS-${Date.now().toString(36).toUpperCase()}</span>
                             <span>دادگاه خانواده صالحه</span>
                         </div>
                     </div>
@@ -4421,7 +4421,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه قبض: ISF-NOTARY-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه قبض: SIJ-NOTARY-${Date.now().toString(36).toUpperCase()}</span>
                             <span>تعرفه سازمان ثبت</span>
                         </div>
                     </div>
@@ -4447,13 +4447,13 @@
                     ev: document.getElementById('adliranEvidences')?.value || '',
                     body: document.getElementById('adliranBody')?.value || ''
                 };
-                localStorage.setItem('isf_draft_adliran', JSON.stringify(draft));
+                localStorage.setItem('SIJ_draft_adliran', JSON.stringify(draft));
             } catch (e) {}
         };
 
         function loadAdliranDraft() {
             try {
-                const raw = localStorage.getItem('isf_draft_adliran');
+                const raw = localStorage.getItem('SIJ_draft_adliran');
                 if (!raw) return;
                 const d = JSON.parse(raw);
                 if (d.subj) document.getElementById('adliranSubject').value = d.subj;
@@ -4605,13 +4605,13 @@
                     arb: document.getElementById('arbitrationClauseCheck')?.checked,
                     waive: document.getElementById('waiveAllOptionsCheck')?.checked
                 };
-                localStorage.setItem('isf_draft_contract', JSON.stringify(draft));
+                localStorage.setItem('SIJ_draft_contract', JSON.stringify(draft));
             } catch (e) {}
         };
 
         function loadContractDraft() {
             try {
-                const raw = localStorage.getItem('isf_draft_contract');
+                const raw = localStorage.getItem('SIJ_draft_contract');
                 if (!raw) return;
                 const d = JSON.parse(raw);
                 if (d.type) document.getElementById('contractType').value = d.type;
@@ -4631,7 +4631,7 @@
         }
 
         window.clearDraft = function(type) {
-            try { localStorage.removeItem('isf_draft_' + type); } catch (e) {}
+            try { localStorage.removeItem('SIJ_draft_' + type); } catch (e) {}
         };
 
         window.generateSmartContract = function() {
@@ -4708,7 +4708,7 @@
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF('p', 'mm', 'a4');
                 pdf.addImage(imgData, 'PNG', 0, 0, 210, (canvas.height * 210) / canvas.width);
-                pdf.save(`isf-contract-${Date.now()}.pdf`);
+                pdf.save(`SIJ-contract-${Date.now()}.pdf`);
                 container.remove();
                 window.showToast('فایل PDF قرارداد دانلود شد', 'success');
             } catch (err) {
@@ -4753,7 +4753,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه مالیاتی: ISF-CARTAX-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه مالیاتی: SIJ-CARTAX-${Date.now().toString(36).toUpperCase()}</span>
                             <span>پرداخت پیش از تعویض پلاک</span>
                         </div>
                     </div>
@@ -4801,7 +4801,7 @@
                         </div>
                         <div class="perforated-line"></div>
                         <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 pt-1 relative z-10">
-                            <span>شناسه استعلام: ISF-PRPTAX-${Date.now().toString(36).toUpperCase()}</span>
+                            <span>شناسه استعلام: SIJ-PRPTAX-${Date.now().toString(36).toUpperCase()}</span>
                             <span>قانون مالیات‌های مستقیم</span>
                         </div>
                     </div>
@@ -4816,7 +4816,7 @@
         function initIndexedDB() {
             return new Promise((resolve) => {
                 if (!window.indexedDB) return resolve(null);
-                const req = indexedDB.open('ISF_Enterprise_DB_v5', 8);
+                const req = indexedDB.open('SIJ_Enterprise_DB_v5', 8);
                 req.onupgradeneeded = (e) => {
                     const db = e.target.result;
                     if (!db.objectStoreNames.contains('store')) db.createObjectStore('store');
@@ -5535,7 +5535,7 @@
 
             window.showToast('در حال آماده‌سازی فایل PDF کارتابل...', 'info');
             try {
-                let full = "کارتابل یادداشت‌های پرونده سامانه قضایی ISF\n\n";
+                let full = "کارتابل یادداشت‌های پرونده سامانه قضایی SIJ\n\n";
                 personalNotes.forEach((n, i) => {
                     full += `${i + 1}. ${n.title} (${n.date})\n${n.text}\n----------------------\n`;
                 });
@@ -5564,7 +5564,7 @@
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF('p', 'mm', 'a4');
                 pdf.addImage(imgData, 'PNG', 0, 0, 210, (canvas.height * 210) / canvas.width);
-                pdf.save(`isf-case-notes-${Date.now()}.pdf`);
+                pdf.save(`SIJ-case-notes-${Date.now()}.pdf`);
                 container.remove();
                 window.showToast('فایل PDF یادداشت‌ها دانلود شد', 'success');
             } catch (err) {
@@ -5574,7 +5574,7 @@
 
         window.shareNotesTelegram = function() {
             if (personalNotes.length === 0) return;
-            let full = "گزارش یادداشت‌های پرونده ISF:\n\n";
+            let full = "گزارش یادداشت‌های پرونده SIJ:\n\n";
             personalNotes.forEach(n => {
                 full += `📌 ${n.title}\n${n.text.substring(0, 150)}...\n\n`;
             });
@@ -6413,7 +6413,7 @@
                 <div style="background:#060913; color:#ffffff; padding:28px; border-radius:28px; border:2px solid #eab308; font-family:'Vazirmatn FD',sans-serif; direction:rtl; text-align:right; position:relative; overflow:hidden;">
                     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.15); padding-bottom:14px; margin-bottom:16px;">
                         <div>
-                            <span style="font-weight:900; font-size:15px; color:#eab308; display:block;">سامانه هوشمند قضایی ISF</span>
+                            <span style="font-weight:900; font-size:15px; color:#eab308; display:block;">سامانه هوشمند قضایی SIJ</span>
                             <span style="font-size:11px; color:#94a3b8;">گواهی رسمی و استناد محاسبات دادرسی</span>
                         </div>
                         <div style="width:44px; height:44px; border:1px solid #eab308; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#eab308; font-size:20px;">
@@ -6425,7 +6425,7 @@
 
                     <div style="margin-top:18px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.2); display:flex; justify-content:space-between; align-items:center;">
                         <div style="font-size:10px; color:#64748b; line-height:1.6;">
-                            شناسه اعتبارسنجی: ISF-${Date.now().toString(36).toUpperCase()}<br>
+                            شناسه اعتبارسنجی: SIJ-${Date.now().toString(36).toUpperCase()}<br>
                             استناد رسمی مطابق بخشنامه‌ها و قوانین مصوب دادگستری
                         </div>
                     </div>
@@ -6437,7 +6437,7 @@
                 await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
                 const canvas = await html2canvas(shareBox, { scale: 2, backgroundColor: null });
                 const link = document.createElement('a');
-                link.download = `isf-calc-${Date.now()}.png`;
+                link.download = `SIJ-calc-${Date.now()}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
                 window.showToast('کارت تصویری با موفقیت ذخیره شد', 'success');
@@ -6548,7 +6548,7 @@
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `isf-backup-${Date.now()}.json`;
+            link.download = `SIJ-backup-${Date.now()}.json`;
             link.click();
             window.showToast('فایل پشتیبان دانلود شد', 'success');
         };
@@ -6569,8 +6569,8 @@
                     await AppStorage.set('sijt_bookmarks', bookmarks);
                     await AppStorage.set('sijt_law_bookmarks', lawBookmarks);
                     await AppStorage.set('sijt_personal_notes', personalNotes);
-                    await AppStorage.set('isf_recent_calcs', recentCalculations);
-                    await AppStorage.set('isf_viewed_stories', viewedStories);
+                    await AppStorage.set('SIJ_recent_calcs', recentCalculations);
+                    await AppStorage.set('SIJ_viewed_stories', viewedStories);
 
                     renderAll(true);
                     renderRecentCalculations();
@@ -6712,10 +6712,10 @@
                 const savedLawBmk = await AppStorage.get('sijt_law_bookmarks');
                 if (savedLawBmk) lawBookmarks = savedLawBmk;
 
-                const savedStories = await AppStorage.get('isf_viewed_stories');
+                const savedStories = await AppStorage.get('SIJ_viewed_stories');
                 if (Array.isArray(savedStories)) viewedStories = savedStories;
 
-                const savedRecents = await AppStorage.get('isf_recent_calcs');
+                const savedRecents = await AppStorage.get('SIJ_recent_calcs');
                 if (Array.isArray(savedRecents)) recentCalculations = savedRecents;
 
                 const cached = await AppStorage.get('sijt_cache');
