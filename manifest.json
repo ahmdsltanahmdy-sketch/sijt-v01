@@ -1,0 +1,23 @@
+{
+  "name": "سامانه هوشمند قضایی ISF",
+  "short_name": "قضایی ISF",
+  "description": "دستیار تخصصی دادرسی، محاسبات حقوقی، بانک قوانین ۱۴۰۵ و هوش مصنوعی",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "dir": "rtl",
+  "lang": "fa-IR",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/ahmdsltanahmdy-sketch/sijt-v01/main/01.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/ahmdsltanahmdy-sketch/sijt-v01/main/01.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
