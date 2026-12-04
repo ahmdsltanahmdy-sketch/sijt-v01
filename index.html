@@ -3157,9 +3157,9 @@
             try { localStorage.setItem('SIJ_onboarding_done', '1'); } catch (e) {}
         };
 
-        // سیستم دعوت از دوستان (Referral)
+// سیستم دعوت از دوستان (Referral)
         window.openReferralModal = function() {
-            const refLink = `https://t.me/${BOT_USERNAME}?startapp=ref_${userId}`;
+            const refLink = `https://t.me/${BOT_USERNAME}/sij?startapp=ref_${userId}`;
             const input = document.getElementById('referralLinkInput');
             if (input) input.value = refLink;
 
