@@ -29,7 +29,29 @@
 
     <!-- آیکون‌های رسمی FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+<script>
+(async function () {
+  const API = 'https://script.google.com/macros/s/AKfycbyrMOSKpL5rwv5C9okpDQvbKE07-1JFP2ZE5xt7Xt4Y9sSvIUwbXZWU6ssTbBgQRgSZ/exec';
+  try {
+    const r = await fetch(API + (API.includes('?') ? '&' : '?') + 'action=bootstrap&t=' + Date.now(), { cache: 'no-store' });
+    const d = await r.json();
+    const list = Array.isArray(d?.settings) ? d.settings : [];
+    const ts = String(
+      list.find(x => x.key === 'force_refresh_ts')?.value
+      ?? d?.settings?.force_refresh_ts
+      ?? '0'
+    );
+    const prev = localStorage.getItem('sij_force_refresh_ts') || '0';
+    if (ts !== '0' && ts !== prev) {
+      localStorage.clear();
+      localStorage.setItem('sij_force_refresh_ts', ts);
+      location.reload();
+    } else if (ts !== '0' && prev === '0') {
+      localStorage.setItem('sij_force_refresh_ts', ts);
+    }
+  } catch (_) {}
+})();
+</script>
     <!-- اسکریپت رسمی تلگرام وب‌اپ -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
