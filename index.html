@@ -542,6 +542,51 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* استایل‌های آکاردئون و سنجاق ابزارهای محاسباتی */
+        .tool-card-header {
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .tool-card-header:hover {
+            opacity: 0.92;
+        }
+        .tool-card-body {
+            transition: all 0.25s ease-out;
+        }
+        .tool-card.collapsed .tool-card-body {
+            display: none;
+        }
+        .tool-card.collapsed .tool-chevron {
+            transform: rotate(-90deg);
+        }
+        .tool-chevron {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tool-card.pinned-tool {
+            order: -1;
+            border-color: rgba(234, 179, 8, 0.45) !important;
+            box-shadow: 0 12px 32px -10px rgba(234, 179, 8, 0.18);
+        }
+        .quick-chip {
+            padding: 3px 8px;
+            border-radius: 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(234, 179, 8, 0.12);
+            color: #d97706;
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        html.dark .quick-chip {
+            color: #fbbf24;
+            background: rgba(234, 179, 8, 0.14);
+        }
+        .quick-chip:hover {
+            background: rgba(234, 179, 8, 0.28);
+            transform: translateY(-1px);
+        }
+
         /* داک شناور کپسولی موبایل - کاملاً تمیز، کلپ‌شده و بدون نقطه سرریز در لبه‌ها */
         .floating-nav {
             position: fixed;
@@ -794,14 +839,27 @@
 </head>
 <body class="bg-[#f4f6fa] dark:bg-[#050811] text-slate-800 dark:text-slate-100 min-h-screen">
 
-    <!-- ۱. اسپلش‌اسکرین سینمایی با حذف هماهنگ و بدون پرش بصری -->
+    <!-- ۱. اسپلش‌اسکرین سینمایی با نشان‌واره اختصاصی SIJ -->
     <div id="splashScreen" class="fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#050811] text-white transition-opacity duration-300 pointer-events-auto">
         <div class="relative flex flex-col items-center space-y-5">
             <div class="relative">
                 <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-rose-700/40 via-amber-500/30 to-cyan-500/20 blur-xl animate-pulse"></div>
-                <div class="relative w-24 h-24 rounded-3xl p-1 bg-gradient-to-tr from-rose-700 via-amber-500 to-rose-900 shadow-2xl">
-                    <div class="w-full h-full rounded-[22px] bg-[#090f1e] flex items-center justify-center border border-white/20">
-                        <i class="fa-solid fa-scale-balanced text-4xl text-amber-500 drop-shadow-[0_0_12px_rgba(234,179,8,0.5)]"></i>
+                <div class="relative w-24 h-24 rounded-3xl p-[2px] bg-gradient-to-tr from-rose-700 via-amber-400 to-rose-900 shadow-2xl">
+                    <div class="w-full h-full rounded-[22px] bg-[#070c18] flex items-center justify-center border border-white/15">
+                        <!-- نشان‌واره اختصاصی SVG سامانه قضایی SIJ -->
+                        <svg viewBox="0 0 64 64" class="w-14 h-14 drop-shadow-[0_0_12px_rgba(234,179,8,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="sijSplashGold" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="50%" stop-color="#eab308"/>
+                                    <stop offset="100%" stop-color="#f43f5e"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M32 6L52 14V30C52 43.5 43.4 53.8 32 58C20.6 53.8 12 43.5 12 30V14L32 6Z" stroke="url(#sijSplashGold)" stroke-width="2.6" fill="rgba(234,179,8,0.06)"/>
+                            <path d="M32 16V46M23 46H41M19 25H45" stroke="url(#sijSplashGold)" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M19 25L14.5 34H23.5L19 25ZM45 25L40.5 34H49.5L45 25Z" stroke="url(#sijSplashGold)" stroke-width="2" stroke-linejoin="round" fill="rgba(253,224,71,0.14)"/>
+                            <circle cx="32" cy="15" r="2.5" fill="#fde047"/>
+                        </svg>
                     </div>
                 </div>
             </div>
@@ -821,7 +879,7 @@
         </div>
     </div>
 
-    <!-- فیل‌سیف اضطراری اسپلش -->
+    <!-- تایمر اضطراری حذف اسپلش‌اسکرین -->
     <script>
         window.__splashTimer = setTimeout(function() {
             var s = document.getElementById('splashScreen');
@@ -830,27 +888,42 @@
                 s.style.pointerEvents = 'none';
                 setTimeout(function() { if (s && s.parentNode) s.parentNode.removeChild(s); }, 350);
             }
-        }, 2500);
+        }, 1200);
     </script>
 
     <!-- کانتینر پیام‌های شناور توست (Toast) -->
     <div id="toastContainer" class="fixed top-4 left-4 right-4 z-[400] pointer-events-none flex flex-col space-y-2 max-w-sm mx-auto"></div>
 
-    <!-- ۲. هدر ثابت و یکپارچه با دکمه دعوت دوستان، راهنما، صف آفلاین و تنظیمات -->
+    <!-- ۲. هدر ثابت و یکپارچه با نشان‌واره اختصاصی SIJ، دعوت دوستان، راهنما، صف آفلاین و تنظیمات -->
     <header id="appHeader" class="w-full sticky top-0 z-[150] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between relative">
 
-            <!-- هویت بصری و لوگو -->
-            <div class="flex items-center space-x-2.5 space-x-reverse cursor-pointer btn-spring" onclick="switchHub('hub-tools'); triggerHaptic('light');">
-                <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-rose-700 to-amber-500 flex items-center justify-center text-white shadow-md">
-                    <i class="fa-solid fa-scale-balanced text-sm"></i>
+            <!-- هویت بصری و لوگوی اختصاصی برند SIJ -->
+            <div class="flex items-center space-x-2.5 space-x-reverse cursor-pointer btn-spring group" onclick="switchHub('hub-tools'); triggerHaptic('light');">
+                <div class="relative w-10 h-10 rounded-2xl p-[1.5px] bg-gradient-to-tr from-rose-700 via-amber-400 to-rose-600 shadow-lg group-hover:shadow-glow-gold transition-shadow">
+                    <div class="w-full h-full rounded-[14.5px] bg-[#090f1e] flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-rose-600/20 via-transparent to-amber-400/20"></div>
+                        <svg viewBox="0 0 64 64" class="w-6 h-6 relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="sijHeaderLogoGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="55%" stop-color="#eab308"/>
+                                    <stop offset="100%" stop-color="#fb7185"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M32 6L52 14V30C52 43.5 43.4 53.8 32 58C20.6 53.8 12 43.5 12 30V14L32 6Z" stroke="url(#sijHeaderLogoGrad)" stroke-width="3" fill="rgba(234,179,8,0.08)"/>
+                            <path d="M32 16V46M23 46H41M19 25H45" stroke="url(#sijHeaderLogoGrad)" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M19 25L14.5 34H23.5L19 25ZM45 25L40.5 34H49.5L45 25Z" stroke="url(#sijHeaderLogoGrad)" stroke-width="2.2" stroke-linejoin="round" fill="rgba(253,224,71,0.18)"/>
+                            <circle cx="32" cy="14.5" r="2.8" fill="#fde047"/>
+                        </svg>
+                    </div>
                 </div>
                 <div class="flex flex-col text-right">
                     <span class="text-xs font-black text-slate-900 dark:text-white leading-tight flex items-center">
                         سامانه قضایی SIJ
-                        <span class="mr-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-mono font-bold">V5</span>
+                        <span class="mr-1.5 text-[10px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-500/20 to-rose-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono font-black">V5</span>
                     </span>
-                    <span class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">دستیار تخصصی دادرسی</span>
+                    <span class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">دستیار هوشمند دادرسی</span>
                 </div>
             </div>
 
@@ -998,8 +1071,14 @@
             <!-- ۳. سایدبار دسکتاپ -->
             <aside id="desktopSidebar" class="ultra-glass">
                 <div class="flex items-center space-x-2.5 space-x-reverse pb-4 mb-3 border-b border-black/10 dark:border-white/10">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-700 to-amber-500 flex items-center justify-center text-white shadow-lg">
-                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                    <div class="w-10 h-10 rounded-2xl p-[1.5px] bg-gradient-to-tr from-rose-700 via-amber-400 to-rose-600 shadow-lg flex-shrink-0">
+                        <div class="w-full h-full rounded-[14.5px] bg-[#090f1e] flex items-center justify-center">
+                            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M32 6L52 14V30C52 43.5 43.4 53.8 32 58C20.6 53.8 12 43.5 12 30V14L32 6Z" stroke="#eab308" stroke-width="3" fill="rgba(234,179,8,0.08)"/>
+                                <path d="M32 16V46M23 46H41M19 25H45" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M19 25L14.5 34H23.5L19 25ZM45 25L40.5 34H49.5L45 25Z" stroke="#eab308" stroke-width="2.2" stroke-linejoin="round" fill="rgba(253,224,71,0.18)"/>
+                            </svg>
+                        </div>
                     </div>
                     <div>
                         <h2 class="text-sm font-black text-slate-800 dark:text-white m-0">سامانه قضایی SIJ</h2>
@@ -2521,7 +2600,7 @@
         <input type="range" id="playerProgressBar" value="0" min="0" max="100" step="0.1" oninput="handleAudioSeekInput(this.value);" class="absolute -top-1.5 left-3 right-3 h-1 accent-rose-600 bg-slate-200 dark:bg-slate-700 rounded-full cursor-pointer appearance-none">
     </div>
 
-    <!-- دکمه شناور پرش به بالا -->
+            <!-- دکمه شناور پرش به بالا -->
     <button id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); triggerHaptic('light');" aria-label="پرش به بالا" class="hidden ultra-glass text-amber-500 hover:text-amber-400 shadow-xl border border-amber-500/30 btn-spring">
         <i class="fa-solid fa-arrow-up text-sm"></i>
     </button>
@@ -2767,6 +2846,7 @@
         let cumulativeInjuries = [];
         let personalNotes = [];
         let recentCalculations = [];
+        let pinnedTools = [];
         let selectedKnowledgeCat = 'all';
 
         const pageLimits = { dict: 15, laws: 12 };
@@ -2892,7 +2972,39 @@
             }
         };
 
-        /* ۵. توابع امنیتی ضد XSS، نرمال‌سازی حروف فارسی و تبدیل ارقام */
+        /* ۵. توابع امنیتی ضد XSS، کپی سازگار با iFrame، نرمال‌سازی حروف فارسی و تبدیل ارقام */
+        window.copyTextToClipboardSafe = function(text, successMsg = 'در کلیپ‌بورد کپی شد') {
+            if (!text) return;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = String(text);
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) {
+                    if (successMsg) window.showToast(successMsg, 'success');
+                    return true;
+                }
+            } catch (e) {}
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(String(text))
+                    .then(() => { if (successMsg) window.showToast(successMsg, 'success'); })
+                    .catch(() => { window.showToast('امکان کپی خودکار در این مرورگر وجود ندارد؛ لطفاً متن را دستی کپی کنید.', 'error'); });
+            } else {
+                window.showToast('لطفاً متن را انتخاب و به صورت دستی کپی کنید.', 'info');
+            }
+            return false;
+        };
+
         function escapeHTML(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -3150,8 +3262,7 @@
         window.copyCurrentStoryText = function() {
             const story = activeStoriesList[currentStoryIndex];
             if (!story) return;
-            navigator.clipboard.writeText(`${story.title}:\n${story.content}`);
-            window.showToast('متن نکته آموزشی کپی شد', 'success');
+            window.copyTextToClipboardSafe(`${story.title}:\n${story.content}`, 'متن نکته آموزشی کپی شد');
         };
 
         window.closeStoryModal = function() {
@@ -3240,8 +3351,7 @@
         window.copyReferralLink = function() {
             const val = document.getElementById('referralLinkInput')?.value;
             if (val) {
-                navigator.clipboard.writeText(val);
-                window.showToast('لینک دعوت اختصاصی کپی شد', 'success');
+                window.copyTextToClipboardSafe(val, 'لینک دعوت اختصاصی کپی شد');
             }
         };
 
@@ -3360,9 +3470,8 @@
         window.copyCalcResultText = function(resultElementId) {
             const el = document.getElementById(resultElementId);
             if (!el || !el.innerText.trim()) return;
-            navigator.clipboard.writeText(el.innerText.trim());
+            window.copyTextToClipboardSafe(el.innerText.trim(), 'نتیجه محاسبه در کلیپ‌بورد کپی شد');
             triggerHaptic('success');
-            window.showToast('نتیجه محاسبه در کلیپ‌بورد کپی شد', 'success');
         };
 
         async function pushRecentCalculation(title, valueSummary, cardId) {
@@ -3400,17 +3509,117 @@
             filterToolsSegment('all', document.querySelector('#toolsFilterBar .tool-filter-btn'));
             const el = document.getElementById(cardId);
             if (el) {
+                el.classList.remove('collapsed');
                 el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 el.classList.add('ring-2', 'ring-amber-500');
                 setTimeout(() => el.classList.remove('ring-2', 'ring-amber-500'), 2000);
             }
         };
 
-        window.clearRecentCalculations = async function() {
-            recentCalculations = [];
-            await AppStorage.set('SIJ_recent_calcs', []);
-            renderRecentCalculations();
+        /* ارتقای UX کارت‌های ابزار: حالت آکاردئونی، سنجاق کردن (Pin) و چیپ‌های مبالغ سریع */
+        window.toggleToolAccordion = function(cardId) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            card.classList.toggle('collapsed');
+            triggerHaptic('selection');
         };
+
+        window.togglePinTool = async function(cardId, e) {
+            if (e) e.stopPropagation();
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            const idx = pinnedTools.indexOf(cardId);
+            if (idx === -1) {
+                pinnedTools.push(cardId);
+                card.classList.add('pinned-tool');
+                window.showToast('ابزار در صدر لیست سنجاق شد', 'success');
+            } else {
+                pinnedTools.splice(idx, 1);
+                card.classList.remove('pinned-tool');
+                window.showToast('سنجاق ابزار برداشته شد');
+            }
+            const pinBtn = card.querySelector('.pin-tool-btn');
+            if (pinBtn) {
+                pinBtn.classList.toggle('text-amber-500', pinnedTools.includes(cardId));
+                pinBtn.classList.toggle('text-slate-400', !pinnedTools.includes(cardId));
+            }
+            await AppStorage.set('SIJ_pinned_tools', pinnedTools);
+            triggerHaptic('light');
+        };
+
+        window.applyQuickAmount = function(inputId, rialAmount) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.value = String(rialAmount);
+            handleMaskedCurrencyInput(input);
+            triggerHaptic('selection');
+        };
+
+        function enhanceToolCardsUX() {
+            const quickPresets = [
+                { label: '۱۰۰ م', val: 1000000000 },
+                { label: '۵۰۰ م', val: 5000000000 },
+                { label: '۱ م.ت', val: 10000000000 },
+                { label: '۵ م.ت', val: 50000000000 }
+            ];
+
+            document.querySelectorAll('.tool-card').forEach((card, index) => {
+                if (card.dataset.enhanced === '1') return;
+                card.dataset.enhanced = '1';
+
+                const header = card.firstElementChild;
+                if (!header) return;
+
+                // بسته‌بندی بدنه کارت برای حالت آکاردئونی تمیز
+                const bodyWrapper = document.createElement('div');
+                bodyWrapper.className = 'tool-card-body space-y-3';
+                while (header.nextSibling) {
+                    bodyWrapper.appendChild(header.nextSibling);
+                }
+                card.appendChild(bodyWrapper);
+
+                // افزودن دکمه سنجاق و فلش باز/بسته به هدر کارت
+                header.classList.add('tool-card-header');
+                header.onclick = () => toggleToolAccordion(card.id);
+
+                const controlsBox = header.querySelector('div.flex.items-center');
+                if (controlsBox) {
+                    const isPinned = pinnedTools.includes(card.id);
+                    if (isPinned) card.classList.add('pinned-tool');
+
+                    const pinBtn = document.createElement('button');
+                    pinBtn.type = 'button';
+                    pinBtn.title = 'سنجاق در بالای لیست';
+                    pinBtn.className = `pin-tool-btn ${isPinned ? 'text-amber-500' : 'text-slate-400'} hover:text-amber-500 bg-transparent border-none cursor-pointer p-1 transition`;
+                    pinBtn.innerHTML = '<i class="fa-solid fa-thumbtack text-xs"></i>';
+                    pinBtn.onclick = (e) => togglePinTool(card.id, e);
+
+                    const chevron = document.createElement('i');
+                    chevron.className = 'fa-solid fa-chevron-down text-xs text-slate-400 tool-chevron mr-1';
+
+                    controlsBox.prepend(pinBtn);
+                    controlsBox.appendChild(chevron);
+                }
+
+                // افزودن چیپ‌های انتخاب سریع مبلغ زیر فیلدهای ریالی
+                bodyWrapper.querySelectorAll('input[oninput*="handleMaskedCurrencyInput"]').forEach(inp => {
+                    if (!inp.id) return;
+                    const chipsRow = document.createElement('div');
+                    chipsRow.className = 'flex items-center gap-1.5 flex-wrap pt-1';
+                    chipsRow.innerHTML = quickPresets.map(p =>
+                        `<button type="button" class="quick-chip tabular-nums" onclick="applyQuickAmount('${inp.id}', ${p.val});">${p.label}</button>`
+                    ).join('');
+                    const wordsEl = document.getElementById(inp.id + '_words');
+                    if (wordsEl) wordsEl.after(chipsRow);
+                    else inp.after(chipsRow);
+                });
+
+                // باز نگه داشتن ۳ ابزار اول و جمع کردن بقیه برای خلوتی و سرعت دسترسی
+                if (index > 2 && !pinnedTools.includes(card.id)) {
+                    card.classList.add('collapsed');
+                }
+            });
+        }
 
         const cpiYearlyTable = {
             1370: 0.0700, 1375: 0.2660, 1380: 0.5552, 1385: 1.0588, 1390: 2.3768,
@@ -4549,8 +4758,7 @@
                     btn.className = 'bg-amber-500/20 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-xl border-none cursor-pointer font-bold btn-spring';
                     btn.textContent = 'کپی این بخش';
                     btn.onclick = () => {
-                        navigator.clipboard.writeText(chunk);
-                        window.showToast(`بخش ${idx + 1} کپی شد`, 'success');
+                        window.copyTextToClipboardSafe(chunk, `بخش ${idx + 1} کپی شد`);
                     };
 
                     headDiv.appendChild(btn);
@@ -4707,8 +4915,7 @@
                 window.showToast('ابتدا متن قرارداد را تولید فرمایید.', 'error');
                 return;
             }
-            navigator.clipboard.writeText(text);
-            window.showToast('متن قرارداد کپی شد', 'success');
+            window.copyTextToClipboardSafe(text, 'متن قرارداد کپی شد');
         };
 
         window.exportContractPDF = async function() {
@@ -5272,8 +5479,7 @@
         window.copyOcrResult = function() {
             const txt = document.getElementById('ocrOutputText')?.value;
             if (txt) {
-                navigator.clipboard.writeText(txt);
-                window.showToast('متن سند در کلیپ‌بورد کپی شد', 'success');
+                window.copyTextToClipboardSafe(txt, 'متن سند در کلیپ‌بورد کپی شد');
             }
         };
 
@@ -5900,8 +6106,7 @@
         window.copyLawSheetContent = function() {
             const txt = document.getElementById('lawBsContent')?.innerText;
             if (txt) {
-                navigator.clipboard.writeText(txt);
-                window.showToast('متن ماده قانونی کپی شد', 'success');
+                window.copyTextToClipboardSafe(txt, 'متن ماده قانونی کپی شد');
             }
         };
 
@@ -6030,7 +6235,7 @@
                                 <button onclick="toggleBookmark('${item.id}');" class="text-xs ${isBookmarked ? 'text-amber-500' : 'text-slate-400'} border-none bg-transparent cursor-pointer p-1 btn-spring">
                                     <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
                                 </button>
-                                <button onclick="navigator.clipboard.writeText('${escapeHTML(item.term)}: ${escapeHTML(item.definition)}'); window.showToast('متن اصطلاح کپی شد', 'success');" class="text-xs text-slate-400 hover:text-amber-500 border-none bg-transparent cursor-pointer p-1 btn-spring">
+                                <button onclick="window.copyTextToClipboardSafe('${escapeHTML(item.term)}: ${escapeHTML(item.definition)}', 'متن اصطلاح کپی شد');" class="text-xs text-slate-400 hover:text-amber-500 border-none bg-transparent cursor-pointer p-1 btn-spring">
                                     <i class="fa-solid fa-copy"></i>
                                 </button>
                             </div>
@@ -6755,12 +6960,16 @@
                 const savedRecents = await AppStorage.get('SIJ_recent_calcs');
                 if (Array.isArray(savedRecents)) recentCalculations = savedRecents;
 
+                const savedPinned = await AppStorage.get('SIJ_pinned_tools');
+                if (Array.isArray(savedPinned)) pinnedTools = savedPinned;
+
                 const cached = await AppStorage.get('sijt_cache');
                 appData = cached ? { ...fallbackData, ...cached } : { ...fallbackData };
 
                 initJalaliDaySelector();
                 loadAdliranDraft();
                 loadContractDraft();
+                enhanceToolCardsUX();
                 renderAll(false);
                 renderRecentCalculations();
 
@@ -6800,6 +7009,9 @@
             const backToTop = document.getElementById('backToTopBtn');
             if (backToTop) {
                 backToTop.classList.toggle('hidden', window.scrollY <= 300);
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.round((window.scrollY / docHeight) * 100)) : 0;
+                backToTop.style.background = `conic-gradient(#eab308 ${pct}%, rgba(148, 163, 184, 0.2) ${pct}%)`;
             }
         }, { passive: true });
 
