@@ -598,24 +598,45 @@
     }
 
     #floatingAudioPlayer {
-        position: fixed;
-        bottom: calc(102px + var(--tg-safe-bottom));
-        left: 50%;
-        transform: translateX(-50%) translateY(220%);
-        width: calc(100% - 24px);
-        max-width: 460px;
-        z-index: 95;
-        background: #fdf8f2 !important;
-        border: 1.5px solid var(--brand-green) !important;
-        border-radius: 20px;
-        padding: 10px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        box-shadow: 0 14px 32px rgba(10, 59, 20, 0.25);
-        transition: transform 0.35s ease;
-    }
+    position: fixed;
+    bottom: calc(102px + var(--tg-safe-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(140%);
+    width: calc(100% - 24px);
+    max-width: 460px;
+    z-index: 95;
+    background: #fdf8f2 !important;
+    border: 1.5px solid var(--brand-green) !important;
+    border-radius: 20px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 14px 32px rgba(10, 59, 20, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease, visibility 0.25s ease;
+}
 
+#floatingAudioPlayer.player-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 1024px) {
+    #floatingAudioPlayer {
+        left: 24px;
+        bottom: 24px;
+        width: 390px;
+        transform: translateY(140%);
+    }
+    #floatingAudioPlayer.player-active {
+        transform: translateY(0);
+    }
+}
     #backToTopBtn {
         position: fixed;
         bottom: calc(104px + var(--tg-safe-bottom));
@@ -5818,29 +5839,29 @@ if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#f5e9dc'
         };
 
         window.playAudioTrack = function(titleEnc, urlEnc, thumbEnc) {
-            const title = decodeURIComponent(titleEnc);
-            const url = decodeURIComponent(urlEnc);
-            const thumb = decodeURIComponent(thumbEnc);
+    const title = decodeURIComponent(titleEnc);
+    const url = decodeURIComponent(urlEnc);
+    const thumb = decodeURIComponent(thumbEnc);
 
-            const player = document.getElementById('floatingAudioPlayer');
-            const audio = document.getElementById('mainAudioObj');
-            const titleBox = document.getElementById('playerTitle');
-            const thumbBox = document.getElementById('playerThumb');
-            const playBtn = document.getElementById('playerPlayBtn');
+    const player = document.getElementById('floatingAudioPlayer');
+    const audio = document.getElementById('mainAudioObj');
+    const titleBox = document.getElementById('playerTitle');
+    const thumbBox = document.getElementById('playerThumb');
+    const playBtn = document.getElementById('playerPlayBtn');
 
-            if (!audio || !player) return;
+    if (!audio || !player) return;
 
-            if (titleBox) titleBox.innerText = title;
-            if (thumbBox) thumbBox.innerHTML = `<img src="${thumb}" onerror="this.style.display='none'" class="w-full h-full object-cover">`;
+    if (titleBox) titleBox.innerText = title;
+    if (thumbBox) thumbBox.innerHTML = `<img src="${thumb}" onerror="this.style.display='none'" class="w-full h-full object-cover">`;
 
-            audio.src = url;
-            audio.play().then(() => {
-                if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-circle-pause"></i>';
-            }).catch(() => {});
+    audio.src = url;
+    audio.play().then(() => {
+        if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-circle-pause"></i>';
+    }).catch(() => {});
 
-            if (window.innerWidth >= 1024) player.style.transform = 'translateY(0)';
-            else player.style.transform = 'translateX(-50%) translateY(0)';
-        };
+    player.classList.add('player-active');
+    player.style.transform = '';
+};
 
         window.toggleAudioPlay = function() {
             const audio = document.getElementById('mainAudioObj');
@@ -5904,14 +5925,14 @@ if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#f5e9dc'
         };
 
         window.closeAudioPlayer = function() {
-            const player = document.getElementById('floatingAudioPlayer');
-            const audio = document.getElementById('mainAudioObj');
-            if (audio) audio.pause();
-            if (player) {
-                if (window.innerWidth >= 1024) player.style.transform = 'translateY(220%)';
-                else player.style.transform = 'translateX(-50%) translateY(220%)';
-            }
-        };
+    const player = document.getElementById('floatingAudioPlayer');
+    const audio = document.getElementById('mainAudioObj');
+    if (audio) audio.pause();
+    if (player) {
+        player.classList.remove('player-active');
+        player.style.transform = '';
+    }
+};
 
         window.handleAudioPlaybackEnded = function() {
             const playBtn = document.getElementById('playerPlayBtn');
