@@ -698,6 +698,57 @@
         #toastContainer, #splashScreen, #mediaDrawer, #floatingAudioPlayer, #recentCalcsContainer, #storySectionCard, footer {
             display: none !important;
         }
+        /* استایل کلاسیک مودال استوری (بک‌گراند کرم + متن مشکی کاملاً خوانا) */
+.story-modal-card {
+    background: linear-gradient(180deg, #fdf8f2 0%, #f5e9dc 100%) !important;
+    border: 2px solid #0a3b14 !important;
+    color: #111111 !important;
+}
+
+.story-progress-track {
+    background: rgba(10, 59, 20, 0.16) !important;
+}
+
+#storyProgressBar {
+    background: linear-gradient(90deg, #0a3b14, #8c040b) !important;
+}
+
+#storyCategoryBadge {
+    background: rgba(140, 4, 11, 0.12) !important;
+    color: #8c040b !important;
+    border: 1px solid rgba(140, 4, 11, 0.25);
+}
+
+#storyTitle,
+.story-close-btn {
+    color: #111111 !important;
+}
+
+.story-close-btn:hover {
+    color: #8c040b !important;
+}
+
+#storyMediaContainer p {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1.5px solid rgba(10, 59, 20, 0.28) !important;
+    border-top: 3px solid #8c040b !important;
+    box-shadow: 0 8px 20px rgba(10, 59, 20, 0.08);
+}
+
+.story-footer {
+    border-top: 1px solid rgba(10, 59, 20, 0.22) !important;
+}
+
+.story-nav-btn {
+    background: #0a3b14 !important;
+    color: #f5e9dc !important;
+}
+
+.story-copy-btn {
+    background: #8c040b !important;
+    color: #f5e9dc !important;
+}
         .layout-container { display: block !important; width: 100% !important; }
         #mainContentArea { max-width: 100% !important; padding: 0 !important; }
         .court-receipt, .ultra-glass, .sub-box {
@@ -708,6 +759,7 @@
             page-break-inside: avoid !important;
         }
     }
+    
 </style>
 </head>
 <body class="bg-[#f4f6fa] dark:bg-[#050811] text-slate-800 dark:text-slate-100 min-h-screen">
