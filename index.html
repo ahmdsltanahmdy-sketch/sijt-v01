@@ -259,25 +259,26 @@
     html.dark .perforated-line::after {
         background-color: var(--sij-cream) !important;
     }
-</style>
-    <!-- استایل‌های طراحی جهانی (Universal Design)، متریال، استوری‌ها، تبلت، چاپ A4 و پشته لایه‌ها -->
-   <style>
+<!-- استایل‌های طراحی جهانی (Universal Design)، متریال، استوری‌ها، تبلت، چاپ A4 و پشته لایه‌ها -->
+    <style>
         :root {
             --selected-font: 'Vazirmatn FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
             --app-font-size: 13.5px;
             --line-height: 1.9;
-            /* پالت جدید سبز تیره Neon Wave با رده‌های قرمز و سفید */
-            --bg-canvas-light: #f0f7f6;
-            --bg-canvas-dark: #041416;
-            --card-surface-light: rgba(255, 255, 255, 0.96);
-            --card-surface-dark: rgba(6, 26, 29, 0.88);
-            --border-light: rgba(15, 23, 42, 0.09);
-            --border-dark: rgba(45, 212, 191, 0.22);
-            --neon-green: #2dd4bf;
-            --emerald-accent: #10b981;
-            --red-accent: #e11d48;
-            --gold-accent: #e11d48; /* هماهنگ‌سازی المان‌های قبلی با رده قرمز */
-            --burgundy-accent: #be1239;
+            --sij-cream: #f6e7d8;
+            --sij-cream-soft: #fffaf4;
+            --sij-green: #053314;
+            --sij-green-mid: #0b4a20;
+            --sij-red: #990412;
+            --sij-red-bright: #c4081a;
+            --bg-canvas-light: var(--sij-cream);
+            --bg-canvas-dark: var(--sij-cream);
+            --card-surface-light: var(--sij-cream-soft);
+            --card-surface-dark: var(--sij-cream-soft);
+            --border-light: rgba(5, 51, 20, 0.22);
+            --border-dark: rgba(5, 51, 20, 0.24);
+            --gold-accent: var(--sij-green);
+            --burgundy-accent: var(--sij-red);
             --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
             --tg-safe-top: env(safe-area-inset-top, 0px);
             --app-viewport-height: 100dvh;
@@ -315,15 +316,18 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        body {
+        body,
+        html.dark body {
             font-family: var(--selected-font);
             font-size: var(--app-font-size);
             line-height: var(--line-height);
-            background-color: var(--bg-canvas-light);
+            background-color: var(--sij-cream) !important;
+            color: var(--sij-green) !important;
             background-image:
-                radial-gradient(at 0% 0%, rgba(225, 29, 72, 0.06) 0px, transparent 45%),
-                radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 48%);
-            color: #0f172a;
+                radial-gradient(rgba(5, 51, 20, 0.09) 1px, transparent 1px),
+                radial-gradient(at 0% 0%, rgba(153, 4, 18, 0.10) 0px, transparent 48%),
+                radial-gradient(at 100% 10%, rgba(5, 51, 20, 0.10) 0px, transparent 55%) !important;
+            background-size: 16px 16px, 100% 100%, 100% 100% !important;
             margin: 0;
             padding: 0;
             padding-top: var(--tg-safe-top);
@@ -334,36 +338,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* پس‌زمینه نقطه‌چین سبز تیره دقیقاً مشابه تصویر Neon Wave */
-        html.dark body {
-            background-color: #041416 !important;
-            color: #ffffff !important;
-            background-image:
-                radial-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px),
-                radial-gradient(at 0% 0%, rgba(225, 29, 72, 0.16) 0px, transparent 48%),
-                radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.18) 0px, transparent 52%),
-                radial-gradient(at 50% 100%, rgba(45, 212, 191, 0.10) 0px, transparent 60%) !important;
-            background-size: 16px 16px, 100% 100%, 100% 100%, 100% 100% !important;
-            background-attachment: scroll;
-        }
-
-        /* هدر ثابت با حاشیه نئونی سبز و رده قرمز */
-        #appHeader {
-            background-color: #ffffff;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.09);
-            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+        #appHeader,
+        html.dark #appHeader {
+            background-color: rgba(255, 250, 244, 0.97) !important;
+            color: var(--sij-green) !important;
+            border-bottom: 1px solid rgba(5, 51, 20, 0.22) !important;
+            box-shadow: 0 8px 24px -12px rgba(5, 51, 20, 0.18), 0 1px 0 rgba(153, 4, 18, 0.45) !important;
             transform: translateZ(0);
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
             contain: layout style;
-        }
-
-        html.dark #appHeader {
-            background-color: rgba(4, 20, 22, 0.94);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(45, 212, 191, 0.25);
-            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(225, 29, 72, 0.35);
         }
 
         #collapsingSearchRow {
@@ -381,7 +365,8 @@
             position: relative;
         }
 
-        #desktopSidebar {
+        #desktopSidebar,
+        html.dark #desktopSidebar {
             display: none;
             width: 285px;
             flex-shrink: 0;
@@ -390,13 +375,10 @@
             position: sticky;
             top: 65px;
             flex-direction: column;
-            border-left: 1px solid var(--border-light);
+            background: rgba(255, 250, 244, 0.96) !important;
+            color: var(--sij-green) !important;
+            border-left: 1px solid rgba(5, 51, 20, 0.22) !important;
             z-index: 40;
-        }
-
-        html.dark #desktopSidebar {
-            border-left: 1px solid rgba(45, 212, 191, 0.2);
-            background: rgba(5, 24, 27, 0.92);
         }
 
         @media (min-width: 1024px) {
@@ -445,7 +427,8 @@
             }
         }
 
-        .desktop-nav-item {
+        .desktop-nav-item,
+        html.dark .desktop-nav-item {
             width: 100%;
             display: flex;
             align-items: center;
@@ -453,7 +436,7 @@
             border-radius: 16px;
             font-size: 13px;
             font-weight: 700;
-            color: #475569;
+            color: var(--sij-green) !important;
             background: transparent;
             border: 1px solid transparent;
             cursor: pointer;
@@ -462,33 +445,26 @@
             text-align: right;
         }
 
-        html.dark .desktop-nav-item {
-            color: #cbd5e1;
-        }
-
         .desktop-nav-item:hover {
-            color: #0f172a;
-            background: rgba(16, 185, 129, 0.08);
-            border-color: rgba(45, 212, 191, 0.25);
+            background: rgba(153, 4, 18, 0.08);
+            border-color: rgba(5, 51, 20, 0.2);
             transform: translateX(-2px);
         }
 
-        html.dark .desktop-nav-item:hover {
-            color: #ffffff;
-            background: rgba(45, 212, 191, 0.12);
-            border-color: rgba(45, 212, 191, 0.35);
+        .desktop-nav-item.active,
+        html.dark .desktop-nav-item.active {
+            color: var(--sij-cream-soft) !important;
+            -webkit-text-fill-color: var(--sij-cream-soft) !important;
+            background: linear-gradient(135deg, var(--sij-red), var(--sij-green)) !important;
+            border-color: var(--sij-green) !important;
+            box-shadow: 0 10px 24px rgba(153, 4, 18, 0.3);
         }
 
-        .desktop-nav-item.active {
-            color: #ffffff !important;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(225, 29, 72, 0.32)) !important;
-            border-color: #2dd4bf !important;
-            box-shadow: 0 0 18px rgba(45, 212, 191, 0.25);
-        }
-
-        .sub-box {
-            background: rgba(15, 23, 42, 0.035);
-            border: 1px solid rgba(15, 23, 42, 0.08);
+        .sub-box,
+        html.dark .sub-box {
+            background: rgba(5, 51, 20, 0.06) !important;
+            color: var(--sij-green) !important;
+            border: 1px solid rgba(5, 51, 20, 0.18) !important;
             border-radius: 18px;
             padding: 14px;
             position: relative;
@@ -496,32 +472,24 @@
             -webkit-backdrop-filter: blur(12px);
         }
 
-        html.dark .sub-box {
-            background: rgba(3, 15, 17, 0.6);
-            border: 1px solid rgba(45, 212, 191, 0.22);
-        }
-
         body.high-contrast { filter: contrast(125%); }
-        body.high-contrast .ultra-glass { border-color: rgba(45, 212, 191, 0.65) !important; }
+        body.high-contrast .ultra-glass { border-color: var(--sij-green) !important; }
 
-        .settings-glass {
-            background: rgba(255, 255, 255, 0.98) !important;
+        .settings-glass,
+        html.dark .settings-glass {
+            background: rgba(255, 250, 244, 0.99) !important;
+            color: var(--sij-green) !important;
             backdrop-filter: blur(28px);
             -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(5, 51, 20, 0.28) !important;
             border-radius: 24px;
             z-index: 260 !important;
-            box-shadow: 0 24px 54px rgba(15, 23, 42, 0.16);
-        }
-
-        html.dark .settings-glass {
-            background: rgba(6, 26, 29, 0.98) !important;
-            border: 1px solid rgba(45, 212, 191, 0.35) !important;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 20px rgba(45, 212, 191, 0.15);
+            box-shadow: 0 24px 54px rgba(5, 51, 20, 0.2);
         }
 
         body.oled-mode {
             background-color: #000000 !important;
-            color: #ffffff !important;
+            color: var(--sij-cream) !important;
             background-image: none !important;
         }
 
@@ -531,8 +499,9 @@
         body.oled-mode .court-receipt,
         body.oled-mode header,
         body.oled-mode nav {
-            background-color: #030303 !important;
-            border-color: rgba(45, 212, 191, 0.3) !important;
+            background-color: #040c06 !important;
+            color: var(--sij-cream) !important;
+            border-color: rgba(246, 231, 216, 0.3) !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
         }
@@ -545,19 +514,13 @@
             -webkit-backdrop-filter: none !important;
         }
 
-        /* کارت‌های شیشه‌ای سبز تیره با هاله نئونی و رده قرمز */
-        .ultra-glass {
-            background: var(--card-surface-light);
-            border: 1px solid var(--border-light);
-            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            position: relative;
-        }
-
+        .ultra-glass,
         html.dark .ultra-glass {
-            background: var(--card-surface-dark);
-            border: 1px solid rgba(45, 212, 191, 0.24);
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.85), 0 0 16px rgba(45, 212, 191, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: var(--sij-cream-soft) !important;
+            color: var(--sij-green) !important;
+            border: 1px solid rgba(5, 51, 20, 0.22) !important;
+            box-shadow: 0 10px 26px -14px rgba(5, 51, 20, 0.22) !important;
+            position: relative;
         }
 
         .prismatic-border { position: relative; }
@@ -567,56 +530,47 @@
             inset: -1px;
             border-radius: inherit;
             padding: 1px;
-            background: linear-gradient(135deg, #2dd4bf, rgba(255, 255, 255, 0.5) 45%, #e11d48);
+            background: linear-gradient(135deg, var(--sij-green), rgba(5, 51, 20, 0.2) 45%, var(--sij-red));
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             pointer-events: none;
         }
 
-        /* حلقه‌های استوری با ترکیب سبز نئونی، سفید و قرمز */
         .story-ring-unread {
-            background: linear-gradient(135deg, #2dd4bf, #ffffff, #e11d48);
+            background: linear-gradient(135deg, var(--sij-green), var(--sij-red-bright), var(--sij-cream));
             padding: 2.5px;
         }
 
         .story-ring-viewed {
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(5, 51, 20, 0.25);
             padding: 2px;
         }
 
-        /* رسیدهای رسمی قضایی با استایل سبز، قرمز و سفید */
-        .court-receipt {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            border: 1px solid rgba(45, 212, 191, 0.5);
-            border-top: 3px solid #e11d48;
+        .court-receipt,
+        html.dark .court-receipt {
+            background: linear-gradient(180deg, var(--sij-cream-soft) 0%, var(--sij-cream) 100%) !important;
+            border: 1px solid rgba(5, 51, 20, 0.3) !important;
+            border-top: 3px solid var(--sij-red) !important;
             border-radius: 24px;
             position: relative;
             overflow: hidden;
-            color: #0f172a;
-            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+            color: var(--sij-green) !important;
+            box-shadow: 0 16px 36px rgba(5, 51, 20, 0.14);
             transform: translateZ(0);
-        }
-
-        html.dark .court-receipt {
-            background: linear-gradient(180deg, rgba(7, 34, 38, 0.96) 0%, rgba(4, 20, 22, 0.99) 100%);
-            border: 1px solid rgba(45, 212, 191, 0.4);
-            border-top: 3px solid #e11d48;
-            color: #ffffff;
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(45, 212, 191, 0.14);
         }
 
         .court-receipt::after {
             content: '';
             position: absolute;
             inset: 0;
-            background-image: repeating-radial-gradient(circle at 50% 0, transparent 0, transparent 8px, rgba(45, 212, 191, 0.04) 9px, transparent 10px);
+            background-image: repeating-radial-gradient(circle at 50% 0, transparent 0, transparent 8px, rgba(5, 51, 20, 0.03) 9px, transparent 10px);
             pointer-events: none;
             opacity: 0.9;
         }
 
         .hologram-badge {
-            background: linear-gradient(135deg, #2dd4bf, #ffffff, #e11d48, #10b981);
+            background: linear-gradient(135deg, var(--sij-green), var(--sij-red), var(--sij-cream));
             background-size: 300% 300%;
             animation: hologramShift 4s ease infinite;
         }
@@ -630,84 +584,123 @@
         .perforated-line {
             width: 100%;
             height: 1px;
-            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.25) 50%, transparent 50%);
+            background-image: linear-gradient(to right, rgba(5, 51, 20, 0.35) 50%, transparent 50%);
             background-size: 10px 1px;
             background-repeat: repeat-x;
             margin: 14px 0;
             position: relative;
         }
 
-        html.dark .perforated-line {
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.4) 50%, transparent 50%);
-        }
-
-        .perforated-line::before, .perforated-line::after {
+        .perforated-line::before,
+        .perforated-line::after,
+        html.dark .perforated-line::before,
+        html.dark .perforated-line::after {
             content: '';
             position: absolute;
             top: -6px;
             width: 12px;
             height: 12px;
-            background-color: var(--bg-canvas-light);
+            background-color: var(--sij-cream) !important;
             border-radius: 50%;
-        }
-
-        html.dark .perforated-line::before, html.dark .perforated-line::after {
-            background-color: #041416;
         }
 
         .perforated-line::before { right: -20px; }
         .perforated-line::after { left: -20px; }
 
-        /* سوییچ‌های کشویی iOS */
-        .custom-toggle {
-            width: 48px;
-            height: 26px;
-            background: rgba(15, 23, 42, 0.15);
-            border-radius: 14px;
-            position: relative;
+        /* رفع محو شدن تیترهای گرادیانی و برچسب‌ها */
+        .bg-clip-text,
+        [class*="from-amber-"],
+        [class*="to-rose-"] {
+            -webkit-text-fill-color: var(--sij-green) !important;
+            color: var(--sij-green) !important;
+            background-image: none !important;
+        }
+
+        #storiesUnreadBadge,
+        #dashboardWeatherBadge {
+            background: var(--sij-red) !important;
+            color: var(--sij-cream-soft) !important;
+            -webkit-text-fill-color: var(--sij-cream-soft) !important;
+        }
+
+        #storyHighlightsContainer span {
+            color: var(--sij-green) !important;
+            -webkit-text-fill-color: var(--sij-green) !important;
+        }
+
+        /* فیلترهای افقی */
+        #toolsFilterBar .tool-filter-btn:not(.active),
+        #knowledgeFilterPills .k-pill:not(.active) {
+            background: var(--sij-green) !important;
+            color: var(--sij-cream) !important;
+            -webkit-text-fill-color: var(--sij-cream) !important;
+            border: 1px solid rgba(153, 4, 18, 0.45) !important;
+        }
+
+        /* ورودی‌ها با کنتراست بالا و جهت درست */
+        input,
+        select,
+        textarea,
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: var(--sij-green) !important;
+            color: var(--sij-cream) !important;
+            -webkit-text-fill-color: var(--sij-cream) !important;
+            border-color: rgba(153, 4, 18, 0.45) !important;
+            unicode-bidi: plaintext;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(246, 231, 216, 0.72) !important;
+            -webkit-text-fill-color: rgba(246, 231, 216, 0.72) !important;
+        }
+
+        /* دکمه‌های اصلی و گرادیانی کارت‌ها */
+        .tool-card button[class*="bg-gradient"],
+        .tool-card button[onclick*="calculate"],
+        .tool-card button[onclick*="checkJurisdiction"],
+        .bg-rose-600,
+        [class*="bg-gradient-to-r"],
+        [class*="bg-gradient-to-tr"] {
+            background: linear-gradient(135deg, var(--sij-red), #6b020c) !important;
+            color: var(--sij-cream-soft) !important;
+            -webkit-text-fill-color: var(--sij-cream-soft) !important;
+            border: 1px solid var(--sij-green) !important;
+            opacity: 1 !important;
+        }
+
+        .bg-rose-600 *,
+        [class*="bg-gradient-to-r"] *,
+        [class*="bg-gradient-to-tr"] * {
+            color: var(--sij-cream-soft) !important;
+            -webkit-text-fill-color: var(--sij-cream-soft) !important;
+        }
+
+        /* چیپ‌های سریع مبالغ */
+        .quick-chip {
+            padding: 3px 8px;
+            border-radius: 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: #efe0cf !important;
+            color: var(--sij-green) !important;
+            -webkit-text-fill-color: var(--sij-green) !important;
+            border: 1px solid rgba(5, 51, 20, 0.35) !important;
             cursor: pointer;
-            transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            flex-shrink: 0;
-            border: 1px solid rgba(15, 23, 42, 0.1);
+            transition: all 0.15s ease;
         }
 
-        html.dark .custom-toggle {
-            background: rgba(255, 255, 255, 0.16);
-            border-color: rgba(45, 212, 191, 0.3);
+        .quick-chip:hover {
+            background: var(--sij-red) !important;
+            border-color: var(--sij-red) !important;
+            color: var(--sij-cream-soft) !important;
+            -webkit-text-fill-color: var(--sij-cream-soft) !important;
+            transform: translateY(-1px);
         }
 
-        .custom-toggle.active {
-            background: #e11d48;
-            border-color: #ffffff;
-            box-shadow: 0 0 14px rgba(225, 29, 72, 0.55);
-        }
-
-        .custom-toggle-thumb {
-            width: 22px;
-            height: 22px;
-            background: #ffffff;
-            border-radius: 50%;
-            position: absolute;
-            top: 1px;
-            right: 1px;
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-        }
-
-        .custom-toggle.active .custom-toggle-thumb {
-            transform: translateX(-22px);
-        }
-
-        .btn-spring {
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-        }
-        .btn-spring:active {
-            transform: scale(0.96);
-        }
-
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
+        /* آیکون‌ها و کنترل‌های هدر کارت‌ها */
         .tool-card-header { cursor: pointer; transition: opacity 0.2s ease; }
         .tool-card-header:hover { opacity: 0.92; }
         .tool-card-body { transition: all 0.25s ease-out; }
@@ -717,36 +710,64 @@
 
         .tool-card.pinned-tool {
             order: -1;
-            border-color: #2dd4bf !important;
-            box-shadow: 0 0 24px rgba(45, 212, 191, 0.28);
+            border-color: var(--sij-red) !important;
+            box-shadow: 0 0 22px rgba(153, 4, 18, 0.2);
         }
 
-        .quick-chip {
-            padding: 3px 8px;
-            border-radius: 9px;
-            font-size: 10.5px;
-            font-weight: 700;
-            background: rgba(16, 185, 129, 0.12);
-            color: #059669;
-            border: 1px solid rgba(16, 185, 129, 0.3);
+        .tool-card-header i,
+        .tool-card-header button,
+        .tool-card-header span.text-slate-400 {
+            color: var(--sij-green) !important;
+            -webkit-text-fill-color: var(--sij-green) !important;
+        }
+
+        .tool-card-header .pin-tool-btn.text-amber-500,
+        .tool-card-header span.font-bold i {
+            color: var(--sij-red) !important;
+            -webkit-text-fill-color: var(--sij-red) !important;
+        }
+
+        .custom-toggle {
+            width: 48px;
+            height: 26px;
+            background: rgba(5, 51, 20, 0.2);
+            border-radius: 14px;
+            position: relative;
             cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        html.dark .quick-chip {
-            color: #ffffff;
-            background: rgba(45, 212, 191, 0.16);
-            border-color: rgba(45, 212, 191, 0.45);
-        }
-        .quick-chip:hover {
-            background: #e11d48;
-            border-color: #e11d48;
-            color: #ffffff;
-            transform: translateY(-1px);
+            transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+            border: 1px solid rgba(5, 51, 20, 0.25);
         }
 
-        /* ==============================================================
-           داک شناور NEON WAVE دقیقاً مطابق تصویر پیوست‌شده
-           ============================================================== */
+        .custom-toggle.active {
+            background: var(--sij-red);
+            border-color: var(--sij-cream-soft);
+            box-shadow: 0 0 14px rgba(153, 4, 18, 0.45);
+        }
+
+        .custom-toggle-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--sij-cream-soft);
+            border-radius: 50%;
+            position: absolute;
+            top: 1px;
+            right: 1px;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .custom-toggle.active .custom-toggle-thumb { transform: translateX(-22px); }
+
+        .btn-spring {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .btn-spring:active { transform: scale(0.96); }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* داک شناور موج‌دار */
         .floating-nav {
             position: fixed;
             bottom: calc(12px + var(--tg-safe-bottom));
@@ -756,17 +777,17 @@
             max-width: 460px;
             height: 76px;
             z-index: 90;
-            background: transparent !important;
+            background: var(--sij-green) !important;
+            border-radius: 28px !important;
             border: none !important;
-            box-shadow: none !important;
+            box-shadow: 0 14px 32px rgba(5, 51, 20, 0.45) !important;
             display: flex;
             align-items: flex-end;
             justify-content: space-around;
-            padding: 0 8px 6px 8px;
+            padding: 4px 8px 8px 8px;
             overflow: visible !important;
         }
 
-        /* لایه SVG موج‌دار نئونی پشت دکمه‌ها */
         .neon-wave-bg {
             position: absolute;
             bottom: 0;
@@ -775,31 +796,33 @@
             height: 76px;
             z-index: 0;
             pointer-events: none;
-            filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.55)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
+            filter: drop-shadow(0 0 8px rgba(153, 4, 18, 0.45));
         }
 
         .neon-wave-path {
-            fill: rgba(5, 27, 30, 0.94);
-            stroke: #2dd4bf;
-            stroke-width: 2;
+            fill: var(--sij-green) !important;
+            stroke: var(--sij-cream) !important;
+            stroke-width: 1.8 !important;
         }
 
-        /* خط نور قرمز ظریف در زیر کمان مرکزی */
         .neon-wave-red-accent {
             fill: none;
-            stroke: #e11d48;
-            stroke-width: 1.5;
-            opacity: 0.9;
+            stroke: var(--sij-red-bright) !important;
+            stroke-width: 2.4 !important;
         }
 
-        /* مخفی کردن پیل مستطیلی قدیمی تا با موج تداخل نداشته باشد */
-        .nav-indicator-pill {
-            display: none !important;
+        .nav-indicator-pill { display: none !important; }
+
+        .nav-btn,
+        .nav-btn i,
+        .nav-btn span {
+            position: relative;
+            z-index: 2;
+            color: var(--sij-cream) !important;
+            -webkit-text-fill-color: var(--sij-cream) !important;
         }
 
         .nav-btn {
-            position: relative;
-            z-index: 2;
             flex: 1;
             height: 58px;
             display: flex;
@@ -808,7 +831,6 @@
             justify-content: center;
             font-size: 10.5px;
             font-weight: 800;
-            color: rgba(255, 255, 255, 0.72);
             background: transparent;
             border: none;
             cursor: pointer;
@@ -816,55 +838,40 @@
             transition: all 0.25s ease;
         }
 
-        .nav-btn i {
-            font-size: 15px;
-            transition: transform 0.25s ease, color 0.25s ease;
-        }
+        .nav-btn i { font-size: 15px; transition: transform 0.25s ease, color 0.25s ease; }
 
-        /* دکمه میانی برجسته داخل موج (مشاوره / هوش مصنوعی) */
-        .nav-btn.nav-center-wave {
-            transform: translateY(-14px);
-            color: #ffffff;
-        }
+        .nav-btn.nav-center-wave { transform: translateY(-14px); }
 
         .nav-btn.nav-center-wave i {
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #0d9488, #e11d48);
-            border: 1.5px solid #ffffff;
+            background: linear-gradient(135deg, var(--sij-red), var(--sij-green-mid)) !important;
+            border: 1.5px solid var(--sij-cream) !important;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
-            color: #ffffff;
-            box-shadow: 0 0 14px rgba(45, 212, 191, 0.6), 0 0 8px rgba(225, 29, 72, 0.5);
+            color: var(--sij-cream-soft) !important;
+            -webkit-text-fill-color: var(--sij-cream-soft) !important;
+            box-shadow: 0 0 14px rgba(153, 4, 18, 0.7);
         }
 
-        .nav-btn.active-tab {
-            color: #ffffff !important;
-        }
-
-        .nav-btn.active-tab i {
-            color: #2dd4bf;
-            transform: translateY(-2px) scale(1.12);
-            text-shadow: 0 0 10px rgba(45, 212, 191, 0.7);
+        .nav-btn.active-tab,
+        .nav-btn.active-tab i,
+        .nav-btn.active-tab span {
+            color: #ffd6da !important;
+            -webkit-text-fill-color: #ffd6da !important;
         }
 
         .nav-btn.active-tab::after {
             content: '';
             position: absolute;
             bottom: 3px;
-            width: 14px;
+            width: 16px;
             height: 2.5px;
             border-radius: 99px;
-            background: #e11d48;
-            box-shadow: 0 0 8px rgba(225, 29, 72, 0.8);
-        }
-
-        .nav-btn.nav-center-wave.active-tab i {
-            color: #ffffff !important;
-            transform: scale(1.1);
+            background: var(--sij-red-bright);
         }
 
         .bottom-drawer {
@@ -894,26 +901,22 @@
             width: calc(100% - 24px);
             max-width: 480px;
             z-index: 95;
-            background: rgba(5, 24, 27, 0.96);
+            background: rgba(255, 250, 244, 0.98) !important;
+            color: var(--sij-green) !important;
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid #2dd4bf;
+            border: 1px solid var(--sij-green) !important;
             border-radius: 22px;
             padding: 10px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 18px rgba(45, 212, 191, 0.2);
+            box-shadow: 0 20px 45px rgba(5, 51, 20, 0.35);
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @media (min-width: 1024px) {
-            #floatingAudioPlayer {
-                left: 24px;
-                bottom: 24px;
-                width: 390px;
-                transform: translateY(220%);
-            }
+            #floatingAudioPlayer { left: 24px; bottom: 24px; width: 390px; transform: translateY(220%); }
         }
 
         #backToTopBtn {
@@ -928,37 +931,20 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            background: var(--sij-green) !important;
+            color: var(--sij-cream) !important;
+            border: 1.5px solid var(--sij-red) !important;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
 
         #backToTopBtn.hidden { display: none !important; }
+        @media (min-width: 1024px) { #backToTopBtn { bottom: 28px; left: 28px; } }
 
-        @media (min-width: 1024px) {
-            #backToTopBtn { bottom: 28px; left: 28px; }
-        }
-
-        .zoom-pan-viewport {
-            width: 100%;
-            height: 60vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            touch-action: none;
-            position: relative;
-        }
-
-        .zoom-pan-image {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: transform 0.08s ease-out;
-            transform-origin: center center;
-            will-change: transform;
-        }
+        .zoom-pan-viewport { width: 100%; height: 60vh; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; position: relative; }
+        .zoom-pan-image { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.08s ease-out; transform-origin: center center; will-change: transform; }
 
         .skeleton-card {
-            background: linear-gradient(90deg, rgba(45, 212, 191, 0.08) 25%, rgba(45, 212, 191, 0.18) 50%, rgba(45, 212, 191, 0.08) 75%);
+            background: linear-gradient(90deg, rgba(5, 51, 20, 0.08) 25%, rgba(5, 51, 20, 0.18) 50%, rgba(5, 51, 20, 0.08) 75%);
             background-size: 200% 100%;
             animation: skeletonPulse 1.5s infinite linear;
             border-radius: 18px;
@@ -972,21 +958,16 @@
         .signature-canvas {
             width: 100%;
             height: 145px;
-            background: rgba(15, 23, 42, 0.04);
-            border: 1.5px dashed rgba(45, 212, 191, 0.55);
+            background: rgba(5, 51, 20, 0.06);
+            border: 1.5px dashed rgba(153, 4, 18, 0.55);
             border-radius: 18px;
             touch-action: none;
             cursor: crosshair;
         }
 
-        html.dark .signature-canvas {
-            background: rgba(0, 0, 0, 0.3);
-            border-color: rgba(45, 212, 191, 0.5);
-        }
-
         mark.search-highlight {
-            background-color: rgba(225, 29, 72, 0.35);
-            color: #ffffff;
+            background-color: var(--sij-red);
+            color: var(--sij-cream);
             padding: 0 3px;
             border-radius: 4px;
             font-weight: 800;
@@ -1005,135 +986,7 @@
             .perforated-line { border-bottom: 1px dashed #000000 !important; background: none !important; }
         }
     </style>
-    <style>
-        :root {
-            --selected-font: 'Vazirmatn FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
-            --app-font-size: 13.5px;
-            --line-height: 1.9;
-            /* جابه‌جایی کرم و سبز جنگلی: بوم کرم، تایپوگرافی و حاشیه سبز تیره */
-            --bg-canvas-light: #f6e7d8;
-            --bg-canvas-dark: #f6e7d8;
-            --card-surface-light: rgba(246, 231, 216, 0.94);
-            --card-surface-dark: rgba(246, 231, 216, 0.92);
-            --border-light: rgba(5, 51, 20, 0.24);
-            --border-dark: rgba(5, 51, 20, 0.28);
-            --forest-deep: #053314;
-            --forest-elevated: #08421b;
-            --cream-ink: #f6e7d8;
-            --crimson-royal: #990412;
-            --crimson-bright: #b90718;
-            --gold-accent: #053314;
-            --burgundy-accent: #990412;
-            --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
-            --tg-safe-top: env(safe-area-inset-top, 0px);
-            --app-viewport-height: 100dvh;
-        }
-
-        body,
-        html.dark body {
-            background-color: #f6e7d8 !important;
-            color: #053314 !important;
-            background-image:
-                radial-gradient(rgba(5, 51, 20, 0.10) 1px, transparent 1px),
-                radial-gradient(at 0% 0%, rgba(153, 4, 18, 0.12) 0px, transparent 48%),
-                radial-gradient(at 100% 10%, rgba(5, 51, 20, 0.12) 0px, transparent 55%) !important;
-            background-size: 16px 16px, 100% 100%, 100% 100% !important;
-        }
-
-        #appHeader,
-        html.dark #appHeader {
-            background-color: rgba(246, 231, 216, 0.97) !important;
-            border-bottom: 1px solid rgba(5, 51, 20, 0.24) !important;
-            box-shadow: 0 8px 24px -12px rgba(5, 51, 20, 0.2), 0 1px 0 rgba(153, 4, 18, 0.45) !important;
-        }
-
-        #desktopSidebar,
-        html.dark #desktopSidebar {
-            background: rgba(246, 231, 216, 0.92) !important;
-            border-left: 1px solid rgba(5, 51, 20, 0.22) !important;
-        }
-
-        .ultra-glass,
-        html.dark .ultra-glass {
-            background: rgba(246, 231, 216, 0.92) !important;
-            color: #053314 !important;
-            border: 1px solid rgba(5, 51, 20, 0.24) !important;
-            border-top: 1px solid rgba(8, 66, 27, 0.35) !important;
-            box-shadow: 0 14px 32px -14px rgba(5, 51, 20, 0.18) !important;
-        }
-
-        .sub-box,
-        html.dark .sub-box {
-            background: rgba(5, 51, 20, 0.06) !important;
-            color: #053314 !important;
-            border: 1px solid rgba(5, 51, 20, 0.2) !important;
-        }
-
-        .settings-glass,
-        html.dark .settings-glass {
-            background: rgba(246, 231, 216, 0.99) !important;
-            color: #053314 !important;
-            border: 1px solid rgba(5, 51, 20, 0.3) !important;
-        }
-
-        .court-receipt,
-        html.dark .court-receipt {
-            background: linear-gradient(180deg, #f6e7d8 0%, #efe0cf 100%) !important;
-            color: #053314 !important;
-            border: 1px solid rgba(5, 51, 20, 0.32) !important;
-            border-top: 3px solid #990412 !important;
-        }
-
-        .desktop-nav-item,
-        html.dark .desktop-nav-item {
-            color: #053314 !important;
-        }
-
-        .desktop-nav-item.active {
-            color: #f6e7d8 !important;
-            background: linear-gradient(135deg, #990412, #053314) !important;
-            border-color: #053314 !important;
-        }
-
-        .neon-wave-path {
-            fill: rgba(246, 231, 216, 0.98) !important;
-            stroke: #053314 !important;
-            stroke-width: 2 !important;
-        }
-
-        .neon-wave-red-accent {
-            stroke: #990412 !important;
-            stroke-width: 2.4 !important;
-        }
-
-        .nav-btn {
-            color: rgba(5, 51, 20, 0.78) !important;
-        }
-
-        .nav-btn.active-tab,
-        .nav-btn.active-tab i {
-            color: #990412 !important;
-        }
-
-        .nav-btn.nav-center-wave i {
-            background: linear-gradient(135deg, #990412, #053314) !important;
-            border-color: #053314 !important;
-            color: #f6e7d8 !important;
-        }
-
-        #floatingAudioPlayer {
-            background: rgba(246, 231, 216, 0.98) !important;
-            color: #053314 !important;
-            border: 1px solid #053314 !important;
-        }
-
-        .perforated-line::before,
-        .perforated-line::after,
-        html.dark .perforated-line::before,
-        html.dark .perforated-line::after {
-            background-color: #f6e7d8 !important;
-        }
-    </style>
+ 
 </head>
 <body class="bg-[#f4f6fa] dark:bg-[#041416] text-slate-800 dark:text-slate-100 min-h-screen">
 
