@@ -699,14 +699,25 @@
             display: none !important;
         }
         /* استایل کلاسیک مودال استوری (بک‌گراند کرم + متن مشکی کاملاً خوانا) */
-.story-modal-card {
-    background: linear-gradient(180deg, #fdf8f2 0%, #f5e9dc 100%) !important;
-    border: 2px solid #0a3b14 !important;
-    color: #111111 !important;
+#storySheetModal {
+    background: rgba(10, 59, 20, 0.55) !important;
+    backdrop-filter: blur(6px) !important;
 }
 
-.story-progress-track {
+#storySheetModal > div {
+    height: 82vh !important;
+    max-height: 720px !important;
+    background: #f5e9dc !important;
+    border: 2px solid #0a3b14 !important;
+    border-radius: 26px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+    opacity: 1 !important;
+}
+
+#storySheetModal .story-progress-track,
+#storySheetModal .w-full.bg-white\/20 {
     background: rgba(10, 59, 20, 0.16) !important;
+    height: 6px !important;
 }
 
 #storyProgressBar {
@@ -714,51 +725,49 @@
 }
 
 #storyCategoryBadge {
-    background: rgba(140, 4, 11, 0.12) !important;
-    color: #8c040b !important;
-    border: 1px solid rgba(140, 4, 11, 0.25);
+    background: #8c040b !important;
+    color: #f5e9dc !important;
+    padding: 3px 10px !important;
 }
 
 #storyTitle,
-.story-close-btn {
+#storySheetModal button[onclick="closeStoryModal()"] {
     color: #111111 !important;
 }
 
-.story-close-btn:hover {
-    color: #8c040b !important;
+#storyMediaContainer {
+    background: #fdf8f2 !important;
+    border: 1.5px solid rgba(10, 59, 20, 0.25) !important;
+    border-radius: 20px !important;
+    margin: 10px 0 !important;
+    padding: 18px !important;
 }
 
 #storyMediaContainer p {
     background: #ffffff !important;
     color: #111111 !important;
-    border: 1.5px solid rgba(10, 59, 20, 0.28) !important;
+    border: 1px solid rgba(10, 59, 20, 0.2) !important;
     border-top: 3px solid #8c040b !important;
-    box-shadow: 0 8px 20px rgba(10, 59, 20, 0.08);
+    border-radius: 16px !important;
+    padding: 16px !important;
 }
 
-.story-footer {
-    border-top: 1px solid rgba(10, 59, 20, 0.22) !important;
+#storySheetModal .border-t {
+    border-color: rgba(10, 59, 20, 0.22) !important;
+    background: #efe0ce !important;
+    margin: 0 -16px -16px -16px !important;
+    padding: 12px 16px !important;
 }
 
-.story-nav-btn {
+#storySheetModal button[onclick*="navigateStory"] {
     background: #0a3b14 !important;
     color: #f5e9dc !important;
 }
 
-.story-copy-btn {
+#storySheetModal button[onclick*="copyCurrentStoryText"] {
     background: #8c040b !important;
     color: #f5e9dc !important;
 }
-        .layout-container { display: block !important; width: 100% !important; }
-        #mainContentArea { max-width: 100% !important; padding: 0 !important; }
-        .court-receipt, .ultra-glass, .sub-box {
-            background: #ffffff !important;
-            color: #000000 !important;
-            border: 1px solid #333 !important;
-            box-shadow: none !important;
-            page-break-inside: avoid !important;
-        }
-    }
     
 </style>
 </head>
