@@ -156,6 +156,8 @@
         html, body {
             overscroll-behavior-y: none;
             -webkit-overflow-scrolling: touch;
+            background-color: var(--sij-cream) !important;
+            color: var(--sij-green) !important;
         }
 
         body,
@@ -182,7 +184,7 @@
 
         #appHeader,
         html.dark #appHeader {
-            background-color: rgba(255, 250, 244, 0.97) !important;
+            background-color: var(--sij-cream-soft) !important;
             color: var(--sij-green) !important;
             border-bottom: 1px solid rgba(5, 51, 20, 0.22) !important;
             box-shadow: 0 8px 24px -12px rgba(5, 51, 20, 0.18), 0 1px 0 rgba(153, 4, 18, 0.45) !important;
@@ -207,24 +209,29 @@
             position: relative;
         }
 
+        /* سایدبار دسکتاپ: در موبایل و تبلت کاملاً مخفی */
         #desktopSidebar,
         html.dark #desktopSidebar {
-            display: none;
+            display: none !important;
+            position: static !important;
             width: 285px;
             flex-shrink: 0;
             padding: 24px 16px;
             height: calc(100dvh - 65px);
-            position: sticky;
-            top: 65px;
             flex-direction: column;
-            background: rgba(255, 250, 244, 0.96) !important;
+            background: var(--sij-cream-soft) !important;
             color: var(--sij-green) !important;
             border-left: 1px solid rgba(5, 51, 20, 0.22) !important;
             z-index: 40;
         }
 
         @media (min-width: 1024px) {
-            #desktopSidebar { display: flex; }
+            #desktopSidebar,
+            html.dark #desktopSidebar {
+                display: flex !important;
+                position: sticky !important;
+                top: 65px;
+            }
             .floating-nav { display: none !important; }
             #mainContentArea {
                 flex: 1;
@@ -317,16 +324,33 @@
         body.high-contrast { filter: contrast(125%); }
         body.high-contrast .ultra-glass { border-color: var(--sij-green) !important; }
 
+        /* منوی تنظیمات و مودال‌ها: مات و کاملاً خوانا */
+        #settingsDropdown,
         .settings-glass,
+        html.dark #settingsDropdown,
         html.dark .settings-glass {
-            background: rgba(255, 250, 244, 0.99) !important;
+            background: var(--sij-cream-soft) !important;
             color: var(--sij-green) !important;
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid rgba(5, 51, 20, 0.28) !important;
+            opacity: 1 !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: 1.5px solid rgba(5, 51, 20, 0.3) !important;
             border-radius: 24px;
-            z-index: 260 !important;
-            box-shadow: 0 24px 54px rgba(5, 51, 20, 0.2);
+            z-index: 400 !important;
+            box-shadow: 0 24px 54px rgba(5, 51, 20, 0.28) !important;
+        }
+
+        #settingsDropdown button,
+        #settingsDropdown span,
+        #settingsDropdown label {
+            color: var(--sij-green) !important;
+            -webkit-text-fill-color: var(--sij-green) !important;
+        }
+
+        #settingsDropdown select {
+            background-color: var(--sij-green) !important;
+            color: var(--sij-cream) !important;
+            -webkit-text-fill-color: var(--sij-cream) !important;
         }
 
         body.oled-mode {
@@ -449,6 +473,7 @@
         .perforated-line::before { right: -20px; }
         .perforated-line::after { left: -20px; }
 
+        /* رفع محو شدن تیترهای گرادیانی و برچسب‌ها */
         .bg-clip-text,
         [class*="from-amber-"],
         [class*="to-rose-"] {
@@ -603,50 +628,31 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* داک شناور قفل‌شده در پایین صفحه بدون باکس سیاه SVG */
+        .neon-wave-bg,
+        .nav-indicator-pill {
+            display: none !important;
+        }
+
         .floating-nav {
-            position: fixed;
-            bottom: calc(12px + var(--tg-safe-bottom));
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 20px);
-            max-width: 460px;
-            height: 76px;
-            z-index: 90;
+            position: fixed !important;
+            bottom: calc(12px + var(--tg-safe-bottom)) !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: calc(100% - 20px) !important;
+            max-width: 460px !important;
+            height: 66px !important;
+            z-index: 220 !important;
             background: var(--sij-green) !important;
-            border-radius: 28px !important;
-            border: none !important;
+            border: 1.5px solid var(--sij-red) !important;
+            border-radius: 26px !important;
             box-shadow: 0 14px 32px rgba(5, 51, 20, 0.45) !important;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            padding: 4px 8px 8px 8px;
-            overflow: visible !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-around !important;
+            padding: 4px 8px !important;
+            overflow: hidden !important;
         }
-
-        .neon-wave-bg {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 76px;
-            z-index: 0;
-            pointer-events: none;
-            filter: drop-shadow(0 0 8px rgba(153, 4, 18, 0.45));
-        }
-
-        .neon-wave-path {
-            fill: var(--sij-green) !important;
-            stroke: var(--sij-cream) !important;
-            stroke-width: 1.8 !important;
-        }
-
-        .neon-wave-red-accent {
-            fill: none;
-            stroke: var(--sij-red-bright) !important;
-            stroke-width: 2.4 !important;
-        }
-
-        .nav-indicator-pill { display: none !important; }
 
         .nav-btn,
         .nav-btn i,
@@ -674,23 +680,6 @@
         }
 
         .nav-btn i { font-size: 15px; transition: transform 0.25s ease, color 0.25s ease; }
-
-        .nav-btn.nav-center-wave { transform: translateY(-14px); }
-
-        .nav-btn.nav-center-wave i {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--sij-red), var(--sij-green-mid)) !important;
-            border: 1.5px solid var(--sij-cream) !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: var(--sij-cream-soft) !important;
-            -webkit-text-fill-color: var(--sij-cream-soft) !important;
-            box-shadow: 0 0 14px rgba(153, 4, 18, 0.7);
-        }
 
         .nav-btn.active-tab,
         .nav-btn.active-tab i,
@@ -821,8 +810,7 @@
             .perforated-line { border-bottom: 1px dashed #000000 !important; background: none !important; }
         }
     </style>
-</head>
- 
+
 </head>
 <body class="bg-[#f4f6fa] dark:bg-[#041416] text-slate-800 dark:text-slate-100 min-h-screen">
 
