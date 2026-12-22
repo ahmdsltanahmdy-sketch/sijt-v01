@@ -101,172 +101,14 @@
                 }
             }
         };
-    </script>
-<style id="sij-theme-override">
-    :root {
-        --sij-cream: #f6e7d8;
-        --sij-cream-soft: #fffaf4;
-        --sij-green: #053314;
-        --sij-green-mid: #0b4a20;
-        --sij-red: #990412;
-        --sij-red-bright: #c4081a;
-    }
-
-    /* بوم اصلی کرم با متن سبز تیره */
-    body,
-    html.dark body {
-        background-color: var(--sij-cream) !important;
-        color: var(--sij-green) !important;
-        background-image:
-            radial-gradient(rgba(5, 51, 20, 0.09) 1px, transparent 1px),
-            radial-gradient(at 0% 0%, rgba(153, 4, 18, 0.10) 0px, transparent 48%),
-            radial-gradient(at 100% 10%, rgba(5, 51, 20, 0.10) 0px, transparent 55%) !important;
-        background-size: 16px 16px, 100% 100%, 100% 100% !important;
-    }
-
-    /* هدر و سایدبار */
-    #appHeader,
-    html.dark #appHeader,
-    #desktopSidebar,
-    html.dark #desktopSidebar {
-        background-color: rgba(255, 250, 244, 0.96) !important;
-        color: var(--sij-green) !important;
-        border-color: rgba(5, 51, 20, 0.22) !important;
-    }
-
-    /* کارت‌ها و باکس‌های روشن با خوانایی بالا */
-    .ultra-glass,
-    html.dark .ultra-glass,
-    .settings-glass,
-    html.dark .settings-glass,
-    .court-receipt,
-    html.dark .court-receipt {
-        background: var(--sij-cream-soft) !important;
-        color: var(--sij-green) !important;
-        border: 1px solid rgba(5, 51, 20, 0.24) !important;
-        box-shadow: 0 10px 26px -14px rgba(5, 51, 20, 0.22) !important;
-    }
-
-    .sub-box,
-    html.dark .sub-box {
-        background: rgba(5, 51, 20, 0.06) !important;
-        color: var(--sij-green) !important;
-        border: 1px solid rgba(5, 51, 20, 0.18) !important;
-    }
-
-    /* اصلاح متن‌های گرادیانی / محو در کارت‌ها */
-    .bg-clip-text,
-    [class*="from-amber-"],
-    [class*="to-rose-"] {
-        -webkit-text-fill-color: var(--sij-green) !important;
-        color: var(--sij-green) !important;
-        background-image: none !important;
-    }
-
-    /* حفظ کنتراست عالی روی دکمه‌ها و بج‌های قرمز/سبز تیره */
-    .bg-rose-600,
-    [class*="bg-gradient-to-r"],
-    [class*="bg-gradient-to-tr"],
-    .nav-btn.active-tab,
-    .desktop-nav-item.active {
-        color: var(--sij-cream-soft) !important;
-        -webkit-text-fill-color: var(--sij-cream-soft) !important;
-    }
-
-    .bg-rose-600 *,
-    [class*="bg-gradient-to-r"] *,
-    [class*="bg-gradient-to-tr"] *,
-    .desktop-nav-item.active * {
-        color: var(--sij-cream-soft) !important;
-        -webkit-text-fill-color: var(--sij-cream-soft) !important;
-    }
-
-    /* فیلترهای افقی (مثل «دیون، چک و مالیات» و «اجرای احکام») */
-    #toolsFilterBar .tool-filter-btn:not(.active),
-    #knowledgeFilterPills .k-pill:not(.active) {
-        background: var(--sij-green) !important;
-        color: var(--sij-cream) !important;
-        border: 1px solid rgba(153, 4, 18, 0.45) !important;
-    }
-
-    /* باکس‌های جستجو، select و textarea تیره با متن کرم روشن */
-    input,
-    select,
-    textarea,
-    html.dark input,
-    html.dark select,
-    html.dark textarea {
-        background-color: var(--sij-green) !important;
-        color: var(--sij-cream) !important;
-        -webkit-text-fill-color: var(--sij-cream) !important;
-        border-color: rgba(153, 4, 18, 0.45) !important;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-        color: rgba(246, 231, 216, 0.72) !important;
-        -webkit-text-fill-color: rgba(246, 231, 216, 0.72) !important;
-    }
-
-    /* بج‌های کوچک مثل «۱ نکته جدید» و «تهران ۵°C» */
-    #storiesUnreadBadge,
-    #dashboardWeatherBadge {
-        background: var(--sij-red) !important;
-        color: var(--sij-cream-soft) !important;
-        -webkit-text-fill-color: var(--sij-cream-soft) !important;
-    }
-
-    /* استوری‌ها */
-    #storyHighlightsContainer span {
-        color: var(--sij-green) !important;
-        -webkit-text-fill-color: var(--sij-green) !important;
-    }
-
-    /* داک موج‌دار پایین با سه رنگ شما */
-    .neon-wave-path {
-        fill: var(--sij-green) !important;
-        stroke: var(--sij-cream) !important;
-        stroke-width: 1.8 !important;
-    }
-
-    .neon-wave-red-accent {
-        stroke: var(--sij-red-bright) !important;
-        stroke-width: 2.4 !important;
-    }
-
-    .nav-btn {
-        color: var(--sij-cream) !important;
-        -webkit-text-fill-color: var(--sij-cream) !important;
-    }
-
-    .nav-btn.active-tab,
-    .nav-btn.active-tab i,
-    .nav-btn.active-tab span {
-        color: #ffccd2 !important;
-        -webkit-text-fill-color: #ffccd2 !important;
-    }
-
-    .nav-btn.nav-center-wave i {
-        background: linear-gradient(135deg, var(--sij-red), var(--sij-green-mid)) !important;
-        border: 1.5px solid var(--sij-cream) !important;
-        color: var(--sij-cream-soft) !important;
-        -webkit-text-fill-color: var(--sij-cream-soft) !important;
-    }
-
-    .perforated-line::before,
-    .perforated-line::after,
-    html.dark .perforated-line::before,
-    html.dark .perforated-line::after {
-        background-color: var(--sij-cream) !important;
-    }
-<!-- استایل‌های طراحی جهانی (Universal Design)، متریال، استوری‌ها، تبلت، چاپ A4 و پشته لایه‌ها -->
-    <style>
+<style>
         :root {
             --selected-font: 'Vazirmatn FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
             --app-font-size: 13.5px;
             --line-height: 1.9;
             --sij-cream: #f6e7d8;
             --sij-cream-soft: #fffaf4;
+            --sij-cream-muted: #efe0cf;
             --sij-green: #053314;
             --sij-green-mid: #0b4a20;
             --sij-red: #990412;
@@ -607,7 +449,6 @@
         .perforated-line::before { right: -20px; }
         .perforated-line::after { left: -20px; }
 
-        /* رفع محو شدن تیترهای گرادیانی و برچسب‌ها */
         .bg-clip-text,
         [class*="from-amber-"],
         [class*="to-rose-"] {
@@ -628,7 +469,6 @@
             -webkit-text-fill-color: var(--sij-green) !important;
         }
 
-        /* فیلترهای افقی */
         #toolsFilterBar .tool-filter-btn:not(.active),
         #knowledgeFilterPills .k-pill:not(.active) {
             background: var(--sij-green) !important;
@@ -637,7 +477,6 @@
             border: 1px solid rgba(153, 4, 18, 0.45) !important;
         }
 
-        /* ورودی‌ها با کنتراست بالا و جهت درست */
         input,
         select,
         textarea,
@@ -657,7 +496,6 @@
             -webkit-text-fill-color: rgba(246, 231, 216, 0.72) !important;
         }
 
-        /* دکمه‌های اصلی و گرادیانی کارت‌ها */
         .tool-card button[class*="bg-gradient"],
         .tool-card button[onclick*="calculate"],
         .tool-card button[onclick*="checkJurisdiction"],
@@ -678,13 +516,12 @@
             -webkit-text-fill-color: var(--sij-cream-soft) !important;
         }
 
-        /* چیپ‌های سریع مبالغ */
         .quick-chip {
             padding: 3px 8px;
             border-radius: 9px;
             font-size: 10.5px;
             font-weight: 700;
-            background: #efe0cf !important;
+            background: var(--sij-cream-muted) !important;
             color: var(--sij-green) !important;
             -webkit-text-fill-color: var(--sij-green) !important;
             border: 1px solid rgba(5, 51, 20, 0.35) !important;
@@ -700,7 +537,6 @@
             transform: translateY(-1px);
         }
 
-        /* آیکون‌ها و کنترل‌های هدر کارت‌ها */
         .tool-card-header { cursor: pointer; transition: opacity 0.2s ease; }
         .tool-card-header:hover { opacity: 0.92; }
         .tool-card-body { transition: all 0.25s ease-out; }
@@ -767,7 +603,6 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* داک شناور موج‌دار */
         .floating-nav {
             position: fixed;
             bottom: calc(12px + var(--tg-safe-bottom));
@@ -986,6 +821,7 @@
             .perforated-line { border-bottom: 1px dashed #000000 !important; background: none !important; }
         }
     </style>
+</head>
  
 </head>
 <body class="bg-[#f4f6fa] dark:bg-[#041416] text-slate-800 dark:text-slate-100 min-h-screen">
