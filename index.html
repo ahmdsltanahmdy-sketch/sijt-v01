@@ -848,6 +848,135 @@
             .perforated-line { border-bottom: 1px dashed #000000 !important; background: none !important; }
         }
     </style>
+    <style>
+        :root {
+            --selected-font: 'Vazirmatn FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+            --app-font-size: 13.5px;
+            --line-height: 1.9;
+            /* جابه‌جایی کرم و سبز جنگلی: بوم کرم، تایپوگرافی و حاشیه سبز تیره */
+            --bg-canvas-light: #f6e7d8;
+            --bg-canvas-dark: #f6e7d8;
+            --card-surface-light: rgba(246, 231, 216, 0.94);
+            --card-surface-dark: rgba(246, 231, 216, 0.92);
+            --border-light: rgba(5, 51, 20, 0.24);
+            --border-dark: rgba(5, 51, 20, 0.28);
+            --forest-deep: #053314;
+            --forest-elevated: #08421b;
+            --cream-ink: #f6e7d8;
+            --crimson-royal: #990412;
+            --crimson-bright: #b90718;
+            --gold-accent: #053314;
+            --burgundy-accent: #990412;
+            --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
+            --tg-safe-top: env(safe-area-inset-top, 0px);
+            --app-viewport-height: 100dvh;
+        }
+
+        body,
+        html.dark body {
+            background-color: #f6e7d8 !important;
+            color: #053314 !important;
+            background-image:
+                radial-gradient(rgba(5, 51, 20, 0.10) 1px, transparent 1px),
+                radial-gradient(at 0% 0%, rgba(153, 4, 18, 0.12) 0px, transparent 48%),
+                radial-gradient(at 100% 10%, rgba(5, 51, 20, 0.12) 0px, transparent 55%) !important;
+            background-size: 16px 16px, 100% 100%, 100% 100% !important;
+        }
+
+        #appHeader,
+        html.dark #appHeader {
+            background-color: rgba(246, 231, 216, 0.97) !important;
+            border-bottom: 1px solid rgba(5, 51, 20, 0.24) !important;
+            box-shadow: 0 8px 24px -12px rgba(5, 51, 20, 0.2), 0 1px 0 rgba(153, 4, 18, 0.45) !important;
+        }
+
+        #desktopSidebar,
+        html.dark #desktopSidebar {
+            background: rgba(246, 231, 216, 0.92) !important;
+            border-left: 1px solid rgba(5, 51, 20, 0.22) !important;
+        }
+
+        .ultra-glass,
+        html.dark .ultra-glass {
+            background: rgba(246, 231, 216, 0.92) !important;
+            color: #053314 !important;
+            border: 1px solid rgba(5, 51, 20, 0.24) !important;
+            border-top: 1px solid rgba(8, 66, 27, 0.35) !important;
+            box-shadow: 0 14px 32px -14px rgba(5, 51, 20, 0.18) !important;
+        }
+
+        .sub-box,
+        html.dark .sub-box {
+            background: rgba(5, 51, 20, 0.06) !important;
+            color: #053314 !important;
+            border: 1px solid rgba(5, 51, 20, 0.2) !important;
+        }
+
+        .settings-glass,
+        html.dark .settings-glass {
+            background: rgba(246, 231, 216, 0.99) !important;
+            color: #053314 !important;
+            border: 1px solid rgba(5, 51, 20, 0.3) !important;
+        }
+
+        .court-receipt,
+        html.dark .court-receipt {
+            background: linear-gradient(180deg, #f6e7d8 0%, #efe0cf 100%) !important;
+            color: #053314 !important;
+            border: 1px solid rgba(5, 51, 20, 0.32) !important;
+            border-top: 3px solid #990412 !important;
+        }
+
+        .desktop-nav-item,
+        html.dark .desktop-nav-item {
+            color: #053314 !important;
+        }
+
+        .desktop-nav-item.active {
+            color: #f6e7d8 !important;
+            background: linear-gradient(135deg, #990412, #053314) !important;
+            border-color: #053314 !important;
+        }
+
+        .neon-wave-path {
+            fill: rgba(246, 231, 216, 0.98) !important;
+            stroke: #053314 !important;
+            stroke-width: 2 !important;
+        }
+
+        .neon-wave-red-accent {
+            stroke: #990412 !important;
+            stroke-width: 2.4 !important;
+        }
+
+        .nav-btn {
+            color: rgba(5, 51, 20, 0.78) !important;
+        }
+
+        .nav-btn.active-tab,
+        .nav-btn.active-tab i {
+            color: #990412 !important;
+        }
+
+        .nav-btn.nav-center-wave i {
+            background: linear-gradient(135deg, #990412, #053314) !important;
+            border-color: #053314 !important;
+            color: #f6e7d8 !important;
+        }
+
+        #floatingAudioPlayer {
+            background: rgba(246, 231, 216, 0.98) !important;
+            color: #053314 !important;
+            border: 1px solid #053314 !important;
+        }
+
+        .perforated-line::before,
+        .perforated-line::after,
+        html.dark .perforated-line::before,
+        html.dark .perforated-line::after {
+            background-color: #f6e7d8 !important;
+        }
+    </style>
 </head>
 <body class="bg-[#f4f6fa] dark:bg-[#041416] text-slate-800 dark:text-slate-100 min-h-screen">
 
