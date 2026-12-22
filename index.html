@@ -2549,38 +2549,39 @@
     </div>
 
     <!-- مودال استوری آموزشی پویا (با پشتیبانی از تصویر و ناوبری استوری قبلی/بعدی) -->
-    <div id="storySheetModal" class="hidden fixed inset-0 z-[140] bg-black/92 flex items-center justify-center p-4">
-        <div class="relative w-full max-w-md h-[80vh] bg-slate-950 rounded-3xl overflow-hidden flex flex-col justify-between p-4 border border-amber-500/30 shadow-2xl">
-            <div class="space-y-2.5 z-10">
-                <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
-                    <div id="storyProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-100" style="width: 0%;"></div>
-                </div>
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-2 space-x-reverse">
-                        <span id="storyCategoryBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold">نکته آموزشی</span>
-                        <span id="storyTitle" class="text-xs font-black text-white">عنوان نکته</span>
-                    </div>
-                    <button onclick="closeStoryModal();" class="text-white hover:text-rose-500 border-none bg-transparent cursor-pointer btn-spring">
-                        <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
-                </div>
+    <!-- مودال استوری آموزشی پویا -->
+<div id="storySheetModal" class="hidden fixed inset-0 z-[140] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="story-modal-card relative w-full max-w-md h-[80vh] rounded-3xl overflow-hidden flex flex-col justify-between p-4 shadow-2xl">
+        <div class="space-y-2.5 z-10">
+            <div class="w-full h-1.5 rounded-full overflow-hidden story-progress-track">
+                <div id="storyProgressBar" class="h-full transition-all duration-100" style="width: 0%;"></div>
             </div>
-
-            <div id="storyMediaContainer" class="flex-1 flex flex-col items-center justify-center text-center p-3 text-white text-xs leading-loose selectable-text overflow-y-auto space-y-3"></div>
-
-            <div class="flex items-center justify-between pt-2 border-t border-white/10 z-10 text-xs">
-                <button onclick="navigateStory(-1);" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border-none cursor-pointer font-bold btn-spring">
-                    <i class="fa-solid fa-chevron-right ml-1"></i> قبلی
-                </button>
-                <button onclick="copyCurrentStoryText();" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-400 border-none cursor-pointer font-bold btn-spring">
-                    <i class="fa-solid fa-copy ml-1"></i> کپی متن
-                </button>
-                <button onclick="navigateStory(1);" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border-none cursor-pointer font-bold btn-spring">
-                    بعدی <i class="fa-solid fa-chevron-left mr-1"></i>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <span id="storyCategoryBadge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold">نکته آموزشی</span>
+                    <span id="storyTitle" class="text-xs font-black">عنوان نکته</span>
+                </div>
+                <button onclick="closeStoryModal();" class="story-close-btn border-none bg-transparent cursor-pointer btn-spring">
+                    <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
         </div>
+
+        <div id="storyMediaContainer" class="flex-1 flex flex-col items-center justify-center text-center p-3 text-xs leading-loose selectable-text overflow-y-auto space-y-3"></div>
+
+        <div class="flex items-center justify-between pt-2.5 z-10 text-xs story-footer">
+            <button onclick="navigateStory(-1);" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-nav-btn">
+                <i class="fa-solid fa-chevron-right ml-1"></i> قبلی
+            </button>
+            <button onclick="copyCurrentStoryText();" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-copy-btn">
+                <i class="fa-solid fa-copy ml-1"></i> کپی متن
+            </button>
+            <button onclick="navigateStory(1);" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-nav-btn">
+                بعدی <i class="fa-solid fa-chevron-left mr-1"></i>
+            </button>
+        </div>
     </div>
+</div>
 
     <!-- مودال تور راهنمای اولیه (Onboarding Walkthrough) -->
     <div id="onboardingModal" class="hidden fixed inset-0 z-[145] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
