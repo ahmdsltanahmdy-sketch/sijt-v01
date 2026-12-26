@@ -671,6 +671,24 @@
         transform: scale(1);
     }
 
+    /* ← اینجا اضافه شود: */
+    .nav-btn svg {
+        width: 21px;
+        height: 21px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-btn.active-tab svg {
+        stroke: var(--neon-glow);
+        transform: translateY(-4px) scale(1.08);
+        filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.7));
+    }
+
     /* دراورها، پخش‌کننده صوتی و سایر بخش‌ها */
     .bottom-drawer {
         display: none;
@@ -1086,14 +1104,25 @@
         <div id="collapsingSearchRow" class="max-w-7xl mx-auto px-4 pb-2.5 pt-1 transition-all duration-300">
             <div class="relative w-full">
                 <input type="text" id="searchInput" oninput="debouncedSearch(this.value);" placeholder="جستجوی فراگیر در کل سامانه (قوانین، اصطلاحات، ۱۸ ابزار محاسباتی، کارتابل، مدیا)..." class="w-full bg-slate-100 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-2xl px-4 py-2.5 pr-10 pl-20 text-xs border border-black/10 dark:border-white/15 focus:outline-none focus:border-amber-500 transition shadow-inner">
-                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400 text-xs pointer-events-none"></i>
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="M20 20l-3.8-3.8" stroke="#a47e4f"/>
+    <circle cx="11" cy="11" r="2.5" stroke-opacity="0.5"/>
+</svg>
 
                 <div class="absolute left-3 top-2 flex items-center space-x-1.5 space-x-reverse">
                     <button id="clearSearchBtn" onclick="clearSearchInput();" class="hidden text-slate-400 hover:text-slate-200 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
                         <i class="fa-solid fa-xmark text-xs"></i>
                     </button>
                     <button onclick="startVoiceDictation('searchInput'); triggerHaptic('light');" aria-label="جستجوی صوتی" title="تایپ صوتی" class="text-amber-500 hover:text-amber-400 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
-                        <i class="fa-solid fa-microphone text-xs"></i>
+                        <button onclick="startVoiceDictation('searchInput'); triggerHaptic('light');" aria-label="جستجوی صوتی" title="تایپ صوتی" class="text-amber-500 hover:text-amber-400 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
+    <!-- جایگزین <i class="fa-solid fa-microphone text-xs"></i> -->
+    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="3" width="6" height="11" rx="3"/>
+        <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M9 21h6"/>
+        <path d="M2.5 9.5a10 10 0 0 0 0 5M21.5 9.5a10 10 0 0 1 0 5" stroke="#a47e4f"/>
+    </svg>
+</button>
                     </button>
                     <button onclick="openAdvancedSearchModal(); triggerHaptic('light');" aria-label="جستجوی آنلاین" title="جستجو در پایگاه ملی قوانین (گوگل)" class="text-slate-400 hover:text-rose-500 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
                         <i class="fa-solid fa-globe text-xs"></i>
@@ -1176,29 +1205,56 @@
         </defs>
         <path id="neonWavePath" d="M 10 66 L 316 66 C 336 66, 344 10, 368 10 C 392 10, 400 66, 412 66" />
     </svg>
-    <div id="navIndicatorPill" class="nav-indicator-pill"></div>
-
     <button onclick="switchHub('hub-tools'); triggerHaptic('selection');" class="nav-btn active-tab btn-spring" data-hub="hub-tools">
-        <i class="fa-solid fa-toolbox"></i>
-        <span>محاسبات</span>
-    </button>
-    <button onclick="switchHub('hub-knowledge'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-knowledge">
-        <i class="fa-solid fa-book-bookmark"></i>
-        <span>قوانین</span>
-    </button>
-    <button onclick="switchHub('hub-advisory'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-advisory">
-        <i class="fa-solid fa-user-tie"></i>
-        <span>مشاوره</span>
-    </button>
-    <button onclick="switchHub('hub-workspace'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-workspace">
-        <i class="fa-solid fa-folder-tree"></i>
-        <span>کارتابل</span>
-    </button>
-    <button onclick="openMediaDrawer(); triggerHaptic('light');" class="nav-btn btn-spring" data-hub="hub-media">
-        <i class="fa-solid fa-photo-film"></i>
-        <span>مدیا</span>
-    </button>
-</nav>
+    <!-- جعبه‌ابزار و محاسبات با ترازو -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="2.5"/>
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        <path d="M12 11v5M9 13h6"/>
+        <path d="M3 11.5h18" stroke-opacity="0.45"/>
+    </svg>
+    <span>محاسبات</span>
+</button>
+
+<button onclick="switchHub('hub-knowledge'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-knowledge">
+    <!-- کتاب قانون با نشانک -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <path d="M12 7v5M9.5 8.5h5" stroke="#a47e4f"/>
+        <path d="M15 2v6l-2-1.5L11 8V2" stroke-opacity="0.6"/>
+    </svg>
+    <span>قوانین</span>
+</button>
+
+<button onclick="switchHub('hub-advisory'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-advisory">
+    <!-- کیف وکالت و نشان مشاوره -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.5" y="7" width="19" height="13" rx="2.5"/>
+        <path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/>
+        <circle cx="12" cy="13.5" r="2.2" stroke="#a47e4f"/>
+        <path d="M2.5 12h7M14.5 12h7" stroke-opacity="0.45"/>
+    </svg>
+    <span>مشاوره</span>
+</button>
+
+<button onclick="switchHub('hub-workspace'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-workspace">
+    <!-- پوشه درختی کارتابل -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
+        <path d="M8 12h8M8 15.5h5" stroke="#a47e4f"/>
+    </svg>
+    <span>کارتابل</span>
+</button>
+
+<button onclick="openMediaDrawer(); triggerHaptic('light');" class="nav-btn btn-spring" data-hub="hub-media">
+    <!-- پخش و موج صوتی پادکست -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 6.5v11a1 1 0 0 0 1.5.86l9.5-5.5a1 1 0 0 0 0-1.72l-9.5-5.5A1 1 0 0 0 7 6.5z"/>
+        <path d="M3 9.5v5M21 9.5v5" stroke="#a47e4f"/>
+    </svg>
+    <span>مدیا</span>
+</button>
 
 
             <!-- شروع کانتینر اصلی صفحات و فرم‌های دادرسی -->
@@ -1471,8 +1527,14 @@
                         <div id="toolCard-4" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border-r-4 border-r-chroma-property" data-tool-cat="cat-contracts" data-keywords="پیش فروش مسکن آپارتمان تاخیر تحویل سازنده اجرت المثل وجه التزام ماده ۶">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-sky-500 flex items-center">
-                                    <i class="fa-solid fa-building-circle-exclamation ml-1.5 text-amber-500"></i> جریمه تأخیر تحویل آپارتمان پیش‌فروش
-                                </span>
+                                    <span class="font-bold text-xs text-sky-500 flex items-center">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5.5 9.5V20h13V9.5"/>
+        <rect x="9.5" y="13" width="5" height="7" rx="0.8" stroke="#a47e4f"/>
+    </svg>
+    جریمه تأخیر تحویل آپارتمان پیش‌فروش
+</span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">ماده ۶ مصوب ۱۳۸۹</span>
                                     <button type="button" onclick="resetToolCard('toolCard-4');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
@@ -1644,8 +1706,13 @@
                         <div id="toolCard-7" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border-r-4 border-r-chroma-criminal" data-tool-cat="cat-penal" data-keywords="دیه ارش تغلیظ ماه حرام تصادف صدمه شکستگی جراحت پزشکی قانونی">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-rose-500 flex items-center">
-                                    <i class="fa-solid fa-person-falling-burst ml-1.5 text-amber-500"></i> تجمیع چندگانه دیات و ارش (نرخ ۱۴۰۵)
-                                </span>
+<span class="font-bold text-xs text-rose-500 flex items-center">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l8 3.5v5.5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6.5L12 3z"/>
+        <path d="M8.5 12h7M12 8.5v7" stroke="#a47e4f"/>
+    </svg>
+    تجمیع چندگانه دیات و ارش (نرخ ۱۴۰۵)
+</span>                              
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">تغلیظ و ارش</span>
                                     <button type="button" onclick="resetToolCard('toolCard-7');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
@@ -1782,8 +1849,13 @@
                         <div id="toolCard-10" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border-r-4 border-r-chroma-peace" data-tool-cat="cat-penal" data-keywords="افت قیمت خودرو تصادف شاسی سقف رنگ دادگاه صلح">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-emerald-600 dark:text-emerald-400 flex items-center">
-                                    <i class="fa-solid fa-car-burst ml-1.5 text-amber-500"></i> افت قیمت خودرو در تصادفات (دادگاه صلح)
-                                </span>
+                                    <span class="font-bold text-xs text-emerald-600 dark:text-emerald-400 flex items-center">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l8 3.5v5.5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6.5L12 3z"/>
+        <path d="M8.5 12h7M12 8.5v7" stroke="#a47e4f"/>
+    </svg>
+    افت قیمت خودرو در تصادفات (دادگاه صلح)
+</span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">معیار کارشناسان</span>
                                     <button type="button" onclick="resetToolCard('toolCard-10');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
@@ -1932,8 +2004,15 @@
                         <div id="toolCard-13" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border-r-4 border-r-chroma-commercial" data-tool-cat="cat-contracts" data-keywords="حق التحریر دفترخانه اسناد رسمی سند قطعی وکالت خودرو رهن">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-amber-600 dark:text-amber-400 flex items-center">
-                                    <i class="fa-solid fa-stamp ml-1.5 text-rose-500"></i> محاسبه حق‌التحریر دفاتر اسناد رسمی
-                                </span>
+                                    <span class="font-bold text-xs text-amber-600 dark:text-amber-400 flex items-center">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="6" height="6" rx="1"/>
+        <rect x="14" y="4" width="6" height="6" rx="1"/>
+        <rect x="4" y="14" width="6" height="6" rx="1"/>
+        <path d="M14 15.5l2 2 4-4" stroke="#a47e4f"/>
+    </svg>
+    محاسبه حق‌التحریر دفاتر اسناد رسمی
+</span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">اسناد و وکالت</span>
                                     <button type="button" onclick="resetToolCard('toolCard-13');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
@@ -2151,8 +2230,14 @@
                         <div id="toolCard-17" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border-r-4 border-r-chroma-property" data-tool-cat="cat-contracts" data-keywords="مالیات انتقال ملک سرقفلی ارزش معاملاتی ماده ۵۹ دارایی">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-sky-500 flex items-center">
-                                    <i class="fa-solid fa-house-lock ml-1.5 text-amber-500"></i> مالیات نقل و انتقال املاک و سرقفلی (ماده ۵۹ ق.م.م)
-                                </span>
+                                    <span class="font-bold text-xs text-sky-500 flex items-center">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5.5 9.5V20h13V9.5"/>
+        <rect x="9.5" y="13" width="5" height="7" rx="0.8" stroke="#a47e4f"/>
+    </svg>
+    مالیات نقل و انتقال املاک و سرقفلی (ماده ۵۹ ق.م.م)
+</span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">۵٪ و ۲٪ قانونی</span>
                                     <button type="button" onclick="resetToolCard('toolCard-17');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
@@ -2235,7 +2320,11 @@
                     <div id="subTab-terms" class="space-y-2.5 selectable-text">
                         <div class="relative">
                             <input type="text" id="termsLocalSearchInput" oninput="filterTermsLocal(this.value);" placeholder="جستجوی اختصاصی در واژگان و اصطلاحات حقوقی (مثلاً: اعسار، خیار، ارش)..." class="w-full bg-white dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs border border-black/10 dark:border-white/15 focus:outline-none focus:border-blue-500 transition shadow-sm">
-                            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-blue-500 text-xs pointer-events-none"></i>
+                           <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="M20 20l-3.8-3.8" stroke="#a47e4f"/>
+    <circle cx="11" cy="11" r="2.5" stroke-opacity="0.5"/>
+</svg>
                             <button id="clearTermsSearchBtn" onclick="document.getElementById('termsLocalSearchInput').value=''; filterTermsLocal('');" class="hidden absolute left-2.5 top-2.5 text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer">
                                 <i class="fa-solid fa-xmark text-xs"></i>
                             </button>
@@ -2353,7 +2442,14 @@
 
                             <div class="absolute left-2.5 flex items-center space-x-1 space-x-reverse">
                                 <button onclick="startVoiceDictation('aiPromptInput'); triggerHaptic('light');" aria-label="ورود صوتی چت" class="text-amber-500 hover:text-amber-400 p-1.5 cursor-pointer border-none bg-transparent btn-spring">
-                                    <i class="fa-solid fa-microphone text-xs"></i>
+                                    <button onclick="startVoiceDictation('searchInput'); triggerHaptic('light');" aria-label="جستجوی صوتی" title="تایپ صوتی" class="text-amber-500 hover:text-amber-400 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
+    <!-- جایگزین <i class="fa-solid fa-microphone text-xs"></i> -->
+    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="3" width="6" height="11" rx="3"/>
+        <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M9 21h6"/>
+        <path d="M2.5 9.5a10 10 0 0 0 0 5M21.5 9.5a10 10 0 0 1 0 5" stroke="#a47e4f"/>
+    </svg>
+</button>
                                 </button>
                                 <button id="aiSendBtn" onclick="runAiAssistant(); triggerHaptic('medium');" aria-label="ارسال به هوش مصنوعی" class="w-8 h-8 rounded-xl bg-gradient-to-r from-emerald-600 to-amber-500 text-white flex items-center justify-center cursor-pointer border-none shadow-md transition hover:opacity-90 btn-spring">
                                     <i class="fa-solid fa-arrow-up text-xs"></i>
@@ -2382,7 +2478,14 @@
                                 <label for="questionInput" class="text-xs font-bold text-slate-600 dark:text-slate-400 block text-right">شرح مسئله و سوابق اقدامات انجام‌شده:</label>
                                 <textarea id="questionInput" placeholder="مسئله حقوقی خود را با قید تاریخ وقوع، اقدامات انجام‌شده و وضعیت فعلی پرونده بنویسید..." class="w-full bg-slate-100 dark:bg-slate-900/90 text-slate-800 dark:text-amber-100 rounded-2xl p-3 pl-9 text-xs h-32 resize-none border border-black/10 dark:border-white/20 focus:outline-none focus:border-emerald-500 transition leading-relaxed"></textarea>
                                 <button onclick="startVoiceDictation('questionInput'); triggerHaptic('light');" aria-label="ورود صوتی پرسش" title="تایپ صوتی" class="absolute left-2.5 top-8 text-amber-500 hover:text-amber-600 text-xs p-1 cursor-pointer transition border-none bg-transparent btn-spring">
-                                    <i class="fa-solid fa-microphone"></i>
+                                    <button onclick="startVoiceDictation('searchInput'); triggerHaptic('light');" aria-label="جستجوی صوتی" title="تایپ صوتی" class="text-amber-500 hover:text-amber-400 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
+    <!-- جایگزین <i class="fa-solid fa-microphone text-xs"></i> -->
+    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="3" width="6" height="11" rx="3"/>
+        <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M9 21h6"/>
+        <path d="M2.5 9.5a10 10 0 0 0 0 5M21.5 9.5a10 10 0 0 1 0 5" stroke="#a47e4f"/>
+    </svg>
+</button>
                                 </button>
                             </div>
 
@@ -2497,7 +2600,14 @@
                                 <label for="caseNoteInput" class="text-xs font-bold text-slate-600 dark:text-slate-400 block text-right">گردش کار، دفاعیات، نکات ادله و اقرار شهود:</label>
                                 <textarea id="caseNoteInput" placeholder="متن خلاصه دفاعیه یا اقدامات بعدی پرونده..." class="w-full bg-slate-100 dark:bg-slate-900/90 text-slate-800 dark:text-amber-100 rounded-2xl p-3 pl-9 text-xs h-28 resize-none border border-black/10 dark:border-white/20 focus:outline-none focus:border-amber-500 transition leading-relaxed"></textarea>
                                 <button onclick="startVoiceDictation('caseNoteInput'); triggerHaptic('light');" aria-label="ورود صوتی یادداشت" title="تایپ صوتی" class="absolute left-2.5 top-8 text-amber-500 hover:text-amber-600 text-xs p-1 cursor-pointer transition border-none bg-transparent btn-spring">
-                                    <i class="fa-solid fa-microphone"></i>
+                                    <button onclick="startVoiceDictation('searchInput'); triggerHaptic('light');" aria-label="جستجوی صوتی" title="تایپ صوتی" class="text-amber-500 hover:text-amber-400 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
+    <!-- جایگزین <i class="fa-solid fa-microphone text-xs"></i> -->
+    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="3" width="6" height="11" rx="3"/>
+        <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M9 21h6"/>
+        <path d="M2.5 9.5a10 10 0 0 0 0 5M21.5 9.5a10 10 0 0 1 0 5" stroke="#a47e4f"/>
+    </svg>
+</button>
                                 </button>
                             </div>
 
@@ -3823,7 +3933,15 @@ if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#f5e9dc'
                 resBox.innerHTML = `
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 font-bold relative z-10">
-                            <span class="text-amber-600 dark:text-amber-400"><i class="fa-solid fa-stamp ml-1"></i> قبض رسمی نیم‌عشر دولتی</span>
+                            <span class="text-amber-600 dark:text-amber-400 flex items-center">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block ml-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="6" height="6" rx="1"/>
+        <rect x="14" y="4" width="6" height="6" rx="1"/>
+        <rect x="4" y="14" width="6" height="6" rx="1"/>
+        <path d="M14 15.5l2 2 4-4" stroke="#a47e4f"/>
+    </svg>
+    قبض رسمی نیم‌عشر دولتی
+</span>
                             <span class="hologram-badge px-2 py-0.5 rounded text-[10px] text-black font-black uppercase">حق اجرا</span>
                         </div>
                         <div class="text-emerald-600 dark:text-emerald-400 font-bold text-sm relative z-10">${escapeHTML(title)}</div>
