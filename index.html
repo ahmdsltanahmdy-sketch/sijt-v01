@@ -472,33 +472,20 @@
             box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.22);
         }
 
-        #settingsDropdown {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    top: auto;
-    bottom: calc(92px + var(--tg-safe-bottom));
-    width: auto;
-    max-width: 360px;
-    margin: 0 auto;
-    max-height: 75vh;
-    overflow-y: auto;
-    border-radius: 28px;
-    z-index: 260;
-    animation: slideUpDrawer 0.25s ease forwards;
-}
-
-@media (min-width: 640px) {
-    #settingsDropdown {
-        left: 16px;
-        right: auto;
-        top: 64px;
-        bottom: auto;
-        width: 320px;
-        margin: 0;
-        animation: none;
-    }
-}
+        @media (max-width: 639px) {
+            #settingsDropdown {
+                position: fixed;
+                left: 12px;
+                right: 12px;
+                top: auto;
+                bottom: calc(92px + var(--tg-safe-bottom));
+                width: auto;
+                max-height: 75vh;
+                overflow-y: auto;
+                border-radius: 28px;
+                animation: slideUpDrawer 0.25s ease forwards;
+            }
+        }
 
         .court-receipt {
             background: var(--bg-surface-solid);
@@ -1104,6 +1091,14 @@
             </div>
 
             <!-- منوی تنظیمات شخصی‌سازی (روی موبایل به صورت باتم‌شیت نرم باز می‌شود) -->
+            <div id="settingsDropdown" class="hidden absolute left-4 top-12 z-[260] w-80 settings-glass p-4 space-y-3.5 border border-black/10 dark:border-white/15 shadow-2xl">
+                <div class="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10">
+                    <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M4 6h16M4 12h16M4 18h16"/></svg> تنظیمات شخصی‌سازی و سامانه
+                    </span>
+                    <span class="text-[11px] text-slate-400 font-mono">v5.0 Ultra</span>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <button onclick="toggleTheme(); triggerHaptic('light');" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
                         <i class="fa-solid fa-circle-half-stroke text-[#a47e4f] ml-1.5"></i>
@@ -1196,13 +1191,7 @@
             </div>
         </div>
     </header>
-<div id="settingsDropdown" class="hidden absolute left-4 top-12 z-[260] w-80 settings-glass p-4 space-y-3.5 border border-black/10 dark:border-white/15 shadow-2xl">
-                <div class="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10">
-                    <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
-                        <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M4 6h16M4 12h16M4 18h16"/></svg> تنظیمات شخصی‌سازی و سامانه
-                    </span>
-                    <span class="text-[11px] text-slate-400 font-mono">v5.0 Ultra</span>
-                </div>
+
     <!-- کانتینر اصلی اپلیکیشن -->
     <div id="appRoot">
         <div class="layout-container">
