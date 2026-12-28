@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>سامانه هوشمند قضایی SIJ | نسخه پرچم‌دار v5.0 Enterprise</title>
+    <title>سامانه هوشمند قضایی SIJ | نسخه پرچم‌دار v5.5 Ultra Enterprise</title>
 
     <!-- متاتگ‌های تلگرام مینی‌اپ، PWA و بهینه‌سازی ویوپورت -->
     <meta name="theme-color" content="#0d5c3a">
@@ -103,7 +103,7 @@
         };
     </script>
 
-    <!-- استایل‌های بازطراحی‌شده، یکپارچه و بدون باگ -->
+    <!-- استایل‌های بازطراحی‌شده، یکپارچه و بدون باگ (نسخه v5.5) -->
     <style>
         :root {
             --selected-font: 'Vazirmatn FD', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
@@ -146,6 +146,47 @@
             --border-soft: rgba(255, 255, 255, 0.08);
             --border-strong: rgba(94, 234, 212, 0.24);
             --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* اسکرول‌بارهای سفارشی هماهنگ با پالت یشمی و برنز */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(13, 92, 58, 0.28);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-bronze);
+        }
+        html.dark ::-webkit-scrollbar-thumb,
+        body.oled-mode ::-webkit-scrollbar-thumb {
+            background: rgba(94, 234, 212, 0.22);
+        }
+
+        /* نوار پیشرفت روان اسپلش‌اسکرین */
+        @keyframes splashProgressFill {
+            0% { transform: scaleX(0); }
+            60% { transform: scaleX(0.75); }
+            100% { transform: scaleX(1); }
+        }
+        .splash-progress-fill {
+            transform-origin: right center;
+            animation: splashProgressFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* انیمیشن نرم ورود تب‌ها و زیرتب‌ها */
+        @keyframes tabFadeSlideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hub-section:not(.hidden),
+        .subtab-animate:not(.hidden) {
+            animation: tabFadeSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         /* حالت‌های دسترسی‌پذیری و صرفه‌جویی مصرف */
@@ -202,6 +243,16 @@
             -webkit-user-select: text;
         }
 
+        /* حلقه فوکوس کیبوردی تمیز (focus-visible) */
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--brand-bronze);
+            outline-offset: 2px;
+        }
+
         @media screen and (max-width: 768px) {
             input[type="text"],
             input[type="number"],
@@ -247,7 +298,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* اصلاح قطعی دکمه‌های گرادیانی (رفع مشکل سفید شدن) */
         button.bg-gradient-to-r,
         .bg-gradient-to-r {
             background: linear-gradient(135deg, var(--brand-jade) 0%, #147a4e 55%, var(--brand-bronze) 100%);
@@ -256,7 +306,6 @@
             box-shadow: 0 8px 20px -6px rgba(13, 92, 58, 0.35);
         }
 
-        /* اصلاح بیرون‌زدگی باکس‌های تاریخ و سال در کارت خسارت تأخیر تأدیه */
         #toolCard-2 .grid.grid-cols-2 > div {
             min-width: 0;
         }
@@ -271,7 +320,6 @@
             margin: 0;
         }
 
-        /* بهینه‌سازی جامع کنتراست در حالت شب و OLED */
         html.dark .bg-black\/5,
         body.oled-mode .bg-black\/5 {
             background-color: rgba(255, 255, 255, 0.06);
@@ -293,7 +341,6 @@
             color: #8fa196;
         }
 
-        /* نشانگر عددی (Badge) روی تب‌ها */
         .nav-badge-pill {
             position: absolute;
             top: 6px;
@@ -317,7 +364,6 @@
             display: none !important;
         }
 
-        /* آیکون‌های SVG یکپارچه */
         .sij-svg-icon {
             width: 17px;
             height: 17px;
@@ -329,12 +375,18 @@
             stroke-linejoin: round;
         }
 
+        /* افکت شیشه مات و سایه عمیق هدر هنگام اسکرول */
         #appHeader {
             background-color: var(--bg-surface);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border-soft);
             box-shadow: 0 4px 20px -12px rgba(13, 40, 26, 0.12);
+            transition: box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        #appHeader.header-scrolled {
+            background-color: var(--bg-surface-solid);
+            box-shadow: 0 10px 28px -12px rgba(13, 40, 26, 0.22);
         }
 
         #collapsingSearchRow {
@@ -353,6 +405,17 @@
             border: 1px solid var(--border-soft);
             border-radius: 16px;
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* استایل اختصاصی فلش منوهای کشویی (select) هماهنگ با پالت */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a47e4f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+            background-size: 15px 15px;
+            padding-left: 30px !important;
         }
 
         input::placeholder, textarea::placeholder {
@@ -376,7 +439,6 @@
             position: relative;
         }
 
-        /* سایدبار دسکتاپ جمع‌شو (Collapsible Sidebar) با اسکرول داخلی ایمن */
         #desktopSidebar {
             display: none;
             width: 285px;
@@ -523,9 +585,36 @@
             padding: 18px;
             border-radius: 26px;
             border: 1px solid var(--border-soft);
+            border-right: 4px solid var(--brand-jade);
+        }
+        /* رنگ‌بندی موضوعی ظریف روی کارت‌های ۱۸ ابزار */
+        .tool-card[data-tool-cat="cat-finance"] { border-right-color: #a47e4f; }
+        .tool-card[data-tool-cat="cat-execution"] { border-right-color: #0d5c3a; }
+        .tool-card[data-tool-cat="cat-family"] { border-right-color: #c4a071; }
+        .tool-card[data-tool-cat="cat-penal"] { border-right-color: #9e2a2b; }
+        .tool-card[data-tool-cat="cat-contracts"] { border-right-color: #147a4e; }
+        .tool-card[data-tool-cat="cat-procedural"] { border-right-color: #0d5c3a; }
+
+        /* حالت نمایش فشرده (Compact View) ابزارهای محاسباتی */
+        .tools-grid-responsive.compact-mode {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+        }
+        @media (min-width: 1024px) {
+            .tools-grid-responsive.compact-mode {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+        }
+        .tools-grid-responsive.compact-mode .tool-card {
+            padding: 12px;
+            border-radius: 20px;
+        }
+        .tools-grid-responsive.compact-mode .tool-card.collapsed .tool-card-header {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
-        /* انیمیشن نرم آکاردئون کارت‌های ابزار */
         .tool-card-body-wrap {
             display: grid;
             grid-template-rows: 1fr;
@@ -552,7 +641,6 @@
             color: var(--text-main);
         }
 
-        /* منوی تنظیمات اصلاح‌شده (مستقل از header و بدون تداخل transform) */
         #settingsBackdrop {
             position: fixed;
             inset: 0;
@@ -599,6 +687,7 @@
             }
         }
 
+        /* رسیدهای محاسباتی با واترمارک ظریف SIJ */
         .court-receipt {
             background: var(--bg-surface-solid);
             border: 1px solid var(--border-strong);
@@ -609,11 +698,28 @@
             color: var(--text-main);
             box-shadow: 0 12px 26px -10px rgba(13, 40, 26, 0.12);
         }
+        .court-receipt::after {
+            content: 'SIJ';
+            position: absolute;
+            left: 14px;
+            bottom: 8px;
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: rgba(13, 92, 58, 0.045);
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
 
         html.dark .court-receipt,
         body.oled-mode .court-receipt {
             background: #101914;
             border-color: rgba(94, 234, 212, 0.22);
+        }
+        html.dark .court-receipt::after,
+        body.oled-mode .court-receipt::after {
+            color: rgba(94, 234, 212, 0.05);
         }
 
         .hologram-badge {
@@ -755,7 +861,6 @@
             color: #ffffff;
         }
 
-        /* داک شناور موجی متحرک (Neon Wave Dock) */
         .floating-nav {
             position: fixed;
             bottom: calc(14px + var(--tg-safe-bottom));
@@ -886,6 +991,7 @@
             padding: 20px 20px calc(24px + var(--tg-safe-bottom)) 20px;
             box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.2);
             animation: slideUpDrawer 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            touch-action: pan-y;
         }
         .bottom-drawer.active-drawer { display: flex; flex-direction: column; }
 
@@ -923,7 +1029,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* استایل اختصاصی thumb نوار پیشرفت صوتی برای سازگاری کامل با iOS و تلگرام */
         #playerProgressBar::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
@@ -957,7 +1062,6 @@
             }
         }
 
-        /* رفع هم‌پوشانی دکمه پرش به بالا با پلیر صوتی */
         #backToTopBtn {
             position: fixed;
             bottom: calc(104px + var(--tg-safe-bottom));
@@ -994,7 +1098,6 @@
             transition: transform 0.08s ease-out;
         }
 
-        /* همسان‌سازی اسکلت‌های لودینگ با کارت‌های جدید */
         .skeleton-card {
             background: linear-gradient(90deg, rgba(13, 92, 58, 0.05) 25%, rgba(13, 92, 58, 0.12) 50%, rgba(13, 92, 58, 0.05) 75%);
             background-size: 200% 100%;
@@ -1100,16 +1203,22 @@
                 color: #000000 !important;
             }
             header, nav, #desktopSidebar, .floating-nav, #settingsDropdown, #settingsBackdrop, #backToTopBtn,
-            #toolsFilterBar, #toolsLocalSearchBox, .btn-spring, button, input, select, textarea,
+            #toolsFilterBar, #toolsLocalSearchBox, #pinnedQuickBar, .btn-spring, button, input, select, textarea,
             #toastContainer, #splashScreen, #mediaDrawer, #floatingAudioPlayer, #recentCalcsContainer, #storySectionCard, footer {
                 display: none !important;
+            }
+            .court-receipt {
+                border: 1.5px solid #0d5c3a !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>
 </head>
 <body class="bg-[#f7f4ef] dark:bg-[#070b09] text-slate-800 dark:text-slate-100 min-h-screen">
 
-    <!-- ۱. اسپلش‌اسکرین سینمایی با نشان‌واره اختصاصی SIJ -->
+    <!-- ۱. اسپلش‌اسکرین سینمایی با نشان‌واره اختصاصی SIJ و نوار پیشرفت روان -->
     <div id="splashScreen" class="fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#070b09] text-white transition-opacity duration-300 pointer-events-auto">
         <div class="relative flex flex-col items-center space-y-5">
             <div class="relative">
@@ -1141,10 +1250,10 @@
             </div>
 
             <div class="w-44 h-1.5 bg-slate-900 rounded-full overflow-hidden border border-white/10 mt-2">
-                <div class="h-full w-full bg-gradient-to-r from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] rounded-full animate-pulse"></div>
+                <div class="h-full w-full bg-gradient-to-r from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] rounded-full splash-progress-fill"></div>
             </div>
 
-            <div class="text-[11px] text-slate-500 font-mono tracking-widest pt-2">ULTRA ENTERPRISE • V5.0</div>
+            <div class="text-[11px] text-slate-500 font-mono tracking-widest pt-2">ULTRA ENTERPRISE • V5.5</div>
         </div>
     </div>
 
@@ -1157,21 +1266,22 @@
                 s.style.pointerEvents = 'none';
                 setTimeout(function() { if (s && s.parentNode) s.parentNode.removeChild(s); }, 350);
             }
-        }, 1200);
+        }, 1250);
     </script>
 
     <!-- کانتینر پیام‌های شناور توست (Toast) -->
     <div id="toastContainer" class="fixed top-4 left-4 right-4 z-[400] pointer-events-none flex flex-col space-y-2 max-w-sm mx-auto"></div>
 
-    <!-- بک‌دراپ و منوی تنظیمات مستقل (بیرون از header جهت رفع کامل باگ position: fixed) -->
+    <!-- بک‌دراپ و منوی تنظیمات مستقل با قابلیت کشیدن به پایین در موبایل -->
     <div id="settingsBackdrop" class="hidden" onclick="closeSettingsMenu();"></div>
     <div id="settingsDropdown" class="hidden settings-glass p-4 space-y-3.5 border border-black/10 dark:border-white/15 shadow-2xl">
+        <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto -mt-1 mb-1 sm:hidden cursor-grab" id="settingsDragHandle"></div>
         <div class="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10">
             <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
                 <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M4 6h16M4 12h16M4 18h16"/></svg> تنظیمات شخصی‌سازی و سامانه
             </span>
             <div class="flex items-center space-x-2 space-x-reverse">
-                <span class="text-[11px] text-slate-400 font-mono">v5.0 Ultra</span>
+                <span class="text-[11px] text-slate-400 font-mono">v5.5 Ultra</span>
                 <button onclick="closeSettingsMenu();" aria-label="بستن تنظیمات" class="text-slate-400 hover:text-rose-500 border-none bg-transparent cursor-pointer p-1 btn-spring">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
@@ -1266,7 +1376,7 @@
                 <div class="flex flex-col text-right">
                     <span class="text-xs font-black text-slate-900 dark:text-white leading-tight flex items-center">
                         سامانه قضایی SIJ
-                        <span class="mr-1.5 text-[11px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0d5c3a]/15 to-[#a47e4f]/15 text-[#0d5c3a] dark:text-[#5eead4] border border-[#0d5c3a]/25 dark:border-[#5eead4]/30 font-mono font-black">V5</span>
+                        <span class="mr-1.5 text-[11px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0d5c3a]/15 to-[#a47e4f]/15 text-[#0d5c3a] dark:text-[#5eead4] border border-[#0d5c3a]/25 dark:border-[#5eead4]/30 font-mono font-black">V5.5</span>
                     </span>
                     <span class="text-[11px] text-[#a47e4f] dark:text-[#c4a071] font-bold">دستیار هوشمند دادرسی</span>
                 </div>
@@ -1310,7 +1420,7 @@
             </div>
         </div>
 
-        <!-- نوار جستجوی سراسری با وکتورهای SVG خطی -->
+        <!-- نوار جستجوی سراسری -->
         <div id="collapsingSearchRow" class="max-w-7xl mx-auto px-4 pb-2.5 pt-1 transition-all duration-300">
             <div class="relative w-full">
                 <input type="text" id="searchInput" oninput="debouncedSearch(this.value);" placeholder="جستجوی فراگیر در کل سامانه (قوانین، اصطلاحات، ۱۸ ابزار محاسباتی، کارتابل، مدیا)..." class="w-full rounded-2xl px-4 py-2.5 pr-10 pl-20 text-xs focus:outline-none transition shadow-sm">
@@ -1345,7 +1455,7 @@
     <div id="appRoot">
         <div class="layout-container">
 
-            <!-- ۳. سایدبار دسکتاپ جمع‌شو (Collapsible Sidebar) با وکتورهای SVG یکپارچه -->
+            <!-- ۳. سایدبار دسکتاپ جمع‌شو (Collapsible Sidebar) -->
             <aside id="desktopSidebar" class="ultra-glass rounded-none border-y-0 border-r-0">
                 <div class="sidebar-header-row flex items-center justify-between pb-4 mb-3 border-b border-black/10 dark:border-white/10">
                     <div class="flex items-center space-x-2.5 space-x-reverse min-w-0">
@@ -1421,12 +1531,12 @@
                     </button>
                     <div class="sidebar-footer-text flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                         <span>نرخ‌های مصوب ۱۴۰۵</span>
-                        <span class="text-[#a47e4f] font-bold">V5.0 PRO</span>
+                        <span class="text-[#a47e4f] font-bold">V5.5 PRO</span>
                     </div>
                 </div>
             </aside>
 
-            <!-- ۴. داک شناور موجی متحرک (Neon Wave Dock) با وکتورهای SVG -->
+            <!-- ۴. داک شناور موجی متحرک (Neon Wave Dock) -->
             <nav id="mainNavContainer" class="floating-nav" aria-label="ناوبری اصلی">
                 <div class="floating-nav-glass"></div>
                 <svg class="neon-wave-svg" viewBox="0 0 420 68" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1494,10 +1604,10 @@
             <!-- شروع کانتینر اصلی صفحات و فرم‌های دادرسی -->
             <main id="mainContentArea">
                 <!-- ==========================================================================
-                     هاب ۱: ⚖️ دادرسی و محاسبات تخصصی قضایی (۱۸ ابزار کامل + استوری‌های پویا)
+                     هاب ۱: دادرسی و محاسبات تخصصی قضایی
                      ========================================================================== -->
                 <section id="hub-tools" class="hub-section space-y-4">
-                    <!-- کارت خلاصه داشبورد هدر، استعلام تقویم رسمی و آب‌وهوا -->
+                    <!-- کارت خلاصه داشبورد هدر -->
                     <div class="ultra-glass prismatic-border p-3.5 rounded-3xl flex items-center justify-between border border-amber-500/30 shadow-md">
                         <div class="flex items-center space-x-2.5 space-x-reverse">
                             <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-[#0d5c3a] dark:text-[#5eead4] shadow-inner">
@@ -1513,7 +1623,7 @@
                         </div>
                     </div>
 
-                    <!-- کانتینر ارتقایافته استوری‌های آموزشی پویا (متصل به گوگل شیت) -->
+                    <!-- کانتینر استوری‌های آموزشی پویا -->
                     <div id="storySectionCard" class="ultra-glass p-3.5 rounded-3xl space-y-2.5 border border-black/5 dark:border-white/10">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-black text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -1526,6 +1636,9 @@
                         </div>
                         <div id="storyHighlightsContainer" class="flex items-center space-x-3.5 space-x-reverse overflow-x-auto hide-scrollbar py-1"></div>
                     </div>
+
+                    <!-- دسترسی سریع به ابزارهای سنجاق‌شده -->
+                    <div id="pinnedQuickBar" class="hidden flex items-center space-x-2 space-x-reverse overflow-x-auto hide-scrollbar py-0.5"></div>
 
                     <!-- تاریخچه ۵ محاسبه اخیر -->
                     <div id="recentCalcsContainer" class="hidden ultra-glass p-3 rounded-2xl space-y-2 border border-amber-500/20">
@@ -1552,7 +1665,7 @@
                         </button>
                     </div>
 
-                    <!-- ردیف فیلتر سگمنت‌های تخصصی ابزارها + کلید باز/بستن همه -->
+                    <!-- ردیف فیلتر سگمنت‌های تخصصی ابزارها + کلید نمای فشرده + باز/بستن همه -->
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center space-x-1.5 space-x-reverse overflow-x-auto hide-scrollbar pb-1 text-xs flex-1" id="toolsFilterBar">
                             <button onclick="filterToolsSegment('all', this);" class="tool-filter-btn active px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none shadow-md btn-spring">همه ابزارها (۱۸)</button>
@@ -1563,21 +1676,26 @@
                             <button onclick="filterToolsSegment('cat-contracts', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">املاک و قراردادها</button>
                             <button onclick="filterToolsSegment('cat-procedural', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دادرسی و صلاحیت</button>
                         </div>
-                        <button id="toggleAllToolsBtn" onclick="toggleAllToolCards();" title="باز یا بسته کردن همه کارت‌ها" class="px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-emerald-500/15 text-[#0d5c3a] dark:text-[#5eead4] text-[11px] font-bold border border-black/5 dark:border-white/10 cursor-pointer flex-shrink-0 btn-spring flex items-center gap-1 mb-1">
-                            <i class="fa-solid fa-up-down text-[10px]"></i>
-                            <span id="toggleAllToolsText">باز کردن همه</span>
-                        </button>
+                        <div class="flex items-center space-x-1 space-x-reverse flex-shrink-0 mb-1">
+                            <button id="toggleCompactBtn" onclick="toggleCompactToolsView();" title="تغییر نمای فشرده / عادی" class="px-2 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-amber-500/15 text-[#a47e4f] dark:text-[#c4a071] text-[11px] font-bold border border-black/5 dark:border-white/10 cursor-pointer btn-spring flex items-center">
+                                <i class="fa-solid fa-table-cells text-xs"></i>
+                            </button>
+                            <button id="toggleAllToolsBtn" onclick="toggleAllToolCards();" title="باز یا بسته کردن همه کارت‌ها" class="px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-emerald-500/15 text-[#0d5c3a] dark:text-[#5eead4] text-[11px] font-bold border border-black/5 dark:border-white/10 cursor-pointer btn-spring flex items-center gap-1">
+                                <i class="fa-solid fa-up-down text-[10px]"></i>
+                                <span id="toggleAllToolsText">باز کردن همه</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- پیام عدم یافتن ابزار در سرچ اختصاصی (Empty State شکیل) -->
+                    <!-- پیام عدم یافتن ابزار -->
                     <div id="toolsNoMatchMsg" class="hidden text-center p-6 ultra-glass rounded-3xl space-y-2">
                         <i class="fa-solid fa-magnifying-glass text-2xl text-[#a47e4f]/60"></i>
                         <div class="text-xs font-bold text-slate-600 dark:text-slate-300">ابزار محاسباتی با این عنوان یافت نشد.</div>
                         <button onclick="document.getElementById('toolsSearchInput').value=''; filterToolsByKeyword(''); filterToolsSegment('all', document.querySelector('#toolsFilterBar .tool-filter-btn'));" class="px-3 py-1.5 rounded-xl bg-[#0d5c3a]/10 text-[#0d5c3a] dark:text-[#5eead4] text-xs font-bold border-none cursor-pointer btn-spring">پاک کردن فیلتر</button>
                     </div>
 
-                    <!-- کانتینر ریسپانسیو ۲ ستونه برای تبلت/دسکتاپ و ۱ ستونه برای موبایل -->
-                    <div class="tools-grid-responsive">
+                    <!-- کانتینر ریسپانسیو ۲ ستونه -->
+                    <div id="toolsGridContainer" class="tools-grid-responsive">
 
                         <!-- ۰. تشخیص صلاحیت مرجع قضایی (قانون ۱۴۰۲) -->
                         <div id="toolCard-0" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-procedural" data-keywords="صلاحیت مرجع قضایی دادگاه صلح عمومی شورا حل اختلاف تجدیدنظر">
@@ -1652,7 +1770,7 @@
 
                             <div id="executionFeeResult" class="selectable-text"></div>
                             <div id="executionActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
-                                <button onclick="copyCalcResultText('executionFeeResult');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
+                                <button onclick="copyCalcResultText('executionFeeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
                                 </button>
                                 <button onclick="saveCalculationToNotes('نیم‌عشر اجرایی', document.getElementById('executionFeeResult').innerText); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
@@ -1716,7 +1834,7 @@
 
                             <div id="delayResult" class="selectable-text"></div>
                             <div id="delayActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
-                                <button onclick="copyCalcResultText('delayResult');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
+                                <button onclick="copyCalcResultText('delayResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
                                 </button>
                                 <button onclick="saveCalculationToNotes('خسارت تأخیر تأدیه', document.getElementById('delayResult').innerText); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
@@ -1763,7 +1881,7 @@
 
                             <div id="feeResult" class="selectable-text"></div>
                             <div id="feeActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
-                                <button onclick="copyCalcResultText('feeResult');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
+                                <button onclick="copyCalcResultText('feeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
                                 </button>
                                 <button onclick="saveCalculationToNotes('هزینه دادرسی', document.getElementById('feeResult').innerText); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
@@ -1879,7 +1997,7 @@
 
                             <div id="mahariyehResult" class="selectable-text"></div>
                             <div id="mahariyehActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
-                                <button onclick="copyCalcResultText('mahariyehResult');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
+                                <button onclick="copyCalcResultText('mahariyehResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
                                 </button>
                                 <button onclick="saveCalculationToNotes('ارزش روز مهریه', document.getElementById('mahariyehResult').innerText); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
@@ -1938,7 +2056,7 @@
 
                             <div id="inheritanceTreeResult" class="hidden selectable-text text-xs"></div>
                             <div id="inheritanceActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
-                                <button onclick="copyCalcResultText('inheritanceTreeResult');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
+                                <button onclick="copyCalcResultText('inheritanceTreeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
                                 </button>
                                 <button onclick="saveCalculationToNotes('تقسیم ترکه', document.getElementById('inheritanceTreeResult').innerText); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
@@ -2009,7 +2127,7 @@
 
                             <div id="diyehResult" class="selectable-text"></div>
                             <div id="diyehActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
-                                <button onclick="copyCalcResultText('diyehResult');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
+                                <button onclick="copyCalcResultText('diyehResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
                                 </button>
                                 <button onclick="saveCalculationToNotes('دیه و ارش', document.getElementById('diyehResult').innerText); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
@@ -2417,7 +2535,7 @@
                             <div id="contractOutputBox" class="hidden sub-box selectable-text text-xs leading-loose font-medium p-3 rounded-2xl max-h-60 overflow-y-auto whitespace-pre-wrap"></div>
 
                             <div class="grid grid-cols-2 gap-2">
-                                <button onclick="copyContractText();" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2.5 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer flex items-center justify-center btn-spring">
+                                <button onclick="copyContractText(this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2.5 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer flex items-center justify-center btn-spring">
                                     <i class="fa-solid fa-copy ml-1 text-emerald-500"></i>
                                     <span>کپی متن قرارداد</span>
                                 </button>
@@ -2428,7 +2546,7 @@
                             </div>
                         </div>
 
-                        <!-- ۱۶. محاسبه‌گر مالیات نقل و انتقال قطعی خودرو (ماده ۳۰ مالیات بر ارزش افزوده) -->
+                        <!-- ۱۶. محاسبه‌گر مالیات نقل و انتقال قطعی خودرو -->
                         <div id="toolCard-16" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-finance" data-keywords="مالیات انتقال سند خودرو تعویض پلاک داخلی وارداتی دارایی">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-[#a47e4f] dark:text-[#c4a071] flex items-center gap-1.5">
@@ -2467,7 +2585,7 @@
                             <div id="vehicleTaxResult" class="selectable-text"></div>
                         </div>
 
-                        <!-- ۱۷. محاسبه‌گر مالیات نقل و انتقال املاک و سرقفلی (ماده ۵۹ ق.م.م) -->
+                        <!-- ۱۷. محاسبه‌گر مالیات نقل و انتقال املاک و سرقفلی -->
                         <div id="toolCard-17" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-contracts" data-keywords="مالیات انتقال ملک سرقفلی ارزش معاملاتی ماده ۵۹ دارایی">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                                 <span class="font-bold text-xs text-[#0d5c3a] dark:text-[#5eead4] flex items-center gap-1.5">
@@ -2500,7 +2618,7 @@
 
                     </div>
 
-                    <!-- فوتر سلب مسئولیت حقوقی و گزارش بازخورد -->
+                    <!-- فوتر سلب مسئولیت حقوقی -->
                     <footer class="ultra-glass p-4 rounded-3xl text-center space-y-2 border border-black/5 dark:border-white/10 mt-4">
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed m-0">
                             <i class="fa-solid fa-shield-halved text-[#a47e4f] ml-1"></i>
@@ -2550,7 +2668,7 @@
                         <button onclick="switchKnowledgeSubTab('sub-portals');" id="subBtn-portals" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">سامانه‌ها و FAQ</button>
                     </div>
 
-                    <div id="subTab-terms" class="space-y-2.5 selectable-text">
+                    <div id="subTab-terms" class="subtab-animate space-y-2.5 selectable-text">
                         <div class="relative">
                             <input type="text" id="termsLocalSearchInput" oninput="filterTermsLocal(this.value);" placeholder="جستجوی اختصاصی در واژگان و اصطلاحات حقوقی (مثلاً: اعسار، خیار، ارش)..." class="w-full rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs focus:outline-none transition shadow-sm">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 absolute right-3 top-3 text-[#0d5c3a] dark:text-[#5eead4] pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2570,7 +2688,7 @@
                         <div id="dictLoadingObserver" class="h-6 w-full flex items-center justify-center text-xs text-slate-500"></div>
                     </div>
 
-                    <div id="subTab-laws" class="hidden space-y-3 selectable-text">
+                    <div id="subTab-laws" class="subtab-animate hidden space-y-3 selectable-text">
                         <div class="relative">
                             <input type="text" id="lawsLocalSearchInput" oninput="filterLawsLocal(this.value);" placeholder="جستجو بر اساس شماره ماده یا متن قانون (مثلاً: ۵۲۲، ۲۳، چک، صلح)..." class="w-full rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs focus:outline-none transition shadow-sm">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 absolute right-3 top-3 text-[#a47e4f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-4 4-7-7 4-4z"/><path d="M10 11L3 18l3 3 7-7"/><path d="M2 22h8"/></svg>
@@ -2586,7 +2704,7 @@
                         <div id="lawsLoadingObserver" class="h-6 w-full flex items-center justify-center text-xs text-slate-500"></div>
                     </div>
 
-                    <div id="subTab-portals" class="hidden space-y-3">
+                    <div id="subTab-portals" class="subtab-animate hidden space-y-3">
                         <div class="relative">
                             <input type="text" id="portalsLocalSearchInput" oninput="filterPortalsAndFaqsLocal(this.value);" placeholder="جستجو در درگاه‌های عدل‌ایران، ثنا و پرسش‌های متداول..." class="w-full rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs focus:outline-none transition shadow-sm">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 absolute right-3 top-3 text-[#a47e4f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2631,7 +2749,7 @@
                         <button onclick="switchAdvisorySubTab('sub-ocr');" id="advisoryBtn-ocr" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">اسکنر OCR</button>
                     </div>
 
-                    <div id="advisorySub-ai" class="space-y-3">
+                    <div id="advisorySub-ai" class="subtab-animate space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div class="relative flex-1">
                                 <input type="text" id="chatHistorySearchInput" oninput="filterChatMessagesLocal(this.value);" placeholder="جستجو در پیام‌های این گفتگو..." class="w-full rounded-xl px-3 py-1.5 pr-8 text-xs focus:outline-none">
@@ -2689,7 +2807,7 @@
                         </div>
                     </div>
 
-                    <div id="advisorySub-lawyer" class="hidden space-y-3.5">
+                    <div id="advisorySub-lawyer" class="subtab-animate hidden space-y-3.5">
                         <div class="ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border border-black/5 dark:border-white/10">
                             <div class="space-y-1">
                                 <label for="questionCategory" class="text-xs font-bold text-slate-600 dark:text-slate-400 block text-right">دسته‌بندی موضوعی پرونده:</label>
@@ -2745,7 +2863,7 @@
                         </div>
                     </div>
 
-                    <div id="advisorySub-ocr" class="hidden space-y-3">
+                    <div id="advisorySub-ocr" class="subtab-animate hidden space-y-3">
                         <div class="ultra-glass p-4 rounded-3xl space-y-3 shadow-md border border-black/5 dark:border-white/10">
                             <div class="sub-box text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                                 تصویر ابلاغیه، چک یا دادنامه را بارگذاری نمایید تا متن آن استخراج شده و به لایحه یا پرسش تبدیل گردد (موتور OCR هوشمند):
@@ -2779,7 +2897,7 @@
                             <div id="ocrResultBox" class="hidden space-y-2">
                                 <div class="flex justify-between items-center text-xs font-bold text-slate-600 dark:text-slate-400">
                                     <span>متن استخراج‌شده از سند:</span>
-                                    <button onclick="copyOcrResult();" class="text-[#a47e4f] hover:underline border-none bg-transparent cursor-pointer font-bold btn-spring">
+                                    <button onclick="copyOcrResult(this);" class="text-[#a47e4f] hover:underline border-none bg-transparent cursor-pointer font-bold btn-spring">
                                         <i class="fa-solid fa-copy ml-1"></i> کپی کامل
                                     </button>
                                 </div>
@@ -2816,8 +2934,9 @@
                         <button onclick="switchWorkspaceSubTab('sub-cards');" id="wsBtn-cards" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">کارت‌های کاربردی</button>
                     </div>
 
-                    <div id="wsSub-notes" class="space-y-3">
+                    <div id="wsSub-notes" class="subtab-animate space-y-3">
                         <div class="ultra-glass p-4 rounded-3xl space-y-3 shadow-md border border-black/5 dark:border-white/10">
+                            <input type="hidden" id="editingNoteId" value="">
                             <div class="space-y-1">
                                 <label for="caseTitleInput" class="text-xs font-bold text-slate-600 dark:text-slate-400 block text-right">عنوان پرونده یا موضوع لایحه:</label>
                                 <input type="text" id="caseTitleInput" placeholder="مثلاً: پرونده کلاسه ۱۴۰۵۰۱ - دادگاه صلح شعبه ۳" class="w-full rounded-xl px-3 py-2 text-xs focus:outline-none transition">
@@ -2836,10 +2955,11 @@
                             </div>
 
                             <div class="flex space-x-2 space-x-reverse">
-                                <button onclick="savePersonalNote(); triggerHaptic('medium');" class="flex-1 bg-gradient-to-r hover:opacity-90 text-white py-2.5 rounded-xl text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 border-none btn-spring">
+                                <button id="saveNoteBtn" onclick="savePersonalNote(); triggerHaptic('medium');" class="flex-1 bg-gradient-to-r hover:opacity-90 text-white py-2.5 rounded-xl text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 border-none btn-spring">
                                     <i class="fa-solid fa-floppy-disk text-xs"></i>
-                                    <span>ذخیره در کارتابل</span>
+                                    <span id="saveNoteBtnText">ذخیره در کارتابل</span>
                                 </button>
+                                <button id="cancelEditNoteBtn" onclick="cancelEditNote();" class="hidden bg-rose-500/15 text-rose-600 dark:text-rose-400 px-3 py-2 rounded-xl text-xs font-bold border-none cursor-pointer btn-spring">انصراف</button>
                                 <button onclick="exportNotesPDF(); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-slate-200 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 border border-black/10 dark:border-white/10 btn-spring" title="خروجی PDF">
                                     <i class="fa-solid fa-file-pdf text-rose-500"></i>
                                     <span>PDF</span>
@@ -2862,7 +2982,7 @@
                         <div id="personalNotesContainer" class="space-y-2 selectable-text"></div>
                     </div>
 
-                    <div id="wsSub-forms" class="hidden space-y-3">
+                    <div id="wsSub-forms" class="subtab-animate hidden space-y-3">
                         <div class="relative">
                             <input type="text" id="formsLocalSearchInput" oninput="filterFormsLocal(this.value);" placeholder="جستجوی اختصاصی در نمونه فرم‌ها، اظهارنامه‌ها و لوایح دفاعیه..." class="w-full rounded-xl px-3 py-2.5 pr-8 text-xs focus:outline-none transition shadow-sm">
                             <i class="fa-solid fa-file-word absolute right-2.5 top-3 text-[#0d5c3a] dark:text-[#5eead4] text-xs pointer-events-none"></i>
@@ -2873,7 +2993,7 @@
                         <div id="filesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 selectable-text"></div>
                     </div>
 
-                    <div id="wsSub-cards" class="hidden space-y-3">
+                    <div id="wsSub-cards" class="subtab-animate hidden space-y-3">
                         <div class="relative">
                             <input type="text" id="cardsLocalSearchInput" oninput="filterCardsLocal(this.value);" placeholder="جستجوی اختصاصی در کارت‌های کاربردی و استنادات دادرسی..." class="w-full rounded-xl px-3 py-2.5 pr-8 text-xs focus:outline-none transition shadow-sm">
                             <i class="fa-solid fa-id-card absolute right-2.5 top-3 text-[#a47e4f] text-xs pointer-events-none"></i>
@@ -2891,7 +3011,7 @@
 
     <!-- دراور چندرسانه‌ای مدرن (Media Drawer) -->
     <div id="mediaDrawer" class="bottom-drawer ultra-glass max-h-[85vh]">
-        <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto mb-3 cursor-grab flex-shrink-0"></div>
+        <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto mb-3 cursor-grab flex-shrink-0 drawer-drag-handle"></div>
         <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-black/10 dark:border-white/10 flex-shrink-0">
             <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
                 <svg viewBox="0 0 24 24" class="sij-svg-icon text-[#0d5c3a] dark:text-[#5eead4]"><path d="M7 6.5v11a1 1 0 0 0 1.5.86l9.5-5.5a1 1 0 0 0 0-1.72l-9.5-5.5A1 1 0 0 0 7 6.5z"/></svg>
@@ -3039,11 +3159,11 @@
 
     <!-- باتم‌شیت توضیحات کامل ماده و اصطلاح -->
     <div id="lawBottomSheet" class="bottom-drawer ultra-glass max-h-[75vh]">
-        <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto mb-2 cursor-grab flex-shrink-0"></div>
+        <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto mb-2 cursor-grab flex-shrink-0 drawer-drag-handle"></div>
         <div class="flex items-center justify-between pb-2 mb-2 border-b border-black/10 dark:border-white/10 flex-shrink-0">
             <h4 id="lawBsTitle" class="font-bold text-xs text-[#0d5c3a] dark:text-[#5eead4] truncate m-0">شرح ماده قانونی</h4>
             <div class="flex items-center space-x-2 space-x-reverse">
-                <button onclick="copyLawSheetContent();" title="کپی متن" class="text-slate-400 hover:text-[#a47e4f] border-none bg-transparent cursor-pointer btn-spring">
+                <button onclick="copyLawSheetContent(this);" title="کپی متن" class="text-slate-400 hover:text-[#a47e4f] border-none bg-transparent cursor-pointer btn-spring">
                     <i class="fa-solid fa-copy text-xs"></i>
                 </button>
                 <button onclick="closeLawBottomSheet();" class="text-slate-400 hover:text-rose-500 border-none bg-transparent cursor-pointer btn-spring">
@@ -3078,7 +3198,7 @@
                 <button onclick="navigateStory(-1);" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-nav-btn">
                     <i class="fa-solid fa-chevron-right ml-1"></i> قبلی
                 </button>
-                <button onclick="copyCurrentStoryText();" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-copy-btn">
+                <button onclick="copyCurrentStoryText(this);" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-copy-btn">
                     <i class="fa-solid fa-copy ml-1"></i> کپی متن
                 </button>
                 <button onclick="navigateStory(1);" class="px-3 py-1.5 rounded-xl border-none cursor-pointer font-bold btn-spring story-nav-btn">
@@ -3090,7 +3210,7 @@
 
     <!-- مودال تور راهنمای اولیه -->
     <div id="onboardingModal" class="hidden fixed inset-0 z-[145] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-        <div class="w-full max-w-md settings-glass p-5 rounded-3xl space-y-4 border border-[#a47e4f]/30 shadow-2xl text-center">
+        <div class="w-full max-w-md settings-glass p-6 rounded-3xl space-y-4 border border-[#a47e4f]/30 shadow-2xl text-center">
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0d5c3a] to-[#a47e4f] text-white flex items-center justify-center mx-auto shadow-lg text-2xl">
                 <i id="onboardIcon" class="fa-solid fa-scale-balanced"></i>
             </div>
@@ -3116,7 +3236,7 @@
 
     <!-- مودال دعوت از دوستان و همکاران -->
     <div id="referralModal" class="hidden fixed inset-0 z-[145] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-        <div class="w-full max-w-md settings-glass p-5 rounded-3xl space-y-3.5 border border-emerald-500/30 shadow-2xl">
+        <div class="w-full max-w-md settings-glass p-6 rounded-3xl space-y-4 border border-emerald-500/30 shadow-2xl">
             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                 <span class="font-black text-xs text-[#0d5c3a] dark:text-[#5eead4] flex items-center gap-1.5">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6" stroke="#a47e4f"/></svg>
@@ -3137,8 +3257,8 @@
                 <label class="text-[11px] font-bold text-slate-500">لینک دعوت اختصاصی شما:</label>
                 <input type="text" id="referralLinkInput" readonly class="w-full rounded-xl p-2.5 text-xs focus:outline-none text-left" dir="ltr">
             </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-                <button onclick="copyReferralLink();" class="py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-white text-xs font-bold border-none cursor-pointer btn-spring">
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="copyReferralLink(this);" class="py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-white text-xs font-bold border-none cursor-pointer btn-spring">
                     <i class="fa-solid fa-copy ml-1 text-[#a47e4f]"></i> کپی لینک
                 </button>
                 <button onclick="shareReferralTelegram();" class="py-2.5 rounded-xl bg-gradient-to-r text-white text-xs font-bold border-none cursor-pointer shadow-md btn-spring">
@@ -3150,7 +3270,7 @@
 
     <!-- مودال ارسال بازخورد و گزارش خطا -->
     <div id="feedbackModal" class="hidden fixed inset-0 z-[145] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-        <div class="w-full max-w-md settings-glass p-5 rounded-3xl space-y-3 border border-[#0d5c3a]/30 shadow-2xl">
+        <div class="w-full max-w-md settings-glass p-6 rounded-3xl space-y-3.5 border border-[#0d5c3a]/30 shadow-2xl">
             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                 <span class="font-black text-xs text-[#0d5c3a] dark:text-[#5eead4] flex items-center gap-1.5">
                     <i class="fa-solid fa-comment-dots"></i> ثبت بازخورد، پیشنهاد یا گزارش خطا
@@ -3173,7 +3293,7 @@
 
     <!-- مودال جستجوی آنلاین مراجع ملی -->
     <div id="advancedSearchModal" class="hidden fixed inset-0 z-[140] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="w-full max-w-sm settings-glass p-4 rounded-3xl space-y-3 border border-black/10 dark:border-white/20">
+        <div class="w-full max-w-sm settings-glass p-5 rounded-3xl space-y-3 border border-black/10 dark:border-white/20">
             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
                 <span class="font-bold text-xs text-[#a47e4f]">جستجوی آنلاین در مراجع ملی (گوگل)</span>
                 <button onclick="closeAdvancedSearchModal();" class="text-slate-400 hover:text-rose-500 border-none bg-transparent cursor-pointer btn-spring">
@@ -3190,7 +3310,7 @@
     <!-- کانتینر رندر مخفی کارت گرافیکی رسمی دادگاه -->
     <div id="shareRenderBox" style="position:fixed; left:-9999px; top:-9999px; width:480px; opacity:0; pointer-events:none;"></div>
     <!-- ==========================================================================
-         اسکریپت‌های جامع جاوااسکریپت - هسته هوشمند، استوری‌های پویا، محاسبات و ماژول‌ها
+         اسکریپت‌های جامع جاوااسکریپت - هسته هوشمند، نسخه v5.5 Ultra Enterprise
          ========================================================================== -->
     <script>
         /* ۱. متغیرهای سراسری، هویت پایدار کاربر، پارامتر دعوت و پیکربندی */
@@ -3244,6 +3364,7 @@
         let personalNotes = [];
         let recentCalculations = [];
         let pinnedTools = [];
+        let aiChatHistory = [];
         let selectedKnowledgeCat = 'all';
 
         const pageLimits = { dict: 15, laws: 12 };
@@ -3369,8 +3490,19 @@
             }
         };
 
-        /* ۵. توابع امنیتی ضد XSS، کپی سازگار با iFrame، نرمال‌سازی حروف فارسی و تبدیل ارقام */
-        window.copyTextToClipboardSafe = function(text, successMsg = 'در کلیپ‌بورد کپی شد') {
+        /* ۵. توابع امنیتی ضد XSS، بازخورد تیک سبز کپی، نرمال‌سازی حروف فارسی و تبدیل ارقام */
+        window.triggerCopyButtonFeedback = function(btnEl) {
+            if (!btnEl) return;
+            const origHTML = btnEl.dataset.origHtml || btnEl.innerHTML;
+            btnEl.dataset.origHtml = origHTML;
+            btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-500 ml-1"></i> کپی شد';
+            clearTimeout(btnEl._copyResetTimer);
+            btnEl._copyResetTimer = setTimeout(() => {
+                btnEl.innerHTML = origHTML;
+            }, 1400);
+        };
+
+        window.copyTextToClipboardSafe = function(text, successMsg = 'در کلیپ‌بورد کپی شد', triggerBtn = null) {
             if (!text) return;
             try {
                 const ta = document.createElement('textarea');
@@ -3387,6 +3519,7 @@
                 const ok = document.execCommand('copy');
                 document.body.removeChild(ta);
                 if (ok) {
+                    if (triggerBtn) window.triggerCopyButtonFeedback(triggerBtn);
                     if (successMsg) window.showToast(successMsg, 'success');
                     return true;
                 }
@@ -3394,7 +3527,10 @@
 
             if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
                 navigator.clipboard.writeText(String(text))
-                    .then(() => { if (successMsg) window.showToast(successMsg, 'success'); })
+                    .then(() => {
+                        if (triggerBtn) window.triggerCopyButtonFeedback(triggerBtn);
+                        if (successMsg) window.showToast(successMsg, 'success');
+                    })
                     .catch(() => { window.showToast('امکان کپی خودکار در این مرورگر وجود ندارد؛ لطفاً متن را دستی کپی کنید.', 'error'); });
             } else {
                 window.showToast('لطفاً متن را انتخاب و به صورت دستی کپی کنید.', 'info');
@@ -3578,7 +3714,7 @@
             }
         };
 
-        /* ۶. سیستم استوری‌های آموزشی پویا (اصلاح کلاس دایره به w-16 h-16 استاندارد Tailwind) */
+        /* ۶. سیستم استوری‌های آموزشی پویا */
         let activeStoriesList = [];
         let currentStoryIndex = 0;
         let storyProgressTimer = null;
@@ -3679,10 +3815,10 @@
             }
         };
 
-        window.copyCurrentStoryText = function() {
+        window.copyCurrentStoryText = function(btnEl) {
             const story = activeStoriesList[currentStoryIndex];
             if (!story) return;
-            window.copyTextToClipboardSafe(`${story.title}:\n${story.content}`, 'متن نکته آموزشی کپی شد');
+            window.copyTextToClipboardSafe(`${story.title}:\n${story.content}`, 'متن نکته آموزشی کپی شد', btnEl);
         };
 
         window.closeStoryModal = function() {
@@ -3692,7 +3828,7 @@
             popBackHandler(closeStoryModal);
         };
 
-        /* ۷. تور راهنمای اولیه (Onboarding)، دعوت دوستان (Referral) و بازخورد */
+        /* ۷. تور راهنمای اولیه، دعوت دوستان و بازخورد */
         const onboardingSteps = [
             {
                 icon: 'fa-scale-balanced',
@@ -3707,7 +3843,7 @@
             {
                 icon: 'fa-bell',
                 title: 'یادآور تلگرامی مواعد و کارتابل آفلاین',
-                desc: 'آخرین مهلت اعتراض و تجدیدنظرخواهی را محاسبه کرده و در تلگرام خود یادآور ثبت کنید. تمام محاسبات و یادداشت‌های شما بدون اینترنت هم در کارتابل ذخیره می‌ماند.'
+                desc: 'آخرین مهلت اعتراض و تجدیدنظرخواهی را محاسبه کرده و در تلگرام خود یادآور ثبت کنید. تمام محاسبات، یادداشت‌ها و گفتگوهای شما بدون اینترنت هم ذخیره می‌ماند.'
             }
         ];
         let currentOnboardStep = 0;
@@ -3767,9 +3903,9 @@
             document.getElementById('referralModal')?.classList.add('hidden');
         };
 
-        window.copyReferralLink = function() {
+        window.copyReferralLink = function(btnEl) {
             const val = document.getElementById('referralLinkInput')?.value;
-            if (val) window.copyTextToClipboardSafe(val, 'لینک دعوت اختصاصی کپی شد');
+            if (val) window.copyTextToClipboardSafe(val, 'لینک دعوت اختصاصی کپی شد', btnEl);
         };
 
         window.shareReferralTelegram = function() {
@@ -3858,7 +3994,7 @@
             }
         };
 
-        /* ۸. توابع کمکی فرم‌ها، تاریخچه محاسبات و آکاردئون نرم */
+        /* ۸. توابع کمکی فرم‌ها، دسترسی سریع ابزارهای سنجاق‌شده، نمای فشرده و آکاردئون نرم */
         window.resetToolCard = function(cardId) {
             const card = document.getElementById(cardId);
             if (!card) return;
@@ -3883,10 +4019,10 @@
             window.showToast('فرم پاکسازی شد');
         };
 
-        window.copyCalcResultText = function(resultElementId) {
+        window.copyCalcResultText = function(resultElementId, btnEl = null) {
             const el = document.getElementById(resultElementId);
             if (!el || !el.innerText.trim()) return;
-            window.copyTextToClipboardSafe(el.innerText.trim(), 'نتیجه محاسبه در کلیپ‌بورد کپی شد');
+            window.copyTextToClipboardSafe(el.innerText.trim(), 'نتیجه محاسبه در کلیپ‌بورد کپی شد', btnEl);
             triggerHaptic('success');
         };
 
@@ -3921,6 +4057,26 @@
             `).join('');
         }
 
+        function renderPinnedQuickBar() {
+            const bar = document.getElementById('pinnedQuickBar');
+            if (!bar) return;
+            if (!pinnedTools || pinnedTools.length === 0) {
+                bar.classList.add('hidden');
+                bar.innerHTML = '';
+                return;
+            }
+            const chips = pinnedTools.map(cardId => {
+                const card = document.getElementById(cardId);
+                const title = card?.querySelector('span.font-bold')?.innerText?.trim() || cardId;
+                return `<button onclick="scrollToToolCard('${cardId}');" class="flex-shrink-0 px-3 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-[#a47e4f] dark:text-[#c4a071] border border-amber-500/25 text-[11px] font-bold cursor-pointer btn-spring flex items-center gap-1">
+                    <i class="fa-solid fa-thumbtack text-[10px]"></i>
+                    <span>${escapeHTML(title.split('(')[0].trim())}</span>
+                </button>`;
+            }).join('');
+            bar.innerHTML = chips;
+            bar.classList.remove('hidden');
+        }
+
         window.clearRecentCalculations = async function() {
             recentCalculations = [];
             await AppStorage.set('SIJ_recent_calcs', []);
@@ -3937,6 +4093,15 @@
                 el.classList.add('ring-2', 'ring-[#a47e4f]');
                 setTimeout(() => el.classList.remove('ring-2', 'ring-[#a47e4f]'), 2000);
             }
+        };
+
+        window.toggleCompactToolsView = function() {
+            const grid = document.getElementById('toolsGridContainer');
+            if (!grid) return;
+            const isCompact = grid.classList.toggle('compact-mode');
+            try { localStorage.setItem('SIJ_tools_compact', isCompact ? '1' : '0'); } catch (e) {}
+            window.showToast(isCompact ? 'نمای فشرده ابزارها فعال شد' : 'نمای استاندارد ابزارها فعال شد');
+            triggerHaptic('selection');
         };
 
         window.toggleToolAccordion = function(cardId) {
@@ -3983,6 +4148,7 @@
                 pinBtn.classList.toggle('text-[#a47e4f]', pinnedTools.includes(cardId));
                 pinBtn.classList.toggle('text-slate-400', !pinnedTools.includes(cardId));
             }
+            renderPinnedQuickBar();
             await AppStorage.set('SIJ_pinned_tools', pinnedTools);
             triggerHaptic('light');
         };
@@ -4059,6 +4225,7 @@
                     card.classList.add('collapsed');
                 }
             });
+            renderPinnedQuickBar();
             syncToggleAllButtonText();
         }
 
@@ -5197,7 +5364,7 @@
                     const btn = document.createElement('button');
                     btn.className = 'bg-[#0d5c3a]/15 text-[#0d5c3a] dark:text-[#5eead4] px-2.5 py-1 rounded-xl border-none cursor-pointer font-bold btn-spring';
                     btn.textContent = 'کپی این بخش';
-                    btn.onclick = () => window.copyTextToClipboardSafe(chunk, `بخش ${idx + 1} کپی شد`);
+                    btn.onclick = () => window.copyTextToClipboardSafe(chunk, `بخش ${idx + 1} کپی شد`, btn);
 
                     headDiv.appendChild(btn);
 
@@ -5347,13 +5514,13 @@
             }
         };
 
-        window.copyContractText = function() {
+        window.copyContractText = function(btnEl = null) {
             const text = document.getElementById('contractOutputBox')?.textContent;
             if (!text) {
                 window.showToast('ابتدا متن قرارداد را تولید فرمایید.', 'error');
                 return;
             }
-            window.copyTextToClipboardSafe(text, 'متن قرارداد کپی شد');
+            window.copyTextToClipboardSafe(text, 'متن قرارداد کپی شد', btnEl);
         };
 
         window.exportContractPDF = async function() {
@@ -5835,6 +6002,7 @@
             document.querySelectorAll('.bottom-drawer').forEach(d => {
                 d.classList.remove('active-drawer');
                 d.style.removeProperty('display');
+                d.style.removeProperty('transform');
             });
             const b = document.getElementById('globalModalBackdrop');
             if (b) b.classList.add('hidden');
@@ -5867,7 +6035,47 @@
             triggerHaptic('selection');
         };
 
-        /* ۱۳. اسکن نوری OCR، چت‌بات با اسپینر قفل دکمه، یادداشت‌ها و مدیا */
+        /* قابلیت کشیدن به پایین (Swipe to Close) برای دراورها و منوی تنظیمات */
+        function attachSwipeToClose(element, handleSelector, onClose) {
+            if (!element) return;
+            const handle = handleSelector ? element.querySelector(handleSelector) : element;
+            if (!handle) return;
+            let startY = 0;
+            let currentY = 0;
+            let dragging = false;
+
+            handle.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                startY = e.touches[0].clientY;
+                currentY = startY;
+                dragging = true;
+                element.style.transition = 'none';
+            }, { passive: true });
+
+            handle.addEventListener('touchmove', (e) => {
+                if (!dragging) return;
+                currentY = e.touches[0].clientY;
+                const dy = Math.max(0, currentY - startY);
+                if (dy > 0) element.style.transform = `translateY(${dy}px)`;
+            }, { passive: true });
+
+            handle.addEventListener('touchend', () => {
+                if (!dragging) return;
+                dragging = false;
+                const dy = currentY - startY;
+                element.style.transition = '';
+                element.style.transform = '';
+                if (dy > 85 && typeof onClose === 'function') onClose();
+            });
+        }
+
+        function initSwipeToClose() {
+            attachSwipeToClose(document.getElementById('mediaDrawer'), '.drawer-drag-handle', closeAllActiveDrawers);
+            attachSwipeToClose(document.getElementById('lawBottomSheet'), '.drawer-drag-handle', closeLawBottomSheet);
+            attachSwipeToClose(document.getElementById('settingsDropdown'), '#settingsDragHandle', closeSettingsMenu);
+        }
+
+        /* ۱۳. اسکن نوری OCR، چت‌بات با اسپینر و ذخیره تاریخچه، ویرایش یادداشت‌ها و مدیا */
         let selectedOcrFile = null;
         let currentOcrObjectUrl = null;
 
@@ -5940,9 +6148,9 @@
             }
         };
 
-        window.copyOcrResult = function() {
+        window.copyOcrResult = function(btnEl = null) {
             const txt = document.getElementById('ocrOutputText')?.value;
-            if (txt) window.copyTextToClipboardSafe(txt, 'متن سند در کلیپ‌بورد کپی شد');
+            if (txt) window.copyTextToClipboardSafe(txt, 'متن سند در کلیپ‌بورد کپی شد', btnEl);
         };
 
         window.sendOcrToChatbot = function() {
@@ -5966,6 +6174,29 @@
             if (noteInput) noteInput.value = txt;
         };
 
+        function appendChatBubble(role, text) {
+            const container = document.getElementById('chatMessagesContainer');
+            if (!container) return;
+            const bubble = document.createElement('div');
+            if (role === 'user') {
+                bubble.className = 'chat-msg-bubble flex justify-end';
+                bubble.innerHTML = `<div class="bg-gradient-to-r text-white rounded-2xl rounded-br-none p-3 max-w-[85%] shadow-sm whitespace-pre-wrap">${escapeHTML(text)}</div>`;
+            } else {
+                bubble.className = 'chat-msg-bubble flex justify-start';
+                bubble.innerHTML = `<div class="bg-white dark:bg-slate-800 border border-black/5 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-2xl rounded-bl-none p-3 max-w-[90%] shadow-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(text)}</div>`;
+            }
+            container.appendChild(bubble);
+            container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+        }
+
+        function renderSavedAiChatHistory() {
+            const container = document.getElementById('chatMessagesContainer');
+            if (!container) return;
+            if (!Array.isArray(aiChatHistory) || aiChatHistory.length === 0) return;
+            container.innerHTML = '';
+            aiChatHistory.forEach(m => appendChatBubble(m.role, m.text));
+        }
+
         window.runAiAssistant = async function() {
             const input = document.getElementById('aiPromptInput');
             const prompt = input?.value?.trim();
@@ -5981,12 +6212,12 @@
             sendIcon?.classList.add('hidden');
             sendSpinner?.classList.remove('hidden');
 
-            const userMsg = document.createElement('div');
-            userMsg.className = 'chat-msg-bubble flex justify-end';
-            userMsg.innerHTML = `<div class="bg-gradient-to-r text-white rounded-2xl rounded-br-none p-3 max-w-[85%] shadow-sm whitespace-pre-wrap">${escapeHTML(prompt)}</div>`;
-            container?.appendChild(userMsg);
+            appendChatBubble('user', prompt);
+            aiChatHistory.push({ role: 'user', text: prompt });
+            aiChatHistory = aiChatHistory.slice(-40);
+            AppStorage.set('SIJ_ai_chat_history', aiChatHistory);
+
             if (input) input.value = '';
-            container?.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
             typing?.classList.remove('hidden');
 
             try {
@@ -6010,13 +6241,13 @@
                 }
 
                 if (!reply) {
-                    reply = `در خصوص سوال مطروحه پیرامون «${escapeHTML(prompt.substring(0, 35))}...»، بررسی حقوقی نشان می‌دهد که وفق مقررات جاری، رعایت مواعد دادرسی مدنی و ارائه دادخواست در مهلت قانونی ضروری است.`;
+                    reply = `در خصوص سوال مطروحه پیرامون «${prompt.substring(0, 35)}...»، بررسی حقوقی نشان می‌دهد که وفق مقررات جاری، رعایت مواعد دادرسی مدنی و ارائه دادخواست در مهلت قانونی ضروری است.`;
                 }
 
-                const botMsg = document.createElement('div');
-                botMsg.className = 'chat-msg-bubble flex justify-start';
-                botMsg.innerHTML = `<div class="bg-white dark:bg-slate-800 border border-black/5 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-2xl rounded-bl-none p-3 max-w-[90%] shadow-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(reply)}</div>`;
-                container?.appendChild(botMsg);
+                appendChatBubble('bot', reply);
+                aiChatHistory.push({ role: 'bot', text: reply });
+                aiChatHistory = aiChatHistory.slice(-40);
+                AppStorage.set('SIJ_ai_chat_history', aiChatHistory);
             } catch (e) {
                 const errMsg = document.createElement('div');
                 errMsg.className = 'chat-msg-bubble flex justify-start';
@@ -6047,7 +6278,9 @@
             }
         };
 
-        window.clearChatHistory = function() {
+        window.clearChatHistory = async function() {
+            aiChatHistory = [];
+            await AppStorage.set('SIJ_ai_chat_history', []);
             const container = document.getElementById('chatMessagesContainer');
             if (container) {
                 container.innerHTML = `<div class="chat-msg-bubble flex justify-start"><div class="bg-white dark:bg-slate-800 border border-black/5 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-2xl rounded-bl-none p-3 max-w-[90%] shadow-sm">سلام! گفتگو پاک شد. پرسش خود را مطرح بفرمایید.</div></div>`;
@@ -6164,7 +6397,28 @@
             renderUserFaqsList(filtered, query);
         };
 
+        window.editPersonalNote = function(noteId) {
+            const note = personalNotes.find(n => n.id === noteId);
+            if (!note) return;
+            document.getElementById('editingNoteId').value = note.id;
+            document.getElementById('caseTitleInput').value = note.title;
+            document.getElementById('caseNoteInput').value = note.text;
+            document.getElementById('saveNoteBtnText').innerText = 'به‌روزرسانی یادداشت';
+            document.getElementById('cancelEditNoteBtn')?.classList.remove('hidden');
+            document.getElementById('caseTitleInput')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            triggerHaptic('light');
+        };
+
+        window.cancelEditNote = function() {
+            document.getElementById('editingNoteId').value = '';
+            document.getElementById('caseTitleInput').value = '';
+            document.getElementById('caseNoteInput').value = '';
+            document.getElementById('saveNoteBtnText').innerText = 'ذخیره در کارتابل';
+            document.getElementById('cancelEditNoteBtn')?.classList.add('hidden');
+        };
+
         window.savePersonalNote = async function() {
+            const editingId = document.getElementById('editingNoteId')?.value || '';
             const title = document.getElementById('caseTitleInput')?.value?.trim();
             const note = document.getElementById('caseNoteInput')?.value?.trim();
 
@@ -6173,21 +6427,31 @@
                 return;
             }
 
-            const item = {
-                id: 'note_' + Date.now(),
-                title: title,
-                text: note,
-                date: new Date().toLocaleDateString('fa-IR')
-            };
+            if (editingId) {
+                const idx = personalNotes.findIndex(n => n.id === editingId);
+                if (idx !== -1) {
+                    personalNotes[idx].title = title;
+                    personalNotes[idx].text = note;
+                    personalNotes[idx].date = new Date().toLocaleDateString('fa-IR') + ' (ویرایش‌شده)';
+                }
+                cancelEditNote();
+                window.showToast('یادداشت با موفقیت ویرایش شد', 'success');
+            } else {
+                const item = {
+                    id: 'note_' + Date.now(),
+                    title: title,
+                    text: note,
+                    date: new Date().toLocaleDateString('fa-IR')
+                };
+                personalNotes.unshift(item);
+                document.getElementById('caseTitleInput').value = '';
+                document.getElementById('caseNoteInput').value = '';
+                window.showToast('یادداشت در کارتابل ذخیره گردید', 'success');
+            }
 
-            personalNotes.unshift(item);
             await AppStorage.set('sijt_personal_notes', personalNotes);
             renderPersonalNotes();
             updateAllBadges();
-
-            document.getElementById('caseTitleInput').value = '';
-            document.getElementById('caseNoteInput').value = '';
-            window.showToast('یادداشت در کارتابل ذخیره گردید', 'success');
         };
 
         window.saveCalculationToNotes = async function(calcTitle, resultText) {
@@ -6231,9 +6495,12 @@
                     <div class="ultra-glass p-3 rounded-2xl space-y-1.5 border border-black/5 dark:border-white/10">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-xs text-[#a47e4f]">${highlightTextSafe(item.title, query)}</span>
-                            <div class="flex items-center space-x-2 space-x-reverse">
-                                <span class="text-xs text-slate-400 tabular-nums">${escapeHTML(item.date)}</span>
-                                <button onclick="deletePersonalNote(${originalIdx});" class="text-rose-500 hover:text-rose-400 p-1 border-none bg-transparent cursor-pointer btn-spring">
+                            <div class="flex items-center space-x-1.5 space-x-reverse">
+                                <span class="text-xs text-slate-400 tabular-nums ml-1">${escapeHTML(item.date)}</span>
+                                <button onclick="editPersonalNote('${item.id}');" title="ویرایش یادداشت" class="text-[#0d5c3a] dark:text-[#5eead4] hover:opacity-75 p-1 border-none bg-transparent cursor-pointer btn-spring">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </button>
+                                <button onclick="deletePersonalNote(${originalIdx});" title="حذف یادداشت" class="text-rose-500 hover:text-rose-400 p-1 border-none bg-transparent cursor-pointer btn-spring">
                                     <i class="fa-solid fa-trash-can text-xs"></i>
                                 </button>
                             </div>
@@ -6591,9 +6858,9 @@
 
         window.closeLawBottomSheet = function() { closeAllActiveDrawers(); };
 
-        window.copyLawSheetContent = function() {
+        window.copyLawSheetContent = function(btnEl = null) {
             const txt = document.getElementById('lawBsContent')?.innerText;
-            if (txt) window.copyTextToClipboardSafe(txt, 'متن ماده قانونی کپی شد');
+            if (txt) window.copyTextToClipboardSafe(txt, 'متن ماده قانونی کپی شد', btnEl);
         };
 
         /* ۱۴. داده‌های آفلاین و پایدار و رندرهای اختصاصی */
@@ -6721,7 +6988,7 @@
                                 <button onclick="toggleBookmark('${item.id}');" class="text-xs ${isBookmarked ? 'text-[#a47e4f]' : 'text-slate-400'} border-none bg-transparent cursor-pointer p-1 btn-spring">
                                     <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
                                 </button>
-                                <button onclick="window.copyTextToClipboardSafe('${escapeHTML(item.term)}: ${escapeHTML(item.definition)}', 'متن اصطلاح کپی شد');" class="text-xs text-slate-400 hover:text-[#a47e4f] border-none bg-transparent cursor-pointer p-1 btn-spring">
+                                <button onclick="window.copyTextToClipboardSafe('${escapeHTML(item.term)}: ${escapeHTML(item.definition)}', 'متن اصطلاح کپی شد', this);" class="text-xs text-slate-400 hover:text-[#a47e4f] border-none bg-transparent cursor-pointer p-1 btn-spring">
                                     <i class="fa-solid fa-copy"></i>
                                 </button>
                             </div>
@@ -7315,7 +7582,7 @@
         };
 
         window.exportAppBackup = async function() {
-            const data = { bookmarks, lawBookmarks, personalNotes, recentCalculations, viewedStories };
+            const data = { bookmarks, lawBookmarks, personalNotes, recentCalculations, viewedStories, aiChatHistory };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
@@ -7336,15 +7603,18 @@
                     if (data.personalNotes) personalNotes = data.personalNotes;
                     if (data.recentCalculations) recentCalculations = data.recentCalculations;
                     if (data.viewedStories) viewedStories = data.viewedStories;
+                    if (data.aiChatHistory) aiChatHistory = data.aiChatHistory;
 
                     await AppStorage.set('sijt_bookmarks', bookmarks);
                     await AppStorage.set('sijt_law_bookmarks', lawBookmarks);
                     await AppStorage.set('sijt_personal_notes', personalNotes);
                     await AppStorage.set('SIJ_recent_calcs', recentCalculations);
                     await AppStorage.set('SIJ_viewed_stories', viewedStories);
+                    await AppStorage.set('SIJ_ai_chat_history', aiChatHistory);
 
                     renderAll(true);
                     renderRecentCalculations();
+                    renderSavedAiChatHistory();
                     window.showToast('اطلاعات با موفقیت بازیابی شد', 'success');
                 } catch (err) {
                     window.showToast('فایل پشتیبان نامعتبر است', 'error');
@@ -7477,6 +7747,10 @@
                     document.getElementById('desktopSidebar')?.classList.add('collapsed-sidebar');
                 }
 
+                if (localStorage.getItem('SIJ_tools_compact') === '1') {
+                    document.getElementById('toolsGridContainer')?.classList.add('compact-mode');
+                }
+
                 const savedBmk = await AppStorage.get('sijt_bookmarks');
                 if (savedBmk) bookmarks = savedBmk;
 
@@ -7492,6 +7766,9 @@
                 const savedPinned = await AppStorage.get('SIJ_pinned_tools');
                 if (Array.isArray(savedPinned)) pinnedTools = savedPinned;
 
+                const savedChat = await AppStorage.get('SIJ_ai_chat_history');
+                if (Array.isArray(savedChat)) aiChatHistory = savedChat;
+
                 const cached = await AppStorage.get('sijt_cache');
                 appData = cached ? { ...fallbackData, ...cached } : { ...fallbackData };
 
@@ -7499,8 +7776,10 @@
                 loadAdliranDraft();
                 loadContractDraft();
                 enhanceToolCardsUX();
+                initSwipeToClose();
                 renderAll(false);
                 renderRecentCalculations();
+                renderSavedAiChatHistory();
 
                 requestAnimationFrame(() => {
                     const firstMobileBtn = document.querySelector('.nav-btn.active-tab');
@@ -7535,6 +7814,9 @@
         };
 
         window.addEventListener('scroll', () => {
+            const header = document.getElementById('appHeader');
+            if (header) header.classList.toggle('header-scrolled', window.scrollY > 12);
+
             const backToTop = document.getElementById('backToTopBtn');
             if (backToTop) {
                 backToTop.classList.toggle('hidden', window.scrollY <= 300);
