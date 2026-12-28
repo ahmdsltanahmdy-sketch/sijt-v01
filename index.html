@@ -148,6 +148,48 @@
             --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
         }
 
+        /* حالت‌های دسترسی‌پذیری و صرفه‌جویی مصرف */
+        body.battery-saver *,
+        body.battery-saver *::before,
+        body.battery-saver *::after {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.05s !important;
+        }
+        body.battery-saver .ultra-glass,
+        body.battery-saver #appHeader,
+        body.battery-saver #desktopSidebar,
+        body.battery-saver .floating-nav-glass {
+            background-color: var(--bg-surface-solid) !important;
+        }
+        body.battery-saver .floating-nav-glass {
+            background-color: #121614 !important;
+        }
+
+        body.high-contrast {
+            --border-soft: rgba(13, 92, 58, 0.45);
+            --border-strong: rgba(13, 92, 58, 0.85);
+            --text-muted: #1e2923;
+        }
+        html.dark body.high-contrast,
+        body.oled-mode.high-contrast {
+            --border-soft: rgba(94, 234, 212, 0.45);
+            --border-strong: rgba(94, 234, 212, 0.9);
+            --text-muted: #e2ebe6;
+        }
+
+        /* افکت حاشیه منشوری کارت پیشخوان */
+        .prismatic-border {
+            position: relative;
+            background-clip: padding-box;
+            box-shadow: 0 10px 30px -12px rgba(13, 92, 58, 0.16), 0 0 0 1px rgba(164, 126, 79, 0.25);
+        }
+        html.dark .prismatic-border,
+        body.oled-mode .prismatic-border {
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(94, 234, 212, 0.28);
+        }
+
         *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -229,10 +271,16 @@
             margin: 0;
         }
 
-        /* بهینه‌سازی کنتراست در حالت شب و OLED */
+        /* بهینه‌سازی جامع کنتراست در حالت شب و OLED */
         html.dark .bg-black\/5,
         body.oled-mode .bg-black\/5 {
             background-color: rgba(255, 255, 255, 0.06);
+        }
+        html.dark .text-slate-800,
+        html.dark .text-slate-700,
+        body.oled-mode .text-slate-800,
+        body.oled-mode .text-slate-700 {
+            color: #eef3f0;
         }
         html.dark .text-slate-600,
         html.dark .text-slate-500,
@@ -243,6 +291,30 @@
         html.dark .text-slate-400,
         body.oled-mode .text-slate-400 {
             color: #8fa196;
+        }
+
+        /* نشانگر عددی (Badge) روی تب‌ها */
+        .nav-badge-pill {
+            position: absolute;
+            top: 6px;
+            left: calc(50% - 18px);
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--brand-bronze);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            font-variant-numeric: tabular-nums;
+        }
+        .nav-badge-pill.hidden {
+            display: none !important;
         }
 
         /* آیکون‌های SVG یکپارچه */
@@ -263,7 +335,6 @@
             -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border-soft);
             box-shadow: 0 4px 20px -12px rgba(13, 40, 26, 0.12);
-            transform: translateZ(0);
         }
 
         #collapsingSearchRow {
@@ -305,7 +376,7 @@
             position: relative;
         }
 
-        /* سایدبار دسکتاپ جمع‌شو (Collapsible Sidebar) */
+        /* سایدبار دسکتاپ جمع‌شو (Collapsible Sidebar) با اسکرول داخلی ایمن */
         #desktopSidebar {
             display: none;
             width: 285px;
@@ -321,7 +392,8 @@
             border-left: 1px solid var(--border-soft);
             z-index: 40;
             transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s ease;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
 
         #desktopSidebar.collapsed-sidebar {
@@ -408,6 +480,7 @@
             transition: all 0.2s ease;
             gap: 11px;
             text-align: right;
+            position: relative;
         }
 
         .desktop-nav-item:hover {
@@ -452,8 +525,23 @@
             border: 1px solid var(--border-soft);
         }
 
+        /* انیمیشن نرم آکاردئون کارت‌های ابزار */
+        .tool-card-body-wrap {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+            opacity: 1;
+        }
         .tool-card-body {
-            padding-top: 4px;
+            overflow: hidden;
+            padding-top: 8px;
+        }
+        .tool-card.collapsed .tool-card-body-wrap {
+            grid-template-rows: 0fr;
+            opacity: 0;
+        }
+        .tool-card.collapsed .tool-card-body {
+            padding-top: 0;
         }
 
         .sub-box {
@@ -464,12 +552,36 @@
             color: var(--text-main);
         }
 
+        /* منوی تنظیمات اصلاح‌شده (مستقل از header و بدون تداخل transform) */
+        #settingsBackdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            background: rgba(7, 16, 12, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: opacity 0.2s ease;
+        }
+        #settingsBackdrop.hidden {
+            display: none;
+        }
+
         .settings-glass {
             background: var(--bg-surface-solid);
             border: 1px solid var(--border-soft);
             border-radius: 26px;
             z-index: 260;
-            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.28);
+        }
+
+        #settingsDropdown {
+            position: fixed;
+            left: 16px;
+            top: calc(68px + var(--tg-safe-top));
+            width: 320px;
+            max-height: calc(100dvh - 100px);
+            overflow-y: auto;
+            z-index: 260;
         }
 
         @media (max-width: 639px) {
@@ -478,12 +590,12 @@
                 left: 12px;
                 right: 12px;
                 top: auto;
-                bottom: calc(92px + var(--tg-safe-bottom));
+                bottom: calc(20px + var(--tg-safe-bottom));
                 width: auto;
-                max-height: 75vh;
+                max-height: 78dvh;
                 overflow-y: auto;
                 border-radius: 28px;
-                animation: slideUpDrawer 0.25s ease forwards;
+                animation: slideUpDrawer 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             }
         }
 
@@ -585,7 +697,6 @@
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         .tool-card-header { cursor: pointer; }
-        .tool-card.collapsed .tool-card-body { display: none; }
         .tool-card.collapsed .tool-chevron { transform: rotate(-90deg); }
         .tool-chevron { transition: transform 0.25s ease; }
         .tool-card.pinned-tool {
@@ -596,13 +707,17 @@
         .quick-chip {
             padding: 4px 10px;
             border-radius: 10px;
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 700;
             background: var(--bg-elevated);
             color: var(--brand-jade);
             border: 1px solid var(--border-soft);
             cursor: pointer;
             transition: all 0.18s ease;
+        }
+        html.dark .quick-chip,
+        body.oled-mode .quick-chip {
+            color: #5eead4;
         }
         .quick-chip:hover {
             background: var(--brand-jade);
@@ -707,7 +822,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 600;
             color: rgba(241, 239, 233, 0.68);
             background: transparent;
@@ -781,7 +896,7 @@
 
         #floatingAudioPlayer {
             position: fixed;
-            bottom: calc(102px + var(--tg-safe-bottom));
+            bottom: calc(96px + var(--tg-safe-bottom));
             left: 50%;
             transform: translateX(-50%) translateY(140%);
             width: calc(100% - 24px);
@@ -808,6 +923,28 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* استایل اختصاصی thumb نوار پیشرفت صوتی برای سازگاری کامل با iOS و تلگرام */
+        #playerProgressBar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--brand-jade);
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+        }
+        #playerProgressBar::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--brand-jade);
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+        }
+
         @media (min-width: 1024px) {
             #floatingAudioPlayer {
                 left: 24px;
@@ -820,6 +957,7 @@
             }
         }
 
+        /* رفع هم‌پوشانی دکمه پرش به بالا با پلیر صوتی */
         #backToTopBtn {
             position: fixed;
             bottom: calc(104px + var(--tg-safe-bottom));
@@ -833,6 +971,10 @@
             justify-content: center;
             cursor: pointer;
             border: 1px solid var(--border-strong);
+            transition: bottom 0.25s ease, transform 0.2s ease;
+        }
+        body.audio-playing #backToTopBtn {
+            bottom: calc(174px + var(--tg-safe-bottom));
         }
         #backToTopBtn.hidden { display: none; }
 
@@ -890,8 +1032,9 @@
         }
 
         #storySheetModal > div {
-            height: 82vh;
-            max-height: 720px;
+            max-height: min(84dvh, 720px);
+            height: auto;
+            min-height: 360px;
             background: var(--bg-canvas);
             border: 1px solid var(--border-strong);
             border-radius: 28px;
@@ -956,7 +1099,7 @@
                 background: #ffffff !important;
                 color: #000000 !important;
             }
-            header, nav, #desktopSidebar, .floating-nav, #settingsDropdown, #backToTopBtn,
+            header, nav, #desktopSidebar, .floating-nav, #settingsDropdown, #settingsBackdrop, #backToTopBtn,
             #toolsFilterBar, #toolsLocalSearchBox, .btn-spring, button, input, select, textarea,
             #toastContainer, #splashScreen, #mediaDrawer, #floatingAudioPlayer, #recentCalcsContainer, #storySectionCard, footer {
                 display: none !important;
@@ -1020,6 +1163,82 @@
     <!-- کانتینر پیام‌های شناور توست (Toast) -->
     <div id="toastContainer" class="fixed top-4 left-4 right-4 z-[400] pointer-events-none flex flex-col space-y-2 max-w-sm mx-auto"></div>
 
+    <!-- بک‌دراپ و منوی تنظیمات مستقل (بیرون از header جهت رفع کامل باگ position: fixed) -->
+    <div id="settingsBackdrop" class="hidden" onclick="closeSettingsMenu();"></div>
+    <div id="settingsDropdown" class="hidden settings-glass p-4 space-y-3.5 border border-black/10 dark:border-white/15 shadow-2xl">
+        <div class="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10">
+            <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M4 6h16M4 12h16M4 18h16"/></svg> تنظیمات شخصی‌سازی و سامانه
+            </span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <span class="text-[11px] text-slate-400 font-mono">v5.0 Ultra</span>
+                <button onclick="closeSettingsMenu();" aria-label="بستن تنظیمات" class="text-slate-400 hover:text-rose-500 border-none bg-transparent cursor-pointer p-1 btn-spring">
+                    <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="toggleTheme(); triggerHaptic('light');" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-circle-half-stroke text-[#a47e4f] ml-1.5"></i>
+                <span>شب / روز</span>
+            </button>
+            <button onclick="toggleOledMode(); triggerHaptic('light');" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-moon text-[#5eead4] ml-1.5"></i>
+                <span>مشکی OLED</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="toggleBatterySaver();" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-bolt text-emerald-500 ml-1.5"></i>
+                <span>کاهش مصرف</span>
+            </button>
+            <button onclick="toggleHighContrast();" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-eye text-[#a47e4f] ml-1.5"></i>
+                <span>کنتراست بالا</span>
+            </button>
+        </div>
+
+        <div class="space-y-1">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-600 dark:text-slate-400">
+                <span>اندازه متن سامانه:</span>
+                <div class="flex items-center space-x-1.5 space-x-reverse">
+                    <button onclick="adjustAppFontSize(-0.5);" class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border-none cursor-pointer font-bold text-slate-700 dark:text-slate-200">الف-</button>
+                    <button onclick="adjustAppFontSize(0);" class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border-none cursor-pointer font-bold text-[#a47e4f]">پیش‌فرض</button>
+                    <button onclick="adjustAppFontSize(0.5);" class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border-none cursor-pointer font-bold text-slate-700 dark:text-slate-200">الف+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-1">
+            <label for="fontSelect" class="text-xs font-bold text-slate-600 dark:text-slate-400 block text-right">قلم رسمی سامانه:</label>
+            <select id="fontSelect" onchange="changeFontFamily(this.value);" class="w-full rounded-xl p-2.5 text-xs focus:outline-none cursor-pointer">
+                <option value="'Vazirmatn FD', 'Vazirmatn', Tahoma, sans-serif">وزیرمتن با ارقام فارسی</option>
+                <option value="'Shabnam', Tahoma, sans-serif">شبنم رسمی اسناد</option>
+                <option value="Tahoma, Arial, sans-serif">تاهما وب استاندارد</option>
+            </select>
+        </div>
+
+        <div class="pt-2 border-t border-black/10 dark:border-white/10 space-y-2 text-xs">
+            <div class="flex space-x-2 space-x-reverse">
+                <button onclick="exportAppBackup(); triggerHaptic('light');" class="flex-1 p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-slate-100 font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
+                    <i class="fa-solid fa-download ml-1 text-[#a47e4f]"></i> خروجی بکاپ
+                </button>
+                <button onclick="document.getElementById('backupFileInput').click(); triggerHaptic('light');" class="flex-1 p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-slate-100 font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
+                    <i class="fa-solid fa-upload ml-1 text-emerald-500"></i> بازگردانی
+                </button>
+                <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="importAppBackup(event);">
+            </div>
+            <button onclick="openFeedbackModal(); closeSettingsMenu();" class="w-full p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[#0d5c3a] dark:text-[#5eead4] font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
+                <i class="fa-solid fa-comment-dots ml-1.5"></i> ارسال پیشنهاد یا گزارش خطا
+            </button>
+            <button onclick="clearIndexedDBCache();" class="w-full p-2 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-600 dark:text-rose-400 font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
+                <i class="fa-solid fa-trash-can ml-1.5"></i> پاکسازی کامل کش محلی IndexedDB
+            </button>
+        </div>
+    </div>
+
     <!-- ۲. هدر ثابت و شیشه‌ای با نشان‌واره اختصاصی SIJ -->
     <header id="appHeader" class="w-full sticky top-0 z-[150] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between relative">
@@ -1047,7 +1266,7 @@
                 <div class="flex flex-col text-right">
                     <span class="text-xs font-black text-slate-900 dark:text-white leading-tight flex items-center">
                         سامانه قضایی SIJ
-                        <span class="mr-1.5 text-[10px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0d5c3a]/15 to-[#a47e4f]/15 text-[#0d5c3a] dark:text-[#5eead4] border border-[#0d5c3a]/25 dark:border-[#5eead4]/30 font-mono font-black">V5</span>
+                        <span class="mr-1.5 text-[11px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0d5c3a]/15 to-[#a47e4f]/15 text-[#0d5c3a] dark:text-[#5eead4] border border-[#0d5c3a]/25 dark:border-[#5eead4]/30 font-mono font-black">V5</span>
                     </span>
                     <span class="text-[11px] text-[#a47e4f] dark:text-[#c4a071] font-bold">دستیار هوشمند دادرسی</span>
                 </div>
@@ -1088,76 +1307,6 @@
                 <button onclick="closeAppTelegram(); triggerHaptic('light');" title="بستن سامانه" aria-label="خروج" class="w-8 h-8 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 flex items-center justify-center text-rose-600 dark:text-rose-400 transition cursor-pointer border-none btn-spring">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
-            </div>
-
-            <!-- منوی تنظیمات شخصی‌سازی (روی موبایل به صورت باتم‌شیت نرم باز می‌شود) -->
-            <div id="settingsDropdown" class="hidden absolute left-4 top-12 z-[260] w-80 settings-glass p-4 space-y-3.5 border border-black/10 dark:border-white/15 shadow-2xl">
-                <div class="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10">
-                    <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
-                        <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M4 6h16M4 12h16M4 18h16"/></svg> تنظیمات شخصی‌سازی و سامانه
-                    </span>
-                    <span class="text-[11px] text-slate-400 font-mono">v5.0 Ultra</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <button onclick="toggleTheme(); triggerHaptic('light');" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
-                        <i class="fa-solid fa-circle-half-stroke text-[#a47e4f] ml-1.5"></i>
-                        <span>شب / روز</span>
-                    </button>
-                    <button onclick="toggleOledMode(); triggerHaptic('light');" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
-                        <i class="fa-solid fa-moon text-[#5eead4] ml-1.5"></i>
-                        <span>مشکی OLED</span>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <button onclick="toggleBatterySaver();" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
-                        <i class="fa-solid fa-bolt text-emerald-500 ml-1.5"></i>
-                        <span>کاهش مصرف</span>
-                    </button>
-                    <button onclick="toggleHighContrast();" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
-                        <i class="fa-solid fa-eye text-[#a47e4f] ml-1.5"></i>
-                        <span>کنتراست بالا</span>
-                    </button>
-                </div>
-
-                <div class="space-y-1">
-                    <div class="flex justify-between items-center text-xs font-bold text-slate-600 dark:text-slate-400">
-                        <span>اندازه متن سامانه:</span>
-                        <div class="flex items-center space-x-1.5 space-x-reverse">
-                            <button onclick="adjustAppFontSize(-0.5);" class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border-none cursor-pointer font-bold text-slate-700 dark:text-slate-200">الف-</button>
-                            <button onclick="adjustAppFontSize(0);" class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border-none cursor-pointer font-bold text-[#a47e4f]">پیش‌فرض</button>
-                            <button onclick="adjustAppFontSize(0.5);" class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border-none cursor-pointer font-bold text-slate-700 dark:text-slate-200">الف+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-1">
-                    <label for="fontSelect" class="text-xs font-bold text-slate-600 dark:text-slate-400 block text-right">قلم رسمی سامانه:</label>
-                    <select id="fontSelect" onchange="changeFontFamily(this.value);" class="w-full rounded-xl p-2.5 text-xs focus:outline-none cursor-pointer">
-                        <option value="'Vazirmatn FD', 'Vazirmatn', Tahoma, sans-serif">وزیرمتن با ارقام فارسی</option>
-                        <option value="'Shabnam', Tahoma, sans-serif">شبنم رسمی اسناد</option>
-                        <option value="Tahoma, Arial, sans-serif">تاهما وب استاندارد</option>
-                    </select>
-                </div>
-
-                <div class="pt-2 border-t border-black/10 dark:border-white/10 space-y-2 text-xs">
-                    <div class="flex space-x-2 space-x-reverse">
-                        <button onclick="exportAppBackup(); triggerHaptic('light');" class="flex-1 p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-slate-100 font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
-                            <i class="fa-solid fa-download ml-1 text-[#a47e4f]"></i> خروجی بکاپ
-                        </button>
-                        <button onclick="document.getElementById('backupFileInput').click(); triggerHaptic('light');" class="flex-1 p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-slate-100 font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
-                            <i class="fa-solid fa-upload ml-1 text-emerald-500"></i> بازگردانی
-                        </button>
-                        <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="importAppBackup(event);">
-                    </div>
-                    <button onclick="openFeedbackModal(); toggleSettingsMenu();" class="w-full p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[#0d5c3a] dark:text-[#5eead4] font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
-                        <i class="fa-solid fa-comment-dots ml-1.5"></i> ارسال پیشنهاد یا گزارش خطا
-                    </button>
-                    <button onclick="clearIndexedDBCache();" class="w-full p-2 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-600 dark:text-rose-400 font-bold transition cursor-pointer border-none flex items-center justify-center btn-spring">
-                        <i class="fa-solid fa-trash-can ml-1.5"></i> پاکسازی کامل کش محلی IndexedDB
-                    </button>
-                </div>
             </div>
         </div>
 
@@ -1253,7 +1402,8 @@
                             <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
                             <path d="M8 12h8M8 15.5h5" stroke="#a47e4f"/>
                         </svg>
-                        <span class="sidebar-text truncate">کارتابل و اسناد پرونده</span>
+                        <span class="sidebar-text truncate flex-1">کارتابل و اسناد پرونده</span>
+                        <span id="sidebarWorkspaceBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#a47e4f] text-white tabular-nums">0</span>
                     </button>
                     <button onclick="openMediaDrawer(); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-media" title="چندرسانه‌ای و استریم">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1324,6 +1474,7 @@
                 </button>
 
                 <button onclick="switchHub('hub-workspace'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-workspace">
+                    <span id="mobileWorkspaceBadge" class="nav-badge-pill hidden">0</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
                         <path d="M8 12h8M8 15.5h5" stroke="#a47e4f"/>
@@ -1401,20 +1552,28 @@
                         </button>
                     </div>
 
-                    <!-- ردیف فیلتر سگمنت‌های تخصصی ابزارها -->
-                    <div class="flex items-center space-x-1.5 space-x-reverse overflow-x-auto hide-scrollbar pb-1 text-xs" id="toolsFilterBar">
-                        <button onclick="filterToolsSegment('all', this);" class="tool-filter-btn active px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none shadow-md btn-spring">همه ابزارها (۱۸)</button>
-                        <button onclick="filterToolsSegment('cat-finance', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دیون، چک و مالیات</button>
-                        <button onclick="filterToolsSegment('cat-execution', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">اجرای احکام و نیم‌عشر</button>
-                        <button onclick="filterToolsSegment('cat-family', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">خانواده و ارث</button>
-                        <button onclick="filterToolsSegment('cat-penal', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دیات و تصادفات</button>
-                        <button onclick="filterToolsSegment('cat-contracts', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">املاک و قراردادها</button>
-                        <button onclick="filterToolsSegment('cat-procedural', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دادرسی و صلاحیت</button>
+                    <!-- ردیف فیلتر سگمنت‌های تخصصی ابزارها + کلید باز/بستن همه -->
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center space-x-1.5 space-x-reverse overflow-x-auto hide-scrollbar pb-1 text-xs flex-1" id="toolsFilterBar">
+                            <button onclick="filterToolsSegment('all', this);" class="tool-filter-btn active px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none shadow-md btn-spring">همه ابزارها (۱۸)</button>
+                            <button onclick="filterToolsSegment('cat-finance', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دیون، چک و مالیات</button>
+                            <button onclick="filterToolsSegment('cat-execution', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">اجرای احکام و نیم‌عشر</button>
+                            <button onclick="filterToolsSegment('cat-family', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">خانواده و ارث</button>
+                            <button onclick="filterToolsSegment('cat-penal', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دیات و تصادفات</button>
+                            <button onclick="filterToolsSegment('cat-contracts', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">املاک و قراردادها</button>
+                            <button onclick="filterToolsSegment('cat-procedural', this);" class="tool-filter-btn px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">دادرسی و صلاحیت</button>
+                        </div>
+                        <button id="toggleAllToolsBtn" onclick="toggleAllToolCards();" title="باز یا بسته کردن همه کارت‌ها" class="px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-emerald-500/15 text-[#0d5c3a] dark:text-[#5eead4] text-[11px] font-bold border border-black/5 dark:border-white/10 cursor-pointer flex-shrink-0 btn-spring flex items-center gap-1 mb-1">
+                            <i class="fa-solid fa-up-down text-[10px]"></i>
+                            <span id="toggleAllToolsText">باز کردن همه</span>
+                        </button>
                     </div>
 
-                    <!-- پیام عدم یافتن ابزار در سرچ اختصاصی -->
-                    <div id="toolsNoMatchMsg" class="hidden text-center p-6 ultra-glass rounded-3xl text-xs text-slate-400">
-                        ابزار محاسباتی با این عنوان یافت نشد.
+                    <!-- پیام عدم یافتن ابزار در سرچ اختصاصی (Empty State شکیل) -->
+                    <div id="toolsNoMatchMsg" class="hidden text-center p-6 ultra-glass rounded-3xl space-y-2">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-[#a47e4f]/60"></i>
+                        <div class="text-xs font-bold text-slate-600 dark:text-slate-300">ابزار محاسباتی با این عنوان یافت نشد.</div>
+                        <button onclick="document.getElementById('toolsSearchInput').value=''; filterToolsByKeyword(''); filterToolsSegment('all', document.querySelector('#toolsFilterBar .tool-filter-btn'));" class="px-3 py-1.5 rounded-xl bg-[#0d5c3a]/10 text-[#0d5c3a] dark:text-[#5eead4] text-xs font-bold border-none cursor-pointer btn-spring">پاک کردن فیلتر</button>
                     </div>
 
                     <!-- کانتینر ریسپانسیو ۲ ستونه برای تبلت/دسکتاپ و ۱ ستونه برای موبایل -->
@@ -1429,7 +1588,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">صلح / عمومی</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-0');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-0');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1467,7 +1626,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">اجرای مدنی / ثبت</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-1');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-1');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1514,7 +1673,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">شاخص بانک مرکزی</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-2');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-2');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1578,7 +1737,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">درآمدهای دولت</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-3');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-3');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1625,7 +1784,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">ماده ۶ مصوب ۱۳۸۹</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-4');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-4');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1670,7 +1829,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">شاخص سال قبل وصول</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-5');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-5');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1731,7 +1890,6 @@
                                 </button>
                             </div>
                         </div>
-
                         <!-- ۶. محاسبه سهم‌الارث و تقسیم ترکه (طبقات اول، دوم و سوم + عرصه و اعیان) -->
                         <div id="toolCard-6" class="tool-card ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-family" data-keywords="سهم الارث ارث تقسیم ترکه عرصه اعیان حصر وراثت زوجه طبقه دوم سوم اخوه کلاله ماده ۹۴۶">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
@@ -1741,7 +1899,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">عرصه و اعیان</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-6');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-6');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1801,7 +1959,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">تغلیظ و ارش</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-7');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-7');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1872,7 +2030,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">آیین‌نامه قوه قضائیه</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-8');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-8');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1907,7 +2065,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">تعرفه مصوب</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-9');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-9');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1942,7 +2100,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">معیار کارشناسان</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-10');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-10');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -1991,7 +2149,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">مواد ۴۴۴ و ۴۴۵</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-11');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-11');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2048,7 +2206,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">محکومیت‌های مالی</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-12');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-12');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2095,7 +2253,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">اسناد و وکالت</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-13');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-13');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2131,7 +2289,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-emerald-500 font-bold">ذخیره خودکار</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-14'); clearDraft('adliran');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-14'); clearDraft('adliran');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2180,7 +2338,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-[#a47e4f] font-bold">ذخیره خودکار</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-15'); clearDraft('contract');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-15'); clearDraft('contract');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2279,7 +2437,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">سازمان امور مالیاتی</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-16');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-16');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2318,7 +2476,7 @@
                                 </span>
                                 <div class="flex items-center space-x-2 space-x-reverse">
                                     <span class="text-[11px] text-slate-400">۵٪ و ۲٪ قانونی</span>
-                                    <button type="button" onclick="resetToolCard('toolCard-17');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); resetToolCard('toolCard-17');" title="پاک کردن فرم" class="text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer p-1"><i class="fa-solid fa-eraser text-xs"></i></button>
                                 </div>
                             </div>
 
@@ -2359,9 +2517,8 @@
                         </div>
                     </footer>
                 </section>
-                <!-- ==========================================================================
-                     هاب ۲: 📚 دانش و مرجع قوانین (اصطلاحات، مواد قانونی، درگاه‌ها و FAQ آکاردئونی)
-                     ========================================================================== -->
+
+                <!-- هاب ۲: دانش و مرجع قوانین -->
                 <section id="hub-knowledge" class="hub-section hidden space-y-3.5">
                     <div class="flex items-center justify-between mb-1">
                         <h2 class="font-black text-xs text-[#0d5c3a] dark:text-[#5eead4] flex items-center gap-1.5 m-0">
@@ -2373,7 +2530,6 @@
                         </span>
                     </div>
 
-                    <!-- ردیف فیلتر سراسری بر مبنای موضوعات حقوقی -->
                     <div class="flex items-center space-x-1.5 space-x-reverse overflow-x-auto hide-scrollbar pb-1 text-xs" id="knowledgeFilterPills">
                         <button onclick="filterKnowledgeHub('all', this);" class="k-pill active px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none shadow-md btn-spring">همه مراجع</button>
                         <button onclick="filterKnowledgeHub('مدنی', this);" class="k-pill px-3.5 py-1.5 rounded-full font-bold transition flex-shrink-0 cursor-pointer border-none btn-spring">حقوق مدنی</button>
@@ -2384,17 +2540,16 @@
                         <button onclick="filterKnowledgeHub('bookmarks', this);" class="k-pill px-3.5 py-1.5 rounded-full text-[#a47e4f] dark:text-[#c4a071] font-bold transition flex-shrink-0 cursor-pointer border-none flex items-center gap-1 btn-spring">
                             <svg viewBox="0 0 24 24" class="sij-svg-icon w-3.5 h-3.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                             <span>نشان‌شده‌ها</span>
+                            <span id="bookmarksFilterCount" class="hidden px-1.5 py-0.2 rounded-full bg-[#a47e4f] text-white text-[10px] tabular-nums">0</span>
                         </button>
                     </div>
 
-                    <!-- بخش زیرتب‌های تجمیع‌شده هاب دانش -->
                     <div class="grid grid-cols-3 gap-1.5 p-1 bg-black/5 dark:bg-white/5 rounded-2xl text-xs font-bold border border-black/5 dark:border-white/5">
                         <button onclick="switchKnowledgeSubTab('sub-terms');" id="subBtn-terms" class="p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring">اصطلاحات</button>
                         <button onclick="switchKnowledgeSubTab('sub-laws');" id="subBtn-laws" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">قوانین و مواد</button>
                         <button onclick="switchKnowledgeSubTab('sub-portals');" id="subBtn-portals" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">سامانه‌ها و FAQ</button>
                     </div>
 
-                    <!-- زیرمجموعه ۱: اصطلاحات با سرچ اختصاصی و هایلایت -->
                     <div id="subTab-terms" class="space-y-2.5 selectable-text">
                         <div class="relative">
                             <input type="text" id="termsLocalSearchInput" oninput="filterTermsLocal(this.value);" placeholder="جستجوی اختصاصی در واژگان و اصطلاحات حقوقی (مثلاً: اعسار، خیار، ارش)..." class="w-full rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs focus:outline-none transition shadow-sm">
@@ -2415,7 +2570,6 @@
                         <div id="dictLoadingObserver" class="h-6 w-full flex items-center justify-center text-xs text-slate-500"></div>
                     </div>
 
-                    <!-- زیرمجموعه ۲: قوانین و مواد قانونی با سرچ اختصاصی شماره ماده و متن -->
                     <div id="subTab-laws" class="hidden space-y-3 selectable-text">
                         <div class="relative">
                             <input type="text" id="lawsLocalSearchInput" oninput="filterLawsLocal(this.value);" placeholder="جستجو بر اساس شماره ماده یا متن قانون (مثلاً: ۵۲۲، ۲۳، چک، صلح)..." class="w-full rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs focus:outline-none transition shadow-sm">
@@ -2432,7 +2586,6 @@
                         <div id="lawsLoadingObserver" class="h-6 w-full flex items-center justify-center text-xs text-slate-500"></div>
                     </div>
 
-                    <!-- زیرمجموعه ۳: سامانه‌های قضایی و بانک سوالات متداول -->
                     <div id="subTab-portals" class="hidden space-y-3">
                         <div class="relative">
                             <input type="text" id="portalsLocalSearchInput" oninput="filterPortalsAndFaqsLocal(this.value);" placeholder="جستجو در درگاه‌های عدل‌ایران، ثنا و پرسش‌های متداول..." class="w-full rounded-2xl px-4 py-2.5 pr-9 pl-8 text-xs focus:outline-none transition shadow-sm">
@@ -2460,9 +2613,7 @@
                     </div>
                 </section>
 
-                <!-- ==========================================================================
-                     هاب ۳: 🤖 دستیار و مشاوره (هوش مصنوعی، پرسش از وکیل و اسکنر OCR)
-                     ========================================================================== -->
+                <!-- هاب ۳: دستیار و مشاوره -->
                 <section id="hub-advisory" class="hub-section hidden space-y-3.5">
                     <div class="flex items-center justify-between mb-1">
                         <h2 class="font-black text-xs text-[#0d5c3a] dark:text-[#5eead4] flex items-center gap-1.5 m-0">
@@ -2474,14 +2625,12 @@
                         </span>
                     </div>
 
-                    <!-- انتخاب‌گر زیربخش‌های هاب مشاوره -->
                     <div class="grid grid-cols-3 gap-1.5 p-1 bg-black/5 dark:bg-white/5 rounded-2xl text-xs font-bold border border-black/5 dark:border-white/5">
                         <button onclick="switchAdvisorySubTab('sub-ai');" id="advisoryBtn-ai" class="p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring">چت‌بات AI</button>
                         <button onclick="switchAdvisorySubTab('sub-lawyer');" id="advisoryBtn-lawyer" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">پرسش از وکیل</button>
                         <button onclick="switchAdvisorySubTab('sub-ocr');" id="advisoryBtn-ocr" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">اسکنر OCR</button>
                     </div>
 
-                    <!-- ۱. چت‌بات هوش مصنوعی تحلیلی قوانین -->
                     <div id="advisorySub-ai" class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div class="relative flex-1">
@@ -2496,7 +2645,6 @@
                             </button>
                         </div>
 
-                        <!-- پیشنهادهای سریع گفتگوی حقوقی -->
                         <div class="flex items-center space-x-1.5 space-x-reverse overflow-x-auto hide-scrollbar pb-1 text-xs">
                             <button onclick="sendQuickChat('صلاحیت‌های اصلی دادگاه صلح طبق قانون جدید چیست؟');" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-[#a47e4f] whitespace-nowrap cursor-pointer border border-black/5 dark:border-white/5 transition btn-spring">
                                 ⚖ صلاحیت دادگاه صلح
@@ -2509,7 +2657,6 @@
                             </button>
                         </div>
 
-                        <!-- محیط مکالمه چت‌بات -->
                         <div id="chatMessagesContainer" class="ultra-glass rounded-3xl p-3.5 h-80 overflow-y-auto space-y-2.5 selectable-text text-xs leading-relaxed border border-black/5 dark:border-white/10 shadow-inner">
                             <div class="chat-msg-bubble flex justify-start">
                                 <div class="bg-white dark:bg-slate-800 border border-black/5 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-2xl rounded-bl-none p-3.5 max-w-[90%] shadow-sm leading-relaxed">
@@ -2518,13 +2665,11 @@
                             </div>
                         </div>
 
-                        <!-- نشانگر وضعیت در حال تایپ -->
                         <div id="aiTypingIndicator" class="hidden text-xs text-[#a47e4f] font-bold px-2 flex items-center space-x-1.5 space-x-reverse">
                             <i class="fa-solid fa-spinner fa-spin ml-1 text-xs"></i>
                             <span>دستیار هوشمند در حال بررسی مراجع قانونی و تنظیم پاسخ...</span>
                         </div>
 
-                        <!-- نوار ورودی پیام با وکتور تایپ صوتی -->
                         <div class="relative flex items-center">
                             <textarea id="aiPromptInput" rows="1" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); runAiAssistant(); }" placeholder="سوال یا خلاصه پرونده خود را اینجا بنویسید (Enter برای ارسال)..." class="w-full rounded-2xl py-3 px-4 pr-4 pl-20 text-xs focus:outline-none transition resize-none"></textarea>
 
@@ -2537,13 +2682,13 @@
                                     </svg>
                                 </button>
                                 <button id="aiSendBtn" onclick="runAiAssistant(); triggerHaptic('medium');" aria-label="ارسال به هوش مصنوعی" class="w-8 h-8 rounded-xl bg-gradient-to-r text-white flex items-center justify-center cursor-pointer border-none shadow-md transition hover:opacity-90 btn-spring">
-                                    <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                                    <svg id="aiSendIcon" viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                                    <i id="aiSendSpinner" class="fa-solid fa-spinner fa-spin text-xs hidden"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ۲. فرم مشاوره و پرسش مستقیم از وکیل دادگستری -->
                     <div id="advisorySub-lawyer" class="hidden space-y-3.5">
                         <div class="ultra-glass p-4 rounded-3xl space-y-3 shadow-lg border border-black/5 dark:border-white/10">
                             <div class="space-y-1">
@@ -2572,7 +2717,8 @@
                             </div>
 
                             <button id="submitQuestionBtn" onclick="submitQuestion(); triggerHaptic('medium');" class="w-full bg-gradient-to-r hover:opacity-90 text-white py-2.5 rounded-xl text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 border-none btn-spring">
-                                <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                <svg id="submitQuestionIcon" viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                <i id="submitQuestionSpinner" class="fa-solid fa-spinner fa-spin text-xs hidden"></i>
                                 <span>ثبت و ارسال پرسش به وکیل</span>
                             </button>
                         </div>
@@ -2599,7 +2745,6 @@
                         </div>
                     </div>
 
-                    <!-- ۳. اسکنر نوری اسناد و احکام قضایی OCR -->
                     <div id="advisorySub-ocr" class="hidden space-y-3">
                         <div class="ultra-glass p-4 rounded-3xl space-y-3 shadow-md border border-black/5 dark:border-white/10">
                             <div class="sub-box text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -2653,9 +2798,7 @@
                     </div>
                 </section>
 
-                <!-- ==========================================================================
-                     هاب ۴: 📁 کارتابل و اسناد پرونده
-                     ========================================================================== -->
+                <!-- هاب ۴: کارتابل و اسناد پرونده -->
                 <section id="hub-workspace" class="hub-section hidden space-y-3.5">
                     <div class="flex items-center justify-between mb-1">
                         <h2 class="font-black text-xs text-[#a47e4f] dark:text-[#c4a071] flex items-center gap-1.5 m-0">
@@ -2673,7 +2816,6 @@
                         <button onclick="switchWorkspaceSubTab('sub-cards');" id="wsBtn-cards" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">کارت‌های کاربردی</button>
                     </div>
 
-                    <!-- ۱. مدیریت یادداشت‌های پرونده -->
                     <div id="wsSub-notes" class="space-y-3">
                         <div class="ultra-glass p-4 rounded-3xl space-y-3 shadow-md border border-black/5 dark:border-white/10">
                             <div class="space-y-1">
@@ -2720,7 +2862,6 @@
                         <div id="personalNotesContainer" class="space-y-2 selectable-text"></div>
                     </div>
 
-                    <!-- ۲. آرشیو نمونه فرم‌ها، دادخواست‌ها و لوایح حقوقی -->
                     <div id="wsSub-forms" class="hidden space-y-3">
                         <div class="relative">
                             <input type="text" id="formsLocalSearchInput" oninput="filterFormsLocal(this.value);" placeholder="جستجوی اختصاصی در نمونه فرم‌ها، اظهارنامه‌ها و لوایح دفاعیه..." class="w-full rounded-xl px-3 py-2.5 pr-8 text-xs focus:outline-none transition shadow-sm">
@@ -2732,7 +2873,6 @@
                         <div id="filesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 selectable-text"></div>
                     </div>
 
-                    <!-- ۳. کارت‌های کاربردی و نکات طلایی دادرسی -->
                     <div id="wsSub-cards" class="hidden space-y-3">
                         <div class="relative">
                             <input type="text" id="cardsLocalSearchInput" oninput="filterCardsLocal(this.value);" placeholder="جستجوی اختصاصی در کارت‌های کاربردی و استنادات دادرسی..." class="w-full rounded-xl px-3 py-2.5 pr-8 text-xs focus:outline-none transition shadow-sm">
@@ -2916,14 +3056,14 @@
 
     <!-- مودال استوری آموزشی پویا -->
     <div id="storySheetModal" class="hidden fixed inset-0 z-[140] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="story-modal-card relative w-full max-w-md h-[80vh] rounded-3xl overflow-hidden flex flex-col justify-between p-4 shadow-2xl">
+        <div class="story-modal-card relative w-full max-w-md rounded-3xl overflow-hidden flex flex-col justify-between p-4 shadow-2xl">
             <div class="space-y-2.5 z-10">
                 <div class="w-full h-1.5 rounded-full overflow-hidden story-progress-track">
                     <div id="storyProgressBar" class="h-full transition-all duration-100" style="width: 0%;"></div>
                 </div>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-2 space-x-reverse">
-                        <span id="storyCategoryBadge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold">نکته آموزشی</span>
+                        <span id="storyCategoryBadge" class="text-[11px] px-2.5 py-0.5 rounded-full font-bold">نکته آموزشی</span>
                         <span id="storyTitle" class="text-xs font-black">عنوان نکته</span>
                     </div>
                     <button onclick="closeStoryModal();" class="story-close-btn border-none bg-transparent cursor-pointer btn-spring">
@@ -3415,7 +3555,30 @@
             switchEl.classList.toggle('active', chk.checked);
         };
 
-        /* ۶. سیستم استوری‌های آموزشی پویا (متصل به گوگل شیت stories) */
+        /* به‌روزرسانی نشانگر عددی (Badge) کارتابل و نشان‌شده‌ها */
+        window.updateAllBadges = function() {
+            const notesCount = Array.isArray(personalNotes) ? personalNotes.length : 0;
+            const mobileWsBadge = document.getElementById('mobileWorkspaceBadge');
+            const sidebarWsBadge = document.getElementById('sidebarWorkspaceBadge');
+
+            if (mobileWsBadge) {
+                mobileWsBadge.innerText = notesCount.toLocaleString('fa-IR');
+                mobileWsBadge.classList.toggle('hidden', notesCount === 0);
+            }
+            if (sidebarWsBadge) {
+                sidebarWsBadge.innerText = notesCount.toLocaleString('fa-IR');
+                sidebarWsBadge.classList.toggle('hidden', notesCount === 0);
+            }
+
+            const totalBmks = (Array.isArray(bookmarks) ? bookmarks.length : 0) + (Array.isArray(lawBookmarks) ? lawBookmarks.length : 0);
+            const bmkBadge = document.getElementById('bookmarksFilterCount');
+            if (bmkBadge) {
+                bmkBadge.innerText = totalBmks.toLocaleString('fa-IR');
+                bmkBadge.classList.toggle('hidden', totalBmks === 0);
+            }
+        };
+
+        /* ۶. سیستم استوری‌های آموزشی پویا (اصلاح کلاس دایره به w-16 h-16 استاندارد Tailwind) */
         let activeStoriesList = [];
         let currentStoryIndex = 0;
         let storyProgressTimer = null;
@@ -3441,8 +3604,8 @@
 
                 return `
                     <div class="flex flex-col items-center space-y-1.5 flex-shrink-0 cursor-pointer btn-spring" onclick="openStoryByIndex(${idx});">
-                        <div class="w-15 h-15 rounded-full ${ringClass} shadow-md">
-                            <div class="w-14 h-14 rounded-full bg-[#0b120e] border border-white/20 flex items-center justify-center overflow-hidden relative">
+                        <div class="w-16 h-16 rounded-full ${ringClass} shadow-md flex items-center justify-center">
+                            <div class="w-full h-full rounded-full bg-[#0b120e] border border-white/20 flex items-center justify-center overflow-hidden relative">
                                 ${story.image
                                     ? `<img src="${escapeHTML(story.image)}" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-85">`
                                     : `<i class="fa-solid ${escapeHTML(iconClass)} text-sm text-[#5eead4]"></i>`
@@ -3695,7 +3858,7 @@
             }
         };
 
-        /* ۸. توابع کمکی فرم‌ها، تاریخچه محاسبات و تقویم رسمی */
+        /* ۸. توابع کمکی فرم‌ها، تاریخچه محاسبات و آکاردئون نرم */
         window.resetToolCard = function(cardId) {
             const card = document.getElementById(cardId);
             if (!card) return;
@@ -3776,13 +3939,30 @@
             }
         };
 
-        /* ارتقای UX کارت‌های ابزار: حالت آکاردئونی، سنجاق کردن (Pin) و باز بودن ۴ کارت اول برای تقارن گرید */
         window.toggleToolAccordion = function(cardId) {
             const card = document.getElementById(cardId);
             if (!card) return;
             card.classList.toggle('collapsed');
+            syncToggleAllButtonText();
             triggerHaptic('selection');
         };
+
+        window.toggleAllToolCards = function() {
+            const visibleCards = Array.from(document.querySelectorAll('.tool-card:not(.hidden)'));
+            if (visibleCards.length === 0) return;
+            const anyCollapsed = visibleCards.some(c => c.classList.contains('collapsed'));
+            visibleCards.forEach(c => c.classList.toggle('collapsed', !anyCollapsed));
+            syncToggleAllButtonText();
+            triggerHaptic('light');
+        };
+
+        function syncToggleAllButtonText() {
+            const txtEl = document.getElementById('toggleAllToolsText');
+            if (!txtEl) return;
+            const visibleCards = Array.from(document.querySelectorAll('.tool-card:not(.hidden)'));
+            const anyCollapsed = visibleCards.some(c => c.classList.contains('collapsed'));
+            txtEl.innerText = anyCollapsed ? 'باز کردن همه' : 'بستن همه';
+        }
 
         window.togglePinTool = async function(cardId, e) {
             if (e) e.stopPropagation();
@@ -3830,12 +4010,16 @@
                 const header = card.firstElementChild;
                 if (!header) return;
 
+                const bodyWrap = document.createElement('div');
+                bodyWrap.className = 'tool-card-body-wrap';
+
                 const bodyWrapper = document.createElement('div');
                 bodyWrapper.className = 'tool-card-body space-y-3';
                 while (header.nextSibling) {
                     bodyWrapper.appendChild(header.nextSibling);
                 }
-                card.appendChild(bodyWrapper);
+                bodyWrap.appendChild(bodyWrapper);
+                card.appendChild(bodyWrap);
 
                 header.classList.add('tool-card-header');
                 header.onclick = () => toggleToolAccordion(card.id);
@@ -3875,6 +4059,7 @@
                     card.classList.add('collapsed');
                 }
             });
+            syncToggleAllButtonText();
         }
 
         const cpiYearlyTable = {
@@ -3969,7 +4154,7 @@
                             <span class="font-bold text-[#a47e4f] flex items-center">
                                 ${RECEIPT_QR_SVG} مرجع صالح قضایی تعیین‌شده
                             </span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">معتبر سامانه</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">معتبر سامانه</span>
                         </div>
                         <div class="font-black text-[#0d5c3a] dark:text-[#5eead4] text-sm leading-relaxed relative z-10">${escapeHTML(competentCourt)}</div>
                         <div class="text-[#a47e4f] dark:text-[#c4a071] font-bold relative z-10">وضعیت قطعیت رأی: ${escapeHTML(finality)}</div>
@@ -4023,7 +4208,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 font-bold relative z-10">
                             <span class="text-[#a47e4f] flex items-center">${RECEIPT_QR_SVG} قبض رسمی نیم‌عشر دولتی</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">حق اجرا</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">حق اجرا</span>
                         </div>
                         <div class="text-[#0d5c3a] dark:text-[#5eead4] font-bold text-sm relative z-10">${escapeHTML(title)}</div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
@@ -4071,7 +4256,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} رسید رسمی محاسبه ماده ۵۲۲ ق.آ.د.م</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">نرخ رسمی</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">نرخ رسمی</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400 pb-1 border-b border-black/5 dark:border-white/5 relative z-10">
                             <div>شاخص سررسید (${startYear}/${startMonth}): <span class="font-bold text-slate-800 dark:text-white tabular-nums">${cpiStart}</span></div>
@@ -4142,7 +4327,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#0d5c3a] dark:text-[#5eead4] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} تمبر قانونی دادخواست</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">قوه قضائیه</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">قوه قضائیه</span>
                         </div>
                         <div class="text-xs text-slate-600 dark:text-slate-300 relative z-10">${formulaDesc}</div>
                         <div class="flex justify-between items-center text-[#0d5c3a] dark:text-[#5eead4] font-bold text-sm pt-2 border-t border-dashed border-black/15 dark:border-white/20 relative z-10">
@@ -4193,7 +4378,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#0d5c3a] dark:text-[#5eead4] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} رسید خسارت ماده ۶ قانون پیش‌فروش</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">الزام قانونی</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">الزام قانونی</span>
                         </div>
                         <div class="text-xs text-slate-600 dark:text-slate-300 relative z-10">${note}</div>
                         <div class="flex justify-between items-center text-[#0d5c3a] dark:text-[#5eead4] font-bold text-sm pt-2 border-t border-dashed border-black/15 dark:border-white/20 relative z-10">
@@ -4241,7 +4426,7 @@
                         <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                             <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                                 <span class="flex items-center">${RECEIPT_QR_SVG} گواهی ارزش روز مهریه (ماده ۱۰۸۲ ق.م)</span>
-                                <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">ثبت اسناد</span>
+                                <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">ثبت اسناد</span>
                             </div>
                             <div class="text-xs text-slate-500 dark:text-slate-400 relative z-10">شاخص سال قبل وصول (${cYear - 1}): <span class="text-slate-800 dark:text-white">${cpiBeforeClaim}</span> تقسیم بر شاخص سال عقد (${mYear}): <span class="text-slate-800 dark:text-white">${cpiMarriage}</span></div>
                             <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
@@ -4277,7 +4462,7 @@
                         <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                             <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                                 <span class="flex items-center">${RECEIPT_QR_SVG} گواهی ریالی مسکوکات مهریه</span>
-                                <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">ارزیابی روز</span>
+                                <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">ارزیابی روز</span>
                             </div>
                             <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                                 <span>تعداد سکه محکوم‌به:</span>
@@ -4328,7 +4513,7 @@
                     <div class="court-receipt p-4 space-y-2.5 text-xs relative mt-3">
                         <div class="font-bold text-[#a47e4f] pb-2 border-b border-black/10 dark:border-white/10 flex justify-between relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} تقسیم ترکه طبقه اول (ماده ۹۴۶ ق.م)</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">طبقه اول</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">طبقه اول</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>همسر متوفی (۱/۸ منقول + ۱/۸ قیمت غیرمنقول):</span>
@@ -4564,7 +4749,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-rose-600 dark:text-rose-400 font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} گواهی تجمیع دیات و ارش (نرخ ۱۴۰۵)</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">پزشکی قانونی</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">پزشکی قانونی</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>مجموع درصدهای دیه و ارش:</span>
@@ -4621,7 +4806,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} رسید تعرفه حق‌الوکاله</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">کانون وکلا</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">کانون وکلا</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>تعرفه کل حق‌الوکاله مرحله:</span>
@@ -4668,7 +4853,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#0d5c3a] dark:text-[#5eead4] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} تعرفه دستمزد کارشناس رسمی</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">کارشناسان</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">کارشناسان</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>دستمزد کارشناسی مصوب:</span>
@@ -4717,7 +4902,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#0d5c3a] dark:text-[#5eead4] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} برآورد افت قیمت در تصادفات</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">کارشناسی تصادف</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">کارشناسی تصادف</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>درصد افت کارشناسی:</span>
@@ -4794,7 +4979,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#0d5c3a] dark:text-[#5eead4] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} مهلت قانونی دادرسی (${days} روزه)</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">موعد قانونی</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">موعد قانونی</span>
                         </div>
                         <div class="font-bold text-[#a47e4f] relative z-10">${escapeHTML(title)}</div>
                         <div class="text-xs text-slate-600 dark:text-slate-300 relative z-10">روز ابلاغ و اقدام در موعد محاسبه نمی‌گردد. در صورت مصادفت با تعطیلی رسمی، روز بعد ملاک است.</div>
@@ -4871,7 +5056,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} برآورد تقسیط اعسار مهریه</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">محکومیت‌های مالی</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">محکومیت‌های مالی</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>پیش‌قسط تخمینی دادگاه:</span>
@@ -4918,7 +5103,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} صورت‌حساب حق‌التحریر دفترخانه</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">ثبت اسناد</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">ثبت اسناد</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>حق‌التحریر مصوب:</span>
@@ -5246,7 +5431,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#a47e4f] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} قبض مالیات نقل و انتقال خودرو</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">ماده ۳۰ مالیات</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">ماده ۳۰ مالیات</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>ضریب تعدیل سال ساخت (${age} سال کارکرد):</span>
@@ -5287,7 +5472,7 @@
                     <div class="court-receipt p-4 space-y-2 text-xs relative mt-3">
                         <div class="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-2 text-[#0d5c3a] dark:text-[#5eead4] font-bold relative z-10">
                             <span class="flex items-center">${RECEIPT_QR_SVG} مالیات انتقال ملک و سرقفلی (ماده ۵۹)</span>
-                            <span class="hologram-badge px-2 py-0.5 rounded text-[10px] font-black uppercase">امور مالیاتی</span>
+                            <span class="hologram-badge px-2 py-0.5 rounded text-[11px] font-black uppercase">امور مالیاتی</span>
                         </div>
                         <div class="flex justify-between text-slate-700 dark:text-slate-200 relative z-10">
                             <span>مالیات نقل و انتقال عین ملک (۵٪):</span>
@@ -5559,6 +5744,7 @@
                 if (match) visibleCount++;
             });
             document.getElementById('toolsNoMatchMsg')?.classList.toggle('hidden', visibleCount > 0);
+            syncToggleAllButtonText();
             triggerHaptic('selection');
         };
 
@@ -5577,6 +5763,7 @@
                 if (match) visibleCount++;
             });
             document.getElementById('toolsNoMatchMsg')?.classList.toggle('hidden', visibleCount > 0);
+            syncToggleAllButtonText();
         };
 
         window.switchKnowledgeSubTab = function(subId) {
@@ -5643,7 +5830,6 @@
             }
         };
 
-        /* بازگشت خودکار موج نئونی به تب فعلی هنگام بستن دراور */
         window.closeAllActiveDrawers = function() {
             window.stopActiveMediaStreams();
             document.querySelectorAll('.bottom-drawer').forEach(d => {
@@ -5681,7 +5867,7 @@
             triggerHaptic('selection');
         };
 
-        /* ۱۳. اسکن نوری OCR، چت‌بات، یادداشت‌ها و مدیا */
+        /* ۱۳. اسکن نوری OCR، چت‌بات با اسپینر قفل دکمه، یادداشت‌ها و مدیا */
         let selectedOcrFile = null;
         let currentOcrObjectUrl = null;
 
@@ -5785,8 +5971,15 @@
             const prompt = input?.value?.trim();
             const container = document.getElementById('chatMessagesContainer');
             const typing = document.getElementById('aiTypingIndicator');
+            const sendBtn = document.getElementById('aiSendBtn');
+            const sendIcon = document.getElementById('aiSendIcon');
+            const sendSpinner = document.getElementById('aiSendSpinner');
 
-            if (!prompt) return;
+            if (!prompt || sendBtn?.disabled) return;
+
+            if (sendBtn) sendBtn.disabled = true;
+            sendIcon?.classList.add('hidden');
+            sendSpinner?.classList.remove('hidden');
 
             const userMsg = document.createElement('div');
             userMsg.className = 'chat-msg-bubble flex justify-end';
@@ -5831,6 +6024,9 @@
                 container?.appendChild(errMsg);
             } finally {
                 typing?.classList.add('hidden');
+                if (sendBtn) sendBtn.disabled = false;
+                sendIcon?.classList.remove('hidden');
+                sendSpinner?.classList.add('hidden');
                 container?.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
             }
         };
@@ -5864,6 +6060,8 @@
             const input = document.getElementById('questionInput');
             const text = input?.value?.trim();
             const btn = document.getElementById('submitQuestionBtn');
+            const icon = document.getElementById('submitQuestionIcon');
+            const spinner = document.getElementById('submitQuestionSpinner');
 
             if (!text) {
                 window.showToast('لطفاً شرح پرسش خود را بنویسید.', 'error');
@@ -5881,6 +6079,8 @@
             };
 
             if (btn) btn.disabled = true;
+            icon?.classList.add('hidden');
+            spinner?.classList.remove('hidden');
 
             try {
                 if (!navigator.onLine) throw new Error('Offline');
@@ -5899,6 +6099,8 @@
                 if (input) input.value = '';
             } finally {
                 if (btn) btn.disabled = false;
+                icon?.classList.remove('hidden');
+                spinner?.classList.add('hidden');
                 window.loadUserFaqs();
             }
         };
@@ -5981,6 +6183,7 @@
             personalNotes.unshift(item);
             await AppStorage.set('sijt_personal_notes', personalNotes);
             renderPersonalNotes();
+            updateAllBadges();
 
             document.getElementById('caseTitleInput').value = '';
             document.getElementById('caseNoteInput').value = '';
@@ -5998,6 +6201,7 @@
             personalNotes.unshift(item);
             await AppStorage.set('sijt_personal_notes', personalNotes);
             renderPersonalNotes();
+            updateAllBadges();
             window.showToast('نتیجه در کارتابل پرونده‌ها ذخیره شد', 'success');
         };
 
@@ -6011,8 +6215,13 @@
             const container = document.getElementById('personalNotesContainer');
             if (!container) return;
 
+            updateAllBadges();
+
             if (listToRender.length === 0) {
-                container.innerHTML = `<div class="text-center p-4 text-xs text-slate-500 ultra-glass rounded-2xl">هیچ یادداشتی ثبت نگردیده است.</div>`;
+                container.innerHTML = `<div class="text-center p-6 ultra-glass rounded-2xl space-y-1.5">
+                    <i class="fa-regular fa-folder-open text-2xl text-[#a47e4f]/60"></i>
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">هیچ یادداشتی در کارتابل ثبت نگردیده است.</div>
+                </div>`;
                 return;
             }
 
@@ -6040,6 +6249,7 @@
             personalNotes.splice(idx, 1);
             await AppStorage.set('sijt_personal_notes', personalNotes);
             renderPersonalNotes();
+            updateAllBadges();
             window.showToast('یادداشت حذف شد');
         };
 
@@ -6164,6 +6374,7 @@
             }).catch(() => {});
 
             player.classList.add('player-active');
+            document.body.classList.add('audio-playing');
             player.style.transform = '';
         };
 
@@ -6234,6 +6445,7 @@
             if (audio) audio.pause();
             if (player) {
                 player.classList.remove('player-active');
+                document.body.classList.remove('audio-playing');
                 player.style.transform = '';
             }
         };
@@ -6485,7 +6697,11 @@
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="text-center p-6 text-slate-400 text-xs ultra-glass rounded-2xl">اصطلاحی با این مشخصات یافت نشد.</div>`;
+                container.innerHTML = `<div class="text-center p-6 ultra-glass rounded-2xl space-y-2">
+                    <i class="fa-regular fa-bookmark text-2xl text-[#a47e4f]/60"></i>
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">اصطلاحی با این مشخصات یافت نشد.</div>
+                    <button onclick="document.getElementById('termsLocalSearchInput').value=''; filterKnowledgeHub('all', document.querySelector('#knowledgeFilterPills .k-pill'));" class="px-3 py-1.5 rounded-xl bg-[#0d5c3a]/10 text-[#0d5c3a] dark:text-[#5eead4] text-xs font-bold border-none cursor-pointer btn-spring">نمایش همه</button>
+                </div>`;
                 return;
             }
 
@@ -6520,6 +6736,7 @@
             if (bookmarks.includes(id)) bookmarks = bookmarks.filter(b => b !== id);
             else bookmarks.push(id);
             await AppStorage.set('sijt_bookmarks', bookmarks);
+            updateAllBadges();
             renderDictionary(document.getElementById('termsLocalSearchInput')?.value || '');
             triggerHaptic('light');
         };
@@ -6548,7 +6765,11 @@
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="text-center p-6 text-slate-400 text-xs ultra-glass rounded-2xl">ماده قانونی با این جستجو یافت نشد.</div>`;
+                container.innerHTML = `<div class="text-center p-6 ultra-glass rounded-2xl space-y-2">
+                    <i class="fa-solid fa-gavel text-2xl text-[#a47e4f]/60"></i>
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">ماده قانونی با این جستجو یافت نشد.</div>
+                    <button onclick="document.getElementById('lawsLocalSearchInput').value=''; filterKnowledgeHub('all', document.querySelector('#knowledgeFilterPills .k-pill'));" class="px-3 py-1.5 rounded-xl bg-[#0d5c3a]/10 text-[#0d5c3a] dark:text-[#5eead4] text-xs font-bold border-none cursor-pointer btn-spring">نمایش همه</button>
+                </div>`;
                 return;
             }
 
@@ -6582,6 +6803,7 @@
             if (lawBookmarks.includes(id)) lawBookmarks = lawBookmarks.filter(b => b !== id);
             else lawBookmarks.push(id);
             await AppStorage.set('sijt_law_bookmarks', lawBookmarks);
+            updateAllBadges();
             renderLaws(document.getElementById('lawsLocalSearchInput')?.value || '');
             triggerHaptic('light');
         };
@@ -6816,6 +7038,7 @@
             renderPublicFaqs();
             renderMediaDrawerItems();
             setupInfiniteScroll();
+            updateAllBadges();
 
             const counter = document.getElementById('knowledgeTotalCounter');
             if (counter) {
@@ -6965,29 +7188,46 @@
             }
         };
 
-        /* ۱۶. تنظیمات تم، شخصی‌سازی و راه‌اندازی نهایی */
+        /* ۱۶. تنظیمات تم با همگام‌سازی رنگ هدر تلگرام، منوی تنظیمات مستقل و راه‌اندازی نهایی */
+        function syncTelegramChromeColors() {
+            if (!tg) return;
+            const isDark = document.documentElement.classList.contains('dark') || document.body.classList.contains('oled-mode');
+            const headerColor = isDark ? '#0b120e' : '#0d5c3a';
+            const bgColor = isDark ? '#070b09' : '#f7f4ef';
+            try {
+                if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(headerColor);
+                if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(bgColor);
+            } catch (e) {}
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', headerColor);
+        }
+
         window.toggleTheme = async function() {
             const isDark = document.documentElement.classList.toggle('dark');
             await AppStorage.set('sijt_theme', isDark ? 'dark' : 'light');
+            syncTelegramChromeColors();
         };
 
         window.applyTheme = function(theme) {
             if (theme === 'dark') document.documentElement.classList.add('dark');
             else document.documentElement.classList.remove('dark');
+            syncTelegramChromeColors();
         };
 
         window.toggleOledMode = async function() {
             const isOled = document.body.classList.toggle('oled-mode');
             await AppStorage.set('oled_mode', isOled);
+            syncTelegramChromeColors();
         };
 
         window.toggleBatterySaver = function() {
-            document.body.classList.toggle('battery-saver');
-            window.showToast('حالت بهینه‌سازی باتری تغییر کرد');
+            const active = document.body.classList.toggle('battery-saver');
+            window.showToast(active ? 'حالت کاهش مصرف فعال شد' : 'حالت کاهش مصرف غیرفعال شد');
         };
 
         window.toggleHighContrast = function() {
-            document.body.classList.toggle('high-contrast');
+            const active = document.body.classList.toggle('high-contrast');
+            window.showToast(active ? 'کنتراست بالا فعال شد' : 'کنتراست به حالت استاندارد برگشت');
         };
 
         let currentAppFontSize = 13.5;
@@ -7002,18 +7242,30 @@
             document.documentElement.style.setProperty('--selected-font', font);
         };
 
-        window.toggleSettingsMenu = function(e) {
-            if (e) e.stopPropagation();
-            document.getElementById('settingsDropdown')?.classList.toggle('hidden');
+        window.closeSettingsMenu = function() {
+            const m = document.getElementById('settingsDropdown');
+            const bd = document.getElementById('settingsBackdrop');
+            if (m) m.classList.add('hidden');
+            if (bd) bd.classList.add('hidden');
+            popBackHandler(closeSettingsMenu);
         };
 
-        document.addEventListener('click', (e) => {
+        window.toggleSettingsMenu = function(e) {
+            if (e) e.stopPropagation();
             const m = document.getElementById('settingsDropdown');
-            const btn = document.getElementById('settingsBtn');
-            if (m && !m.classList.contains('hidden') && !m.contains(e.target) && !btn?.contains(e.target)) {
-                m.classList.add('hidden');
+            const bd = document.getElementById('settingsBackdrop');
+            if (!m) return;
+            const willOpen = m.classList.contains('hidden');
+            if (willOpen) {
+                m.classList.remove('hidden');
+                bd?.classList.remove('hidden');
+                if (!backNavigationStack.includes(closeSettingsMenu)) {
+                    pushBackHandler(closeSettingsMenu);
+                }
+            } else {
+                closeSettingsMenu();
             }
-        });
+        };
 
         window.startVoiceDictation = function(targetInputId) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -7216,7 +7468,10 @@
                 window.applyTheme(savedTheme ? JSON.parse(savedTheme) : 'light');
 
                 const isOled = localStorage.getItem('oled_mode');
-                if (isOled && JSON.parse(isOled)) document.body.classList.add('oled-mode');
+                if (isOled && JSON.parse(isOled)) {
+                    document.body.classList.add('oled-mode');
+                    syncTelegramChromeColors();
+                }
 
                 if (localStorage.getItem('SIJ_sidebar_collapsed') === '1') {
                     document.getElementById('desktopSidebar')?.classList.add('collapsed-sidebar');
