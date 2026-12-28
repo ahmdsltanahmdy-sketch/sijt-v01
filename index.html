@@ -1355,32 +1355,19 @@
 
             <!-- هویت بصری و لوگوی اختصاصی برند SIJ -->
             <div class="flex items-center space-x-2.5 space-x-reverse cursor-pointer btn-spring group" onclick="switchHub('hub-tools'); triggerHaptic('light');">
-                <div class="relative w-10 h-10 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] shadow-lg group-hover:shadow-glow-cyan transition-shadow">
-                    <div class="w-full h-full rounded-[14.5px] bg-[#0b120e] flex items-center justify-center relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-[#0d5c3a]/25 via-transparent to-[#5eead4]/15"></div>
-                        <svg viewBox="0 0 64 64" class="w-6 h-6 relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="sijHeaderLogoGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#5eead4"/>
-                                    <stop offset="55%" stop-color="#147a4e"/>
-                                    <stop offset="100%" stop-color="#a47e4f"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M32 6L52 14V30C52 43.5 43.4 53.8 32 58C20.6 53.8 12 43.5 12 30V14L32 6Z" stroke="url(#sijHeaderLogoGrad)" stroke-width="3" fill="rgba(94,234,212,0.08)"/>
-                            <path d="M32 16V46M23 46H41M19 25H45" stroke="#5eead4" stroke-width="2.8" stroke-linecap="round"/>
-                            <path d="M19 25L14.5 34H23.5L19 25ZM45 25L40.5 34H49.5L45 25Z" stroke="#a47e4f" stroke-width="2.2" stroke-linejoin="round" fill="rgba(164,126,79,0.18)"/>
-                            <circle cx="32" cy="14.5" r="2.8" fill="#5eead4"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="flex flex-col text-right">
-                    <span class="text-xs font-black text-slate-900 dark:text-white leading-tight flex items-center">
-                        سامانه قضایی SIJ
-                        <span class="mr-1.5 text-[11px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0d5c3a]/15 to-[#a47e4f]/15 text-[#0d5c3a] dark:text-[#5eead4] border border-[#0d5c3a]/25 dark:border-[#5eead4]/30 font-mono font-black">V5.5</span>
-                    </span>
-                    <span class="text-[11px] text-[#a47e4f] dark:text-[#c4a071] font-bold">دستیار هوشمند دادرسی</span>
-                </div>
-            </div>
+    <div class="relative w-10 h-10 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] shadow-lg group-hover:shadow-glow-cyan transition-shadow flex-shrink-0">
+        <div class="w-full h-full rounded-[14.5px] bg-[#0b120e] flex items-center justify-center relative overflow-hidden">
+            <img src="https://raw.githubusercontent.com/ahmdsltanahmdy-sketch/sijt-v01/main/logo-sij.png" alt="لوگوی SIJ" class="w-full h-full object-cover scale-110">
+        </div>
+    </div>
+    <div class="flex flex-col text-right whitespace-nowrap">
+        <span class="text-xs font-black text-slate-900 dark:text-white leading-tight flex items-center gap-1.5">
+            <span>سامانه قضایی SIJ</span>
+            <span dir="ltr" class="text-[10px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0d5c3a]/15 to-[#a47e4f]/15 text-[#0d5c3a] dark:text-[#5eead4] border border-[#0d5c3a]/25 dark:border-[#5eead4]/30 font-sans font-extrabold">V5.5</span>
+        </span>
+        <span class="text-[11px] text-[#a47e4f] dark:text-[#c4a071] font-bold">دستیار هوشمند دادرسی</span>
+    </div>
+</div>
 
             <!-- کلیدهای کنترل، شبکه، دعوت دوستان، راهنما و تنظیمات -->
             <div class="flex items-center space-x-1.5 space-x-reverse">
