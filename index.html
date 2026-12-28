@@ -1219,28 +1219,16 @@
 <body class="bg-[#f7f4ef] dark:bg-[#070b09] text-slate-800 dark:text-slate-100 min-h-screen">
 
     <!-- ۱. اسپلش‌اسکرین سینمایی با نشان‌واره اختصاصی SIJ و نوار پیشرفت روان -->
-    <div id="splashScreen" class="fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#070b09] text-white transition-opacity duration-300 pointer-events-auto">
-        <div class="relative flex flex-col items-center space-y-5">
-            <div class="relative">
-                <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#0d5c3a]/40 via-[#5eead4]/25 to-[#a47e4f]/30 blur-xl animate-pulse"></div>
-                <div class="relative w-24 h-24 rounded-3xl p-[2px] bg-gradient-to-tr from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] shadow-2xl">
-                    <div class="w-full h-full rounded-[22px] bg-[#0b120e] flex items-center justify-center border border-white/10">
-                        <svg viewBox="0 0 64 64" class="w-14 h-14 drop-shadow-[0_0_12px_rgba(94,234,212,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="sijSplashGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#5eead4"/>
-                                    <stop offset="50%" stop-color="#0d5c3a"/>
-                                    <stop offset="100%" stop-color="#a47e4f"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M32 6L52 14V30C52 43.5 43.4 53.8 32 58C20.6 53.8 12 43.5 12 30V14L32 6Z" stroke="url(#sijSplashGrad)" stroke-width="2.6" fill="rgba(94,234,212,0.06)"/>
-                            <path d="M32 16V46M23 46H41M19 25H45" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/>
-                            <path d="M19 25L14.5 34H23.5L19 25ZM45 25L40.5 34H49.5L45 25Z" stroke="#a47e4f" stroke-width="2" stroke-linejoin="round" fill="rgba(164,126,79,0.14)"/>
-                            <circle cx="32" cy="15" r="2.5" fill="#5eead4"/>
-                        </svg>
-                    </div>
+  <div id="splashScreen" class="fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#070b09] text-white transition-opacity duration-300 pointer-events-auto">
+    <div class="relative flex flex-col items-center space-y-5">
+        <div class="relative">
+            <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#0d5c3a]/40 via-[#5eead4]/25 to-[#a47e4f]/30 blur-xl animate-pulse"></div>
+            <div class="relative w-24 h-24 rounded-3xl p-[2px] bg-gradient-to-tr from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] shadow-2xl">
+                <div class="w-full h-full rounded-[22px] bg-[#0b120e] flex items-center justify-center border border-white/10 overflow-hidden">
+                    <img src="https://raw.githubusercontent.com/ahmdsltanahmdy-sketch/sijt-v01/main/logo-sij.png" alt="لوگوی سامانه هوشمند قضایی SIJ" class="w-full h-full object-cover scale-110">
                 </div>
             </div>
+        </div>
 
             <div class="text-center space-y-1.5 z-10">
                 <h1 class="text-xl font-black tracking-wide bg-gradient-to-r from-[#5eead4] via-white to-[#a47e4f] bg-clip-text text-transparent m-0">
@@ -1447,14 +1435,10 @@
                 <div class="sidebar-header-row flex items-center justify-between pb-4 mb-3 border-b border-black/10 dark:border-white/10">
                     <div class="flex items-center space-x-2.5 space-x-reverse min-w-0">
                         <div class="w-10 h-10 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] shadow-lg flex-shrink-0">
-                            <div class="w-full h-full rounded-[14.5px] bg-[#0b120e] flex items-center justify-center">
-                                <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M32 6L52 14V30C52 43.5 43.4 53.8 32 58C20.6 53.8 12 43.5 12 30V14L32 6Z" stroke="#5eead4" stroke-width="3" fill="rgba(94,234,212,0.08)"/>
-                                    <path d="M32 16V46M23 46H41M19 25H45" stroke="#5eead4" stroke-width="2.8" stroke-linecap="round"/>
-                                    <path d="M19 25L14.5 34H23.5L19 25ZM45 25L40.5 34H49.5L45 25Z" stroke="#a47e4f" stroke-width="2.2" stroke-linejoin="round" fill="rgba(164,126,79,0.18)"/>
-                                </svg>
-                            </div>
-                        </div>
+                <div class="w-full h-full rounded-[14.5px] bg-[#0b120e] flex items-center justify-center overflow-hidden">
+                    <img src="https://raw.githubusercontent.com/ahmdsltanahmdy-sketch/sijt-v01/main/logo-sij.png" alt="لوگوی SIJ" class="w-full h-full object-cover scale-110">
+                </div>
+            </div>
                         <div class="sidebar-header-text truncate">
                             <h2 class="text-sm font-black text-slate-800 dark:text-white m-0 truncate">سامانه قضایی SIJ</h2>
                             <span class="text-xs text-[#a47e4f] font-bold block truncate">دستیار تخصصی دادرسی</span>
