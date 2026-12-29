@@ -990,7 +990,7 @@ html.dark #floatingAudioPlayer {
                         </svg>
                         <span class="sidebar-text truncate">دستیار و مشاوره وکیل</span>
                     </button>
-                    <button onclick="switchHub('hub-workspace'); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-workspace" title="کارتابل و اسناد پرونده">
+                    <button onclick="switchHub('hub-media'); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-workspace" title="کارتابل و اسناد پرونده">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
                             <path d="M8 12h8M8 15.5h5" stroke="#a47e4f"/>
@@ -998,7 +998,7 @@ html.dark #floatingAudioPlayer {
                         <span class="sidebar-text truncate flex-1">کارتابل و اسناد پرونده</span>
                         <span id="sidebarWorkspaceBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#a47e4f] text-white tabular-nums">0</span>
                     </button>
-                    <button onclick="openMediaDrawer(); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-media" title="چندرسانه‌ای و استریم">
+                    <button onclick="switchHub('hub-media'); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-media" title="چندرسانه‌ای و استریم">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M7 6.5v11a1 1 0 0 0 1.5.86l9.5-5.5a1 1 0 0 0 0-1.72l-9.5-5.5A1 1 0 0 0 7 6.5z"/>
                             <path d="M3 9.5v5M21 9.5v5" stroke="#a47e4f"/>
@@ -1066,7 +1066,7 @@ html.dark #floatingAudioPlayer {
                     <span>مشاوره</span>
                 </button>
 
-                <button onclick="switchHub('hub-workspace'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-workspace">
+                <button onclick="switchHub('hub-media'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-media">
                     <span id="mobileWorkspaceBadge" class="nav-badge-pill hidden">0</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
@@ -2456,77 +2456,77 @@ html.dark #floatingAudioPlayer {
                         <div id="shareCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 selectable-text"></div>
                     </div>
                 </section>
+                <!-- هاب ۵: مرکز چندرسانه‌ای و آموزش‌های بصری (تمام‌صفحه مشابه کارتابل) -->
+                <section id="hub-media" class="hub-section hidden space-y-3.5">
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="font-black text-xs text-[#a47e4f] dark:text-[#c4a071] flex items-center gap-1.5 m-0">
+                            <svg viewBox="0 0 24 24" class="sij-svg-icon text-[#0d5c3a] dark:text-[#5eead4]"><path d="M7 6.5v11a1 1 0 0 0 1.5.86l9.5-5.5a1 1 0 0 0 0-1.72l-9.5-5.5A1 1 0 0 0 7 6.5z"/></svg>
+                            مرکز چندرسانه‌ای و آموزش‌های بصری
+                        </h2>
+                        <span class="text-xs text-[#0d5c3a] dark:text-[#5eead4] font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                            آموزش صوتی و تصویری
+                        </span>
+                    </div>
+
+                    <!-- نوار زیرتب‌های مدیا (دقیقاً مشابه تب‌های کارتابل) -->
+                    <div class="grid grid-cols-5 gap-1 p-1 bg-black/5 dark:bg-white/5 rounded-2xl text-[11px] font-bold border border-black/5 dark:border-white/5">
+                        <button onclick="switchMediaSubTab('mSub-podcasts');" id="mBtn-podcasts" class="p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring">پادکست</button>
+                        <button onclick="switchMediaSubTab('mSub-live');" id="mBtn-live" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">پخش زنده</button>
+                        <button onclick="switchMediaSubTab('mSub-series');" id="mBtn-series" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">ویدیوها</button>
+                        <button onclick="switchMediaSubTab('mSub-info');" id="mBtn-info" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">اینفوگرافی</button>
+                        <button onclick="switchMediaSubTab('mSub-news');" id="mBtn-news" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">اخبار</button>
+                    </div>
+
+                    <!-- جستجوی اختصاصی مدیا -->
+                    <div class="relative">
+                        <input type="text" id="mediaLocalSearchInput" oninput="filterMediaDrawerLocal(this.value);" placeholder="جستجو در پادکست‌ها، ویدیوها، اینفوگرافیک‌ها و اخبار قضایی..." class="w-full rounded-xl px-3.5 py-2.5 pr-8 pl-7 text-xs focus:outline-none shadow-sm">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 absolute right-2.5 top-3 text-[#a47e4f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M20 20l-3.8-3.8" stroke="#a47e4f"/>
+                        </svg>
+                        <button id="clearMediaSearchBtn" onclick="document.getElementById('mediaLocalSearchInput').value=''; filterMediaDrawerLocal('');" class="hidden absolute left-2 top-2.5 text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="sij-svg-icon w-3.5 h-3.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- محتوای تب‌های مدیا (همان دیوهای قبلی شما) -->
+                    <div class="space-y-3">
+                        <div id="mSub-podcasts" class="subtab-animate space-y-2.5">
+                            <div id="podcastsContainer" class="space-y-2.5"></div>
+                        </div>
+
+                        <div id="mSub-live" class="subtab-animate hidden space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span id="currentLiveTitle" class="text-xs text-[#0d5c3a] dark:text-[#5eead4] font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                                    آماده انتخاب استریم
+                                </span>
+                            </div>
+                            <div class="w-full aspect-video rounded-3xl overflow-hidden bg-black relative shadow-2xl border border-black/10 dark:border-white/10">
+                                <video id="liveStreamVideo" controls playsinline webkit-playsinline class="w-full h-full object-contain"></video>
+                                <div id="liveStreamPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 text-white space-y-2 p-4 text-center">
+                                    <i class="fa-solid fa-satellite-dish text-2xl text-[#5eead4] animate-pulse"></i>
+                                    <span class="text-xs font-bold">یکی از کانال‌های زیر را جهت پخش زنده انتخاب فرمایید</span>
+                                </div>
+                            </div>
+                            <div id="liveChannelsSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                        </div>
+
+                        <div id="mSub-series" class="subtab-animate hidden space-y-2.5">
+                            <div id="seriesContainer" class="grid grid-cols-2 gap-2.5"></div>
+                        </div>
+
+                        <div id="mSub-info" class="subtab-animate hidden space-y-2.5">
+                            <div id="infographicsContainer" class="grid grid-cols-2 gap-2.5"></div>
+                        </div>
+
+                        <div id="mSub-news" class="subtab-animate hidden space-y-2.5">
+                            <div id="newsContainer" class="space-y-2.5 selectable-text"></div>
+                        </div>
+                    </div>
+                </section>
             </main>
         </div>
     </div>
-
-    <!-- دراور چندرسانه‌ای مدرن (Media Drawer) -->
-    <div id="mediaDrawer" class="bottom-drawer ultra-glass max-h-[85vh]">
-        <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto mb-3 cursor-grab flex-shrink-0 drawer-drag-handle"></div>
-        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-black/10 dark:border-white/10 flex-shrink-0">
-            <span class="font-bold text-xs text-[#a47e4f] flex items-center gap-1.5">
-                <svg viewBox="0 0 24 24" class="sij-svg-icon text-[#0d5c3a] dark:text-[#5eead4]"><path d="M7 6.5v11a1 1 0 0 0 1.5.86l9.5-5.5a1 1 0 0 0 0-1.72l-9.5-5.5A1 1 0 0 0 7 6.5z"/></svg>
-                مرکز چندرسانه‌ای و آموزش‌های بصری
-            </span>
-            <button onclick="closeAllActiveDrawers();" class="text-slate-400 hover:text-rose-500 border-none bg-transparent cursor-pointer btn-spring">
-                <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            </button>
-        </div>
-
-        <div class="relative mb-2.5 flex-shrink-0">
-            <input type="text" id="mediaLocalSearchInput" oninput="filterMediaDrawerLocal(this.value);" placeholder="جستجو در پادکست‌ها، ویدیوها، اینفوگرافیک‌ها و اخبار قضایی..." class="w-full rounded-xl px-3.5 py-2 pr-8 pl-7 text-xs focus:outline-none">
-            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 absolute right-2.5 top-2.5 text-[#a47e4f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"/>
-                <path d="M20 20l-3.8-3.8" stroke="#a47e4f"/>
-            </svg>
-            <button id="clearMediaSearchBtn" onclick="document.getElementById('mediaLocalSearchInput').value=''; filterMediaDrawerLocal('');" class="hidden absolute left-2 top-2 text-slate-400 hover:text-rose-500 bg-transparent border-none cursor-pointer">
-                <svg viewBox="0 0 24 24" class="sij-svg-icon w-3.5 h-3.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            </button>
-        </div>
-
-        <div class="grid grid-cols-5 gap-1 p-1 bg-black/5 dark:bg-white/5 rounded-2xl text-xs font-bold mb-3 flex-shrink-0 border border-black/5 dark:border-white/5">
-            <button onclick="switchMediaSubTab('mSub-podcasts');" id="mBtn-podcasts" class="p-1.5 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] border-none cursor-pointer btn-spring">پادکست</button>
-            <button onclick="switchMediaSubTab('mSub-live');" id="mBtn-live" class="p-1.5 rounded-xl text-slate-500 border-none bg-transparent cursor-pointer btn-spring">پخش زنده</button>
-            <button onclick="switchMediaSubTab('mSub-series');" id="mBtn-series" class="p-1.5 rounded-xl text-slate-500 border-none bg-transparent cursor-pointer btn-spring">ویدیوها</button>
-            <button onclick="switchMediaSubTab('mSub-info');" id="mBtn-info" class="p-1.5 rounded-xl text-slate-500 border-none bg-transparent cursor-pointer btn-spring">اینفوگرافی</button>
-            <button onclick="switchMediaSubTab('mSub-news');" id="mBtn-news" class="p-1.5 rounded-xl text-slate-500 border-none bg-transparent cursor-pointer btn-spring">اخبار</button>
-        </div>
-
-        <div class="overflow-y-auto flex-1 space-y-3">
-            <div id="mSub-podcasts" class="space-y-2.5">
-                <div id="podcastsContainer" class="space-y-2.5"></div>
-            </div>
-
-            <div id="mSub-live" class="hidden space-y-3">
-                <div class="flex items-center justify-between">
-                    <span id="currentLiveTitle" class="text-xs text-[#0d5c3a] dark:text-[#5eead4] font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                        آماده انتخاب استریم
-                    </span>
-                </div>
-                <div class="w-full aspect-video rounded-3xl overflow-hidden bg-black relative shadow-2xl border border-black/10 dark:border-white/10">
-                    <video id="liveStreamVideo" controls playsinline webkit-playsinline class="w-full h-full object-contain"></video>
-                    <div id="liveStreamPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 text-white space-y-2 p-4 text-center">
-                        <i class="fa-solid fa-satellite-dish text-2xl text-[#5eead4] animate-pulse"></i>
-                        <span class="text-xs font-bold">یکی از کانال‌های زیر را جهت پخش زنده انتخاب فرمایید</span>
-                    </div>
-                </div>
-                <div id="liveChannelsSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-            </div>
-
-            <div id="mSub-series" class="hidden space-y-2.5">
-                <div id="seriesContainer" class="grid grid-cols-2 gap-2.5"></div>
-            </div>
-
-            <div id="mSub-info" class="hidden space-y-2.5">
-                <div id="infographicsContainer" class="grid grid-cols-2 gap-2.5"></div>
-            </div>
-
-            <div id="mSub-news" class="hidden space-y-2.5">
-                <div id="newsContainer" class="space-y-2.5 selectable-text"></div>
-            </div>
-        </div>
-    </div>
-
     <!-- پخش‌کننده صوتی شناور پادکست‌ها -->
     <div id="floatingAudioPlayer">
         <audio id="mainAudioObj" class="hidden" ontimeupdate="handleAudioProgressUpdate();" onloadedmetadata="handleAudioMetadataLoaded();" onended="handleAudioPlaybackEnded();" onerror="handleAudioPlaybackError();"></audio>
@@ -5345,21 +5345,21 @@ html.dark #floatingAudioPlayer {
         };
 
         window.switchMediaSubTab = function(tabId) {
-            window.stopActiveMediaStreams();
-            const tabs = ['mSub-podcasts', 'mSub-live', 'mSub-series', 'mSub-info', 'mSub-news'];
-            tabs.forEach(t => {
-                const box = document.getElementById(t);
-                const btn = document.getElementById(t.replace('mSub-', 'mBtn-'));
-                if (t === tabId) {
-                    box?.classList.remove('hidden');
-                    if (btn) btn.className = "p-1.5 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] border-none cursor-pointer btn-spring";
-                } else {
-                    box?.classList.add('hidden');
-                    if (btn) btn.className = "p-1.5 rounded-xl text-slate-500 border-none bg-transparent cursor-pointer btn-spring";
-                }
-            });
-            triggerHaptic('selection');
-        };
+    window.stopActiveMediaStreams();
+    const tabs = ['mSub-podcasts', 'mSub-live', 'mSub-series', 'mSub-info', 'mSub-news'];
+    tabs.forEach(t => {
+        const box = document.getElementById(t);
+        const btn = document.getElementById(t.replace('mSub-', 'mBtn-'));
+        if (t === tabId) {
+            box?.classList.remove('hidden');
+            if (btn) btn.className = "p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring";
+        } else {
+            box?.classList.add('hidden');
+            if (btn) btn.className = "p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring";
+        }
+    });
+    triggerHaptic('selection');
+};
 
         function attachSwipeToClose(element, handleSelector, onClose) {
             if (!element) return;
