@@ -35,7 +35,6 @@
 
     <!-- اسکریپت مینی‌اپ تلگرام -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
     <style>
         :root {
             --selected-font: 'Vazirmatn FD', 'Vazirmatn', Tahoma, sans-serif;
@@ -47,7 +46,7 @@
             --sij-dark: #070b09;
         }
 
-- {
+        * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
@@ -215,7 +214,10 @@
         #mainContentArea {
             flex: 1;
             width: 100%;
-            padding: 10px 14px 128px 14px; /* padding-bottom کافی برای جلوگیری از پوشانده شدن زیر داک */
+            padding: 10px 14px 128px 14px;
+        }
+        body.audio-playing #mainContentArea {
+            padding-bottom: 196px;
         }
 
         #desktopSidebar {
@@ -451,10 +453,8 @@
             color: #ffffff !important;
         }
 
-        /* کارت‌های ابزار محاسباتی (در باکس انتخابگر) */
-        .tool-card {
-            border-right: 4px solid #0d5c3a;
-        }
+        /* کارت‌های ابزار محاسباتی */
+        .tool-card { border-right: 4px solid #0d5c3a; }
         .tool-card[data-tool-cat="cat-finance"] { border-right-color: #a47e4f; }
         .tool-card[data-tool-cat="cat-execution"] { border-right-color: #0d5c3a; }
         .tool-card[data-tool-cat="cat-family"] { border-right-color: #be123c; }
@@ -594,7 +594,7 @@
             }
         }
 
-        /* دراورهای پایین */
+        /* باتم‌شیت قوانین */
         .bottom-drawer {
             position: fixed;
             bottom: 0;
@@ -628,41 +628,52 @@
         .story-nav-btn, .story-copy-btn { background: rgba(255, 255, 255, 0.1); color: #f1f5f9; }
         .story-close-btn { color: #cbd5e1; }
 
-        /* پخش‌کننده صوتی شناور */
-         /* پخش‌کننده صوتی شناور */
-#floatingAudioPlayer {
-    position: fixed;
-    bottom: 96px;
-    left: 12px;
-    right: 12px;
-    max-width: 440px;
-    margin: 0 auto;
-    z-index: 110;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(13, 92, 58, 0.2);
-    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(24px);
-    transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
-}
-html.dark #floatingAudioPlayer {
-    background: rgba(11, 18, 14, 0.96);
-    border-color: rgba(94, 234, 212, 0.22);
-}
-#floatingAudioPlayer.player-active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-}
+        /* پخش‌کننده صوتی شناور — کاملاً مخفی در حالت عادی و بالاتر از داک موجی در زمان پخش */
+        #floatingAudioPlayer {
+            position: fixed;
+            bottom: 96px;
+            left: 12px;
+            right: 12px;
+            max-width: 440px;
+            margin: 0 auto;
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(13, 92, 58, 0.2);
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(24px);
+            transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
+        }
+        html.dark #floatingAudioPlayer {
+            background: rgba(11, 18, 14, 0.96);
+            border-color: rgba(94, 234, 212, 0.22);
+        }
+        #floatingAudioPlayer.player-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        @media (min-width: 1024px) {
+            #floatingAudioPlayer { bottom: 20px; }
+        }
+        #playerProgressBar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #a47e4f;
+            cursor: pointer;
+        }
 
         /* دکمه پرش به بالا */
         #backToTopBtn {
@@ -679,7 +690,11 @@ html.dark #floatingAudioPlayer {
             cursor: pointer;
             padding: 0;
         }
-        body.audio-playing #backToTopBtn { bottom: 162px; }
+        body.audio-playing #backToTopBtn { bottom: 168px; }
+        @media (min-width: 1024px) {
+            #backToTopBtn { bottom: 24px; }
+            body.audio-playing #backToTopBtn { bottom: 96px; }
+        }
 
         /* حالت‌های کاهش مصرف و کنتراست بالا */
         body.battery-saver * {
@@ -718,7 +733,7 @@ html.dark #floatingAudioPlayer {
         }
     </style>
 </head>
-<body class="bg-[#f7f4ef] dark:bg-[#070b09] text-slate-800 dark:text-slate-100 min-h-screen">
+    <body class="bg-[#f7f4ef] dark:bg-[#070b09] text-slate-800 dark:text-slate-100 min-h-screen">
 
     <!-- ۱. اسپلش‌اسکرین سینمایی با لوگوی جدید SIJ و نوار پیشرفت روان -->
     <div id="splashScreen" class="fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#070b09] text-white transition-opacity duration-300 pointer-events-auto">
@@ -762,7 +777,7 @@ html.dark #floatingAudioPlayer {
     <!-- کانتینر پیام‌های شناور توست (Toast) -->
     <div id="toastContainer" class="fixed top-4 left-4 right-4 z-[400] pointer-events-none flex flex-col space-y-2 max-w-sm mx-auto"></div>
 
-    <!-- بک‌دراپ و منوی تنظیمات تجمیع‌شده (شامل دکمه‌های فرعی منتقل‌شده از هدر) -->
+    <!-- بک‌دراپ و منوی تنظیمات تجمیع‌شده -->
     <div id="settingsBackdrop" class="hidden" onclick="closeSettingsMenu();"></div>
     <div id="settingsDropdown" class="hidden settings-glass p-4 space-y-3.5 border border-black/10 dark:border-white/15 shadow-2xl">
         <div class="w-12 h-1.5 bg-slate-400/40 rounded-full mx-auto -mt-1 mb-1 sm:hidden cursor-grab" id="settingsDragHandle"></div>
@@ -778,7 +793,7 @@ html.dark #floatingAudioPlayer {
             </div>
         </div>
 
-        <!-- دکمه‌های سریع منتقل‌شده از هدر برای خلوت‌سازی نوار بالا -->
+        <!-- دکمه‌های سریع منتقل‌شده از هدر -->
         <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
             <button onclick="openReferralModal(); closeSettingsMenu(); triggerHaptic('light');" class="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[#0d5c3a] dark:text-[#5eead4] flex flex-col items-center gap-1 border-none cursor-pointer btn-spring">
                 <i class="fa-solid fa-user-plus text-xs"></i>
@@ -859,7 +874,7 @@ html.dark #floatingAudioPlayer {
         </div>
     </div>
 
-    <!-- ۲. هدر ثابت و خلوت با لوگوی جدید SIJ + ادغام تاریخ و دمای هوا -->
+    <!-- ۲. هدر ثابت و خلوت با لوگوی جدید SIJ + ادغام تاریخ و دمای هوا + دکمه خروج متقارن -->
     <header id="appHeader" class="w-full sticky top-0 z-[150] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-3.5 py-2 flex items-center justify-between gap-2 relative">
 
@@ -885,31 +900,31 @@ html.dark #floatingAudioPlayer {
 
             <!-- کلیدهای ضروری و خلوت هدر (ذره‌بین جستجو، تنظیمات، بستن) -->
             <div class="flex items-center space-x-1.5 space-x-reverse flex-shrink-0">
-                <button id="offlineQueueBadge" onclick="processOfflineQueue(true);" title="همگام‌سازی صف آفلاین" class="hidden items-center space-x-1 space-x-reverse px-2 py-1 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-bold border border-amber-500/30 cursor-pointer btn-spring">
+                <button id="offlineQueueBadge" onclick="processOfflineQueue(true);" title="همگام‌سازی صف آفلاین" class="hidden items-center space-x-1 space-x-reverse px-2 py-1 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-bold border border-amber-500/30 cursor-pointer btn-spring flex-shrink-0">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-3.5 h-3.5 animate-bounce"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                     <span id="offlineQueueCount" class="font-mono tabular-nums">0</span>
                 </button>
 
-                <div id="connectionStatusBadge" class="hidden sm:flex relative items-center space-x-1.5 space-x-reverse px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 text-[11px] font-bold border border-black/5 dark:border-white/5">
+                <div id="connectionStatusBadge" class="hidden sm:flex relative items-center space-x-1.5 space-x-reverse px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 text-[11px] font-bold border border-black/5 dark:border-white/5 flex-shrink-0">
                     <span id="networkDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span id="networkStatusText" class="text-slate-600 dark:text-slate-300">برخط</span>
                 </div>
 
-                <button id="toggleSearchBarBtn" onclick="toggleHeaderSearchRow(); triggerHaptic('light');" title="جستجوی فراگیر" aria-label="جستجو" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-emerald-500/15 flex items-center justify-center text-[#0d5c3a] dark:text-[#5eead4] transition cursor-pointer border-none btn-spring">
+                <button id="toggleSearchBarBtn" onclick="toggleHeaderSearchRow(); triggerHaptic('light');" title="جستجوی فراگیر" aria-label="جستجو" class="w-8 h-8 flex-shrink-0 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-emerald-500/15 flex items-center justify-center text-[#0d5c3a] dark:text-[#5eead4] transition cursor-pointer border-none btn-spring">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8" stroke="#a47e4f"/></svg>
                 </button>
 
-                <button id="settingsBtn" onclick="toggleSettingsMenu(event); triggerHaptic('light');" title="تنظیمات و امکانات" aria-label="تنظیمات" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center justify-center text-slate-700 dark:text-slate-200 transition cursor-pointer border-none btn-spring">
+                <button id="settingsBtn" onclick="toggleSettingsMenu(event); triggerHaptic('light');" title="تنظیمات و امکانات" aria-label="تنظیمات" class="w-8 h-8 flex-shrink-0 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center justify-center text-slate-700 dark:text-slate-200 transition cursor-pointer border-none btn-spring">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4 text-[#a47e4f]"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
                 </button>
 
                 <button onclick="closeAppTelegram(); triggerHaptic('light');" title="بستن سامانه" aria-label="خروج" class="w-8 h-8 flex-shrink-0 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 flex items-center justify-center text-rose-600 dark:text-rose-400 transition cursor-pointer border-none btn-spring">
-    <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
-</button>
+                    <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
             </div>
         </div>
 
-        <!-- نوار جستجوی سراسری (مخفی به‌صورت پیش‌فرض — با لمس ذره‌بین هدر باز می‌شود) -->
+        <!-- نوار جستجوی سراسری (مخفی به‌صورت پیش‌فرض) -->
         <div id="collapsingSearchRow" class="hidden max-w-7xl mx-auto px-3.5 pb-2.5 pt-0.5 transition-all duration-200">
             <div class="relative w-full">
                 <input type="text" id="searchInput" oninput="debouncedSearch(this.value);" placeholder="جستجوی فراگیر در کل سامانه (قوانین، اصطلاحات، ۱۸ ابزار، کارتابل)..." class="w-full rounded-2xl px-4 py-2 pr-10 pl-20 text-xs focus:outline-none transition shadow-sm">
@@ -990,7 +1005,7 @@ html.dark #floatingAudioPlayer {
                         </svg>
                         <span class="sidebar-text truncate">دستیار و مشاوره وکیل</span>
                     </button>
-                    <button onclick="switchHub('hub-media'); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-workspace" title="کارتابل و اسناد پرونده">
+                    <button onclick="switchHub('hub-workspace'); triggerHaptic('light');" class="desktop-nav-item" data-hub="hub-workspace" title="کارتابل و اسناد پرونده">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
                             <path d="M8 12h8M8 15.5h5" stroke="#a47e4f"/>
@@ -1066,7 +1081,7 @@ html.dark #floatingAudioPlayer {
                     <span>مشاوره</span>
                 </button>
 
-                <button onclick="switchHub('hub-media'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-media">
+                <button onclick="switchHub('hub-workspace'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-workspace">
                     <span id="mobileWorkspaceBadge" class="nav-badge-pill hidden">0</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
@@ -1075,7 +1090,7 @@ html.dark #floatingAudioPlayer {
                     <span>کارتابل</span>
                 </button>
 
-                <button onclick="openMediaDrawer(); triggerHaptic('light');" class="nav-btn btn-spring" data-hub="hub-media">
+                <button onclick="switchHub('hub-media'); triggerHaptic('selection');" class="nav-btn btn-spring" data-hub="hub-media">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M7 6.5v11a1 1 0 0 0 1.5.86l9.5-5.5a1 1 0 0 0 0-1.72l-9.5-5.5A1 1 0 0 0 7 6.5z"/>
                         <path d="M3 9.5v5M21 9.5v5" stroke="#a47e4f"/>
@@ -1113,7 +1128,7 @@ html.dark #floatingAudioPlayer {
 
                     <!-- باکس انتخابگر هوشمند ۱۸ ابزار (جایگزین لیست طولانی و شلوغ) -->
                     <div id="toolSelectorWrapper" class="ultra-glass prismatic-border p-3 rounded-2xl space-y-2 shadow-sm">
-                        <!-- ۴ چیپ دسترسی سریع به ابزارهای پرکاربرد -->
+                        <!-- چیپ‌های دسترسی سریع به ابزارهای پرکاربرد -->
                         <div class="flex items-center space-x-1.5 space-x-reverse overflow-x-auto hide-scrollbar pb-0.5" id="quickToolChipsRow">
                             <button type="button" onclick="selectActiveTool('toolCard-5');" class="quick-tool-chip btn-spring" data-target="toolCard-5">💍 مهریه</button>
                             <button type="button" onclick="selectActiveTool('toolCard-2');" class="quick-tool-chip btn-spring" data-target="toolCard-2">📈 تأخیر تأدیه</button>
@@ -1466,6 +1481,7 @@ html.dark #floatingAudioPlayer {
                                 </button>
                             </div>
                         </div>
+
                         <!-- ۶. محاسبه سهم‌الارث و تقسیم ترکه (طبقات اول، دوم و سوم + عرصه و اعیان) -->
                         <div id="toolCard-6" class="tool-card hidden ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-family" data-keywords="سهم الارث ارث تقسیم ترکه عرصه اعیان حصر وراثت زوجه طبقه دوم سوم اخوه کلاله ماده ۹۴۶">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
@@ -1631,7 +1647,6 @@ html.dark #floatingAudioPlayer {
 
                             <div id="lawyerFeeResult" class="selectable-text"></div>
                         </div>
-
                         <!-- ۹. دستمزد کارشناسان رسمی دادگستری -->
                         <div id="toolCard-9" class="tool-card hidden ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-procedural" data-keywords="دستمزد کارشناس رسمی دادگستری ارزیابی ملک خودرو حسابداری">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
@@ -1772,6 +1787,7 @@ html.dark #floatingAudioPlayer {
                                 </button>
                             </div>
                         </div>
+
                         <!-- ۱۲. ماشین‌حساب برآورد پیش‌قسط و فواصل اقساط اعسار مهریه -->
                         <div id="toolCard-12" class="tool-card hidden ultra-glass p-4 rounded-3xl space-y-3 shadow-lg" data-tool-cat="cat-family" data-keywords="اعسار مهریه پیش قسط اقساط سکه محکومیت مالی تقسیط">
                             <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
@@ -2456,6 +2472,7 @@ html.dark #floatingAudioPlayer {
                         <div id="shareCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 selectable-text"></div>
                     </div>
                 </section>
+
                 <!-- هاب ۵: مرکز چندرسانه‌ای و آموزش‌های بصری (تمام‌صفحه مشابه کارتابل) -->
                 <section id="hub-media" class="hub-section hidden space-y-3.5">
                     <div class="flex items-center justify-between mb-1">
@@ -2468,7 +2485,6 @@ html.dark #floatingAudioPlayer {
                         </span>
                     </div>
 
-                    <!-- نوار زیرتب‌های مدیا (دقیقاً مشابه تب‌های کارتابل) -->
                     <div class="grid grid-cols-5 gap-1 p-1 bg-black/5 dark:bg-white/5 rounded-2xl text-[11px] font-bold border border-black/5 dark:border-white/5">
                         <button onclick="switchMediaSubTab('mSub-podcasts');" id="mBtn-podcasts" class="p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring">پادکست</button>
                         <button onclick="switchMediaSubTab('mSub-live');" id="mBtn-live" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">پخش زنده</button>
@@ -2477,7 +2493,6 @@ html.dark #floatingAudioPlayer {
                         <button onclick="switchMediaSubTab('mSub-news');" id="mBtn-news" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring">اخبار</button>
                     </div>
 
-                    <!-- جستجوی اختصاصی مدیا -->
                     <div class="relative">
                         <input type="text" id="mediaLocalSearchInput" oninput="filterMediaDrawerLocal(this.value);" placeholder="جستجو در پادکست‌ها، ویدیوها، اینفوگرافیک‌ها و اخبار قضایی..." class="w-full rounded-xl px-3.5 py-2.5 pr-8 pl-7 text-xs focus:outline-none shadow-sm">
                         <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 absolute right-2.5 top-3 text-[#a47e4f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2489,7 +2504,6 @@ html.dark #floatingAudioPlayer {
                         </button>
                     </div>
 
-                    <!-- محتوای تب‌های مدیا (همان دیوهای قبلی شما) -->
                     <div class="space-y-3">
                         <div id="mSub-podcasts" class="subtab-animate space-y-2.5">
                             <div id="podcastsContainer" class="space-y-2.5"></div>
@@ -2527,6 +2541,7 @@ html.dark #floatingAudioPlayer {
             </main>
         </div>
     </div>
+
     <!-- پخش‌کننده صوتی شناور پادکست‌ها -->
     <div id="floatingAudioPlayer">
         <audio id="mainAudioObj" class="hidden" ontimeupdate="handleAudioProgressUpdate();" onloadedmetadata="handleAudioMetadataLoaded();" onended="handleAudioPlaybackEnded();" onerror="handleAudioPlaybackError();"></audio>
@@ -2605,7 +2620,7 @@ html.dark #floatingAudioPlayer {
         </div>
     </div>
 
-    <!-- بک‌دراپ مشترک دراورها -->
+    <!-- بک‌دراپ مشترک باتم‌شیت -->
     <div id="globalModalBackdrop" onclick="closeAllActiveDrawers();" class="hidden fixed inset-0 z-[105] bg-black/60 backdrop-blur-sm transition-opacity"></div>
 
     <!-- باتم‌شیت توضیحات کامل ماده و اصطلاح -->
@@ -2760,7 +2775,7 @@ html.dark #floatingAudioPlayer {
 
     <!-- کانتینر رندر مخفی کارت گرافیکی رسمی دادگاه -->
     <div id="shareRenderBox" style="position:fixed; left:-9999px; top:-9999px; width:480px; opacity:0; pointer-events:none;"></div>
-    <!-- ==========================================================================
+        <!-- ==========================================================================
          اسکریپت‌های جامع جاوااسکریپت - هسته هوشمند، نسخه v6.0 Ultra Enterprise
          ========================================================================== -->
     <script>
@@ -5305,22 +5320,7 @@ html.dark #floatingAudioPlayer {
         };
 
         window.openMediaDrawer = function() {
-            window.closeAllActiveDrawers();
-            const d = document.getElementById('mediaDrawer');
-            const b = document.getElementById('globalModalBackdrop');
-            if (d && b) {
-                d.style.removeProperty('display');
-                d.classList.add('active-drawer');
-                b.classList.remove('hidden');
-                pushBackHandler(closeAllActiveDrawers);
-
-                const mediaBtn = document.querySelector('.nav-btn[data-hub="hub-media"]');
-                if (mediaBtn) {
-                    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-tab'));
-                    mediaBtn.classList.add('active-tab');
-                    updateNavIndicator(mediaBtn);
-                }
-            }
+            window.switchHub('hub-media');
         };
 
         window.closeAllActiveDrawers = function() {
@@ -5333,33 +5333,24 @@ html.dark #floatingAudioPlayer {
             const b = document.getElementById('globalModalBackdrop');
             if (b) b.classList.add('hidden');
             popBackHandler(closeAllActiveDrawers);
-
-            const activeHub = document.querySelector('.hub-section:not(.hidden)');
-            if (activeHub) {
-                document.querySelectorAll('.nav-btn').forEach(btn => {
-                    const isActive = btn.getAttribute('data-hub') === activeHub.id;
-                    btn.classList.toggle('active-tab', isActive);
-                    if (isActive) updateNavIndicator(btn);
-                });
-            }
         };
 
         window.switchMediaSubTab = function(tabId) {
-    window.stopActiveMediaStreams();
-    const tabs = ['mSub-podcasts', 'mSub-live', 'mSub-series', 'mSub-info', 'mSub-news'];
-    tabs.forEach(t => {
-        const box = document.getElementById(t);
-        const btn = document.getElementById(t.replace('mSub-', 'mBtn-'));
-        if (t === tabId) {
-            box?.classList.remove('hidden');
-            if (btn) btn.className = "p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring";
-        } else {
-            box?.classList.add('hidden');
-            if (btn) btn.className = "p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring";
-        }
-    });
-    triggerHaptic('selection');
-};
+            window.stopActiveMediaStreams();
+            const tabs = ['mSub-podcasts', 'mSub-live', 'mSub-series', 'mSub-info', 'mSub-news'];
+            tabs.forEach(t => {
+                const box = document.getElementById(t);
+                const btn = document.getElementById(t.replace('mSub-', 'mBtn-'));
+                if (t === tabId) {
+                    box?.classList.remove('hidden');
+                    if (btn) btn.className = "p-2 rounded-xl bg-white dark:bg-slate-800 text-[#0d5c3a] dark:text-[#5eead4] shadow-md border-none cursor-pointer btn-spring";
+                } else {
+                    box?.classList.add('hidden');
+                    if (btn) btn.className = "p-2 rounded-xl text-slate-600 dark:text-slate-300 border-none bg-transparent cursor-pointer btn-spring";
+                }
+            });
+            triggerHaptic('selection');
+        };
 
         function attachSwipeToClose(element, handleSelector, onClose) {
             if (!element) return;
@@ -5395,7 +5386,6 @@ html.dark #floatingAudioPlayer {
         }
 
         function initSwipeToClose() {
-            attachSwipeToClose(document.getElementById('mediaDrawer'), '.drawer-drag-handle', closeAllActiveDrawers);
             attachSwipeToClose(document.getElementById('lawBottomSheet'), '.drawer-drag-handle', closeLawBottomSheet);
             attachSwipeToClose(document.getElementById('settingsDropdown'), '#settingsDragHandle', closeSettingsMenu);
         }
@@ -6950,7 +6940,6 @@ html.dark #floatingAudioPlayer {
             reader.readAsText(file);
         };
 
-        /* فرمت اصلاح‌شده و استاندارد تاریخ در هدر: «سه‌شنبه، ۸ دی ۱۴۰۵» */
         window.updateDateTime = function() {
             const now = new Date();
             const textEl = document.getElementById('dashboardDateText');
@@ -6972,7 +6961,6 @@ html.dark #floatingAudioPlayer {
             }
         };
 
-        /* فرمت اصلاح‌شده دمای هوا در هدر: «تهران ۹°C» بدون به‌هم‌ریختگی جهت */
         window.fetchTehranWeather = async function() {
             const wBox = document.getElementById('dashboardWeatherBadge');
             try {
@@ -7103,7 +7091,6 @@ html.dark #floatingAudioPlayer {
                 loadContractDraft();
                 enhanceToolCardsUX();
 
-                /* بازیابی آخرین ابزار انتخاب‌شده توسط کاربر در باکس انتخابگر */
                 const lastTool = localStorage.getItem('SIJ_last_active_tool') || 'toolCard-0';
                 window.selectActiveTool(lastTool, true);
 
@@ -7165,3 +7152,4 @@ html.dark #floatingAudioPlayer {
     </script>
 </body>
 </html>
+    
