@@ -629,40 +629,40 @@
         .story-close-btn { color: #cbd5e1; }
 
         /* پخش‌کننده صوتی شناور */
-        #floatingAudioPlayer {
-            position: fixed;
-            bottom: 88px;
-            left: 12px;
-            right: 12px;
-            max-width: 440px;
-            margin: 0 auto;
-            z-index: 110;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(13, 92, 58, 0.2);
-            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
-            transform: translateY(200%);
-            transition: transform 0.3s ease;
-        }
-        html.dark #floatingAudioPlayer {
-            background: rgba(11, 18, 14, 0.96);
-            border-color: rgba(94, 234, 212, 0.22);
-        }
-        #floatingAudioPlayer.player-active { transform: translateY(0); }
-        #playerProgressBar::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #a47e4f;
-            cursor: pointer;
-        }
+         /* پخش‌کننده صوتی شناور */
+#floatingAudioPlayer {
+    position: fixed;
+    bottom: 96px;
+    left: 12px;
+    right: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(13, 92, 58, 0.2);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(24px);
+    transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
+}
+html.dark #floatingAudioPlayer {
+    background: rgba(11, 18, 14, 0.96);
+    border-color: rgba(94, 234, 212, 0.22);
+}
+#floatingAudioPlayer.player-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
 
         /* دکمه پرش به بالا */
         #backToTopBtn {
@@ -903,9 +903,9 @@
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4 text-[#a47e4f]"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
                 </button>
 
-                <button onclick="closeAppTelegram(); triggerHaptic('light');" title="بستن سامانه" aria-label="خروج" class="w-8 h-8 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 flex items-center justify-center text-rose-600 dark:text-rose-400 transition cursor-pointer border-none btn-spring">
-                    <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                </button>
+                <button onclick="closeAppTelegram(); triggerHaptic('light');" title="بستن سامانه" aria-label="خروج" class="w-8 h-8 flex-shrink-0 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 flex items-center justify-center text-rose-600 dark:text-rose-400 transition cursor-pointer border-none btn-spring">
+    <svg viewBox="0 0 24 24" class="sij-svg-icon w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+</button>
             </div>
         </div>
 
