@@ -44,6 +44,21 @@
             --sij-bronze: #a47e4f;
             --sij-ivory: #f7f4ef;
             --sij-dark: #070b09;
+            --sij-surface: #ffffff;
+            --sij-surface-sub: rgba(13, 92, 58, 0.05);
+            --sij-border: rgba(13, 92, 58, 0.13);
+        }
+
+        html.dark {
+            --sij-surface: #0e1612;
+            --sij-surface-sub: rgba(255, 255, 255, 0.045);
+            --sij-border: rgba(94, 234, 212, 0.15);
+        }
+
+        body.oled-mode {
+            --sij-surface: #060908;
+            --sij-surface-sub: rgba(164, 126, 79, 0.07);
+            --sij-border: rgba(164, 126, 79, 0.28);
         }
 
         * {
@@ -76,75 +91,68 @@
         }
 
         /* اسکرول‌بارهای سفارشی هم‌رنگ پالت */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(164, 126, 79, 0.38);
-            border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(13, 92, 58, 0.7);
-        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(164, 126, 79, 0.38); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(13, 92, 58, 0.7); }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* افکت شیشه‌ای (Glassmorphism) + هایلایت لبه‌بالایی */
+        /* افکت شیشه‌ای (Glassmorphism) با پس‌زمینه مستقل برای جلوگیری از تداخل */
         .ultra-glass {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(13, 92, 58, 0.12);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--sij-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
         html.dark .ultra-glass {
-            background: rgba(14, 22, 18, 0.84);
-            border: 1px solid rgba(94, 234, 212, 0.14);
+            background: rgba(14, 22, 18, 0.86);
             box-shadow: inset 0 1px 0 rgba(94, 234, 212, 0.12);
         }
         body.oled-mode .ultra-glass {
-            background: rgba(8, 10, 9, 0.96) !important;
-            border: 1px solid rgba(164, 126, 79, 0.24) !important;
+            background: var(--sij-surface) !important;
+            border: 1px solid var(--sij-border) !important;
+            box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.06) !important;
         }
 
         .settings-glass {
-            background: rgba(252, 250, 246, 0.98);
+            background: #fcfaf6;
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border-radius: 26px;
         }
-        html.dark .settings-glass {
-            background: rgba(11, 18, 14, 0.98);
-        }
+        html.dark .settings-glass { background: #0b120e; }
+        body.oled-mode .settings-glass { background: #050807 !important; }
 
         .prismatic-border {
             position: relative;
             background-clip: padding-box;
-            box-shadow: 0 8px 30px -12px rgba(13, 92, 58, 0.18), inset 0 0 0 1px rgba(164, 126, 79, 0.3);
+            box-shadow: 0 8px 30px -12px rgba(13, 92, 58, 0.18), inset 0 0 0 1px rgba(164, 126, 79, 0.32);
         }
 
-        /* هدر ثابت و افکت شیشه مات هنگام اسکرول */
+        /* هدر ثابت و تفکیک لبه‌های اسکرول‌شده */
         #appHeader {
-            background: rgba(247, 244, 239, 0.82);
+            background: rgba(247, 244, 239, 0.92);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(13, 92, 58, 0.08);
+            border-bottom: 1px solid rgba(13, 92, 58, 0.1);
         }
         html.dark #appHeader {
-            background: rgba(7, 11, 9, 0.84);
-            border-bottom: 1px solid rgba(94, 234, 212, 0.1);
+            background: rgba(7, 11, 9, 0.92);
+            border-bottom: 1px solid rgba(94, 234, 212, 0.14);
+        }
+        body.oled-mode #appHeader {
+            background: rgba(0, 0, 0, 0.96) !important;
+            border-bottom: 1px solid rgba(164, 126, 79, 0.32) !important;
         }
         #appHeader.header-scrolled {
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.14);
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.16);
         }
         html.dark #appHeader.header-scrolled {
-            background: rgba(11, 18, 14, 0.96);
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+            background: rgba(11, 18, 14, 0.98);
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.72);
         }
 
         /* نوار پیشرفت اسپلش‌اسکرین */
@@ -152,9 +160,7 @@
             0% { transform: translateX(100%); }
             100% { transform: translateX(0%); }
         }
-        .splash-progress-fill {
-            animation: splashProgressFill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .splash-progress-fill { animation: splashProgressFill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         /* انیمیشن نرم ورود تب‌ها و زیرتب‌ها */
         @keyframes tabFadeSlideIn {
@@ -169,27 +175,22 @@
         .btn-spring {
             transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .btn-spring:active {
-            transform: scale(0.95);
-        }
+        .btn-spring:active { transform: scale(0.95); }
         button.bg-gradient-to-r, a.bg-gradient-to-r, div.bg-gradient-to-r {
             background-image: linear-gradient(135deg, #0d5c3a 0%, #147a4e 52%, #a47e4f 100%);
         }
 
-        /* ورودی‌ها و سلکت اختصاصی + اصلاح کامل رنگ optionها در تمام تم‌ها */
+        /* ورودی‌ها و سلکت اختصاصی + خوانایی کامل optionها در تمام تم‌ها */
         input[type="text"], input[type="number"], input[type="password"], textarea, select {
-            background-color: #ffffff;
-            border: 1px solid rgba(13, 92, 58, 0.2);
+            background-color: var(--sij-surface);
+            border: 1px solid var(--sij-border);
             color: #0f172a;
             font-family: var(--selected-font);
         }
         html.dark input[type="text"], html.dark input[type="number"], html.dark input[type="password"], html.dark textarea, html.dark select {
-            background-color: #0f1814;
-            border: 1px solid rgba(94, 234, 212, 0.22);
             color: #f1f5f9;
         }
         body.oled-mode input[type="text"], body.oled-mode input[type="number"], body.oled-mode input[type="password"], body.oled-mode textarea, body.oled-mode select {
-            background-color: #050807 !important;
             color: #f8fafc !important;
         }
         select option, select optgroup {
@@ -197,14 +198,8 @@
             color: #0f172a;
             font-family: var(--selected-font);
         }
-        html.dark select option, html.dark select optgroup {
-            background-color: #0f1814;
-            color: #f1f5f9;
-        }
-        body.oled-mode select option, body.oled-mode select optgroup {
-            background-color: #070c0a !important;
-            color: #f8fafc !important;
-        }
+        html.dark select option, html.dark select optgroup { background-color: #0f1814; color: #f1f5f9; }
+        body.oled-mode select option, body.oled-mode select optgroup { background-color: #060a08 !important; color: #f8fafc !important; }
         select {
             appearance: none;
             -webkit-appearance: none;
@@ -220,269 +215,118 @@
         }
 
         /* چیدمان اصلی، سایدبار دسکتاپ و فضای پایین ایمن بالای داک */
-        #appRoot {
-            width: 100%;
-            min-height: calc(100vh - 64px);
-        }
-        .layout-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-        #mainContentArea {
-            flex: 1;
-            width: 100%;
-            padding: 10px 14px calc(114px + env(safe-area-inset-bottom)) 14px;
-        }
-        body.audio-playing #mainContentArea {
-            padding-bottom: calc(186px + env(safe-area-inset-bottom));
-        }
+        #appRoot { width: 100%; min-height: calc(100vh - 64px); }
+        .layout-container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; }
+        #mainContentArea { flex: 1; width: 100%; padding: 10px 14px calc(114px + env(safe-area-inset-bottom)) 14px; }
+        body.audio-playing #mainContentArea { padding-bottom: calc(186px + env(safe-area-inset-bottom)); }
 
-        #desktopSidebar {
-            display: none;
-        }
+        #desktopSidebar { display: none; }
         @media (min-width: 1024px) {
-            .layout-container {
-                flex-direction: row;
-                align-items: flex-start;
-                gap: 18px;
-                padding: 14px 16px 32px 16px;
-            }
+            .layout-container { flex-direction: row; align-items: flex-start; gap: 18px; padding: 14px 16px 32px 16px; }
             #desktopSidebar {
-                display: flex;
-                flex-direction: column;
-                width: 260px;
-                position: sticky;
-                top: 84px;
-                max-height: calc(100vh - 104px);
-                overflow-y: auto;
-                padding: 16px;
-                border-radius: 26px !important;
-                flex-shrink: 0;
-                transition: width 0.25s ease;
+                display: flex; flex-direction: column; width: 260px; position: sticky; top: 84px;
+                max-height: calc(100vh - 104px); overflow-y: auto; padding: 16px; border-radius: 26px !important;
+                flex-shrink: 0; transition: width 0.25s ease;
             }
-            #desktopSidebar.collapsed-sidebar {
-                width: 78px;
-                padding: 14px 10px;
-            }
+            #desktopSidebar.collapsed-sidebar { width: 78px; padding: 14px 10px; }
             #desktopSidebar.collapsed-sidebar .sidebar-text,
             #desktopSidebar.collapsed-sidebar .sidebar-header-text,
-            #desktopSidebar.collapsed-sidebar .sidebar-footer-text {
-                display: none !important;
-            }
-            #desktopSidebar.collapsed-sidebar #sidebarToggleBtn svg {
-                transform: rotate(180deg);
-            }
-            #mainContentArea {
-                padding: 0 0 40px 0;
-            }
-            .floating-nav {
-                display: none !important;
-            }
-            /* قالب دو‌ستونه هوشمند برای کارت‌های ابزار در دسکتاپ */
+            #desktopSidebar.collapsed-sidebar .sidebar-footer-text { display: none !important; }
+            #desktopSidebar.collapsed-sidebar #sidebarToggleBtn svg { transform: rotate(180deg); }
+            #mainContentArea { padding: 0 0 40px 0; }
+            .floating-nav { display: none !important; }
             .tool-card:not(.hidden) {
-                display: grid;
-                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-                gap: 14px;
-                align-items: start;
+                display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                gap: 14px; align-items: start;
             }
             .tool-card > .tool-card-header,
             .tool-card > button[onclick*="calculate"],
             .tool-card > button[onclick*="checkJurisdiction"],
             .tool-card > button[onclick*="formatForAdliran"],
             .tool-card > button[onclick*="generateSmartContract"],
-            .tool-card > .tool-card-full {
-                grid-column: 1 / -1;
-            }
+            .tool-card > .tool-card-full { grid-column: 1 / -1; }
             .tool-card > [id$="Result"],
             .tool-card > #inheritanceTreeResult,
             .tool-card > #adliranChunksOutput,
-            .tool-card > #contractOutputBox {
-                margin-top: 0 !important;
-            }
+            .tool-card > #contractOutputBox { margin-top: 0 !important; }
         }
+
+        /* حالت ارائه / جلسه موکل (Presentation Mode) */
+        body.presentation-mode #desktopSidebar,
+        body.presentation-mode .floating-nav,
+        body.presentation-mode #storySectionCard,
+        body.presentation-mode #toolSelectorWrapper,
+        body.presentation-mode footer { display: none !important; }
+        body.presentation-mode .court-receipt { font-size: 14px; padding: 20px; }
+        body.presentation-mode .receipt-final-amount { font-size: 18px; }
 
         .desktop-nav-item {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: 16px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #334155;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            text-align: right;
-            transition: all 0.2s ease;
+            width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+            border-radius: 16px; font-size: 12.5px; font-weight: 700; color: #334155;
+            background: transparent; border: none; cursor: pointer; text-align: right; transition: all 0.2s ease;
         }
         html.dark .desktop-nav-item { color: #cbd5e1; }
-        .desktop-nav-item svg {
-            width: 19px;
-            height: 19px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.85;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            flex-shrink: 0;
-        }
-        .desktop-nav-item:hover {
-            background: rgba(13, 92, 58, 0.08);
-            color: #0d5c3a;
-        }
-        html.dark .desktop-nav-item:hover {
-            background: rgba(94, 234, 212, 0.08);
-            color: #5eead4;
-        }
+        .desktop-nav-item svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+        .desktop-nav-item:hover { background: rgba(13, 92, 58, 0.08); color: #0d5c3a; }
+        html.dark .desktop-nav-item:hover { background: rgba(94, 234, 212, 0.08); color: #5eead4; }
         .desktop-nav-item.active {
             background: linear-gradient(135deg, #0d5c3a 0%, #147a4e 65%, #a47e4f 100%);
-            color: #ffffff !important;
-            box-shadow: 0 8px 18px -6px rgba(13, 92, 58, 0.45);
+            color: #ffffff !important; box-shadow: 0 8px 18px -6px rgba(13, 92, 58, 0.45);
         }
 
-        /* داک کپسولی درخشان با نشانگر لغزنده شیشه‌ای */
+        /* داک کپسولی درخشان با مرز واضح در حالت شب و OLED */
         .floating-nav {
-            position: fixed;
-            bottom: max(12px, env(safe-area-inset-bottom));
-            left: 12px;
-            right: 12px;
-            height: 68px;
-            max-width: 452px;
-            margin: 0 auto;
-            padding: 5px;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-radius: 999px;
-            overflow: hidden;
-            box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(94, 234, 212, 0.16);
+            position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; right: 12px;
+            height: 68px; max-width: 452px; margin: 0 auto; padding: 5px; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between; border-radius: 999px; overflow: hidden;
+            box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(164, 126, 79, 0.34);
         }
         .floating-nav-glass {
-            position: absolute;
-            inset: 0;
+            position: absolute; inset: 0;
             background:
-                radial-gradient(circle at 16% 50%, rgba(13, 92, 58, 0.34), transparent 46%),
-                radial-gradient(circle at 86% 50%, rgba(94, 234, 212, 0.12), transparent 42%),
-                linear-gradient(180deg, rgba(14, 26, 23, 0.96) 0%, rgba(7, 15, 13, 0.98) 100%);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-radius: 999px;
-            z-index: 0;
+                radial-gradient(circle at 16% 50%, rgba(13, 92, 58, 0.36), transparent 46%),
+                radial-gradient(circle at 86% 50%, rgba(94, 234, 212, 0.14), transparent 42%),
+                linear-gradient(180deg, rgba(14, 26, 23, 0.97) 0%, rgba(7, 15, 13, 0.99) 100%);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 999px; z-index: 0;
         }
         .nav-indicator-pill {
-            position: absolute;
-            top: 5px;
-            bottom: 5px;
-            left: 5px;
-            width: 78px;
-            border-radius: 999px;
+            position: absolute; top: 5px; bottom: 5px; left: 5px; width: 78px; border-radius: 999px;
             background: linear-gradient(145deg, rgba(94, 234, 212, 0.24) 0%, rgba(13, 92, 58, 0.62) 55%, rgba(164, 126, 79, 0.24) 100%);
             border: 1px solid rgba(94, 234, 212, 0.45);
             box-shadow: 0 0 18px rgba(94, 234, 212, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            z-index: 1;
-            pointer-events: none;
-            transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.28s ease;
+            z-index: 1; pointer-events: none; transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.28s ease;
         }
         .neon-wave-svg { display: none; }
         .nav-btn {
-            position: relative;
-            z-index: 2;
-            flex: 1;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            background: transparent;
-            border: none;
-            color: #cbd5e1;
-            font-size: 10.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: color 0.2s ease, transform 0.2s ease;
+            position: relative; z-index: 2; flex: 1; height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 3px; background: transparent; border: none;
+            color: #cbd5e1; font-size: 10.5px; font-weight: 700; cursor: pointer; transition: color 0.2s ease, transform 0.2s ease;
         }
-        .nav-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.85;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .nav-btn.active-tab {
-            color: #ffffff;
-            transform: translateY(-1px);
-            text-shadow: 0 0 12px rgba(94, 234, 212, 0.55);
-        }
+        .nav-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+        .nav-btn.active-tab { color: #ffffff; transform: translateY(-1px); text-shadow: 0 0 12px rgba(94, 234, 212, 0.55); }
         .nav-btn.active-tab svg { stroke: #5eead4; }
         .nav-badge-pill {
-            position: absolute;
-            top: 6px;
-            left: 14%;
-            min-width: 16px;
-            height: 16px;
-            padding: 0 4px;
-            border-radius: 999px;
-            background: #a47e4f;
-            color: #ffffff;
-            font-size: 9.5px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: absolute; top: 6px; left: 14%; min-width: 16px; height: 16px; padding: 0 4px;
+            border-radius: 999px; background: #a47e4f; color: #ffffff; font-size: 9.5px; font-weight: 900;
+            display: flex; align-items: center; justify-content: center;
         }
 
-        /* استوری‌های فشرده */
+        /* استوری‌ها و چیپ‌ها */
         .story-ring-unread { padding: 2px; background: linear-gradient(135deg, #0d5c3a, #5eead4, #a47e4f); }
         .story-ring-viewed { padding: 2px; background: rgba(148, 163, 184, 0.42); }
-
-        /* چیپ‌های سریع انتخاب ابزار و فیلترها */
         .quick-tool-chip {
-            padding: 5px 11px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 800;
-            white-space: nowrap;
-            cursor: pointer;
-            border: 1px solid rgba(13, 92, 58, 0.18);
-            background: rgba(255, 255, 255, 0.88);
-            color: #0d5c3a;
-            transition: all 0.2s ease;
+            padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
+            cursor: pointer; border: 1px solid rgba(13, 92, 58, 0.18); background: var(--sij-surface); color: #0d5c3a; transition: all 0.2s ease;
         }
-        html.dark .quick-tool-chip {
-            background: rgba(15, 24, 20, 0.9);
-            color: #5eead4;
-            border-color: rgba(94, 234, 212, 0.22);
-        }
-        .quick-tool-chip.active {
-            background: linear-gradient(135deg, #0d5c3a, #a47e4f);
-            color: #ffffff !important;
-            border-color: transparent;
-            box-shadow: 0 4px 12px -4px rgba(13, 92, 58, 0.45);
-        }
-        .quick-chip {
-            padding: 2px 8px;
-            border-radius: 8px;
-            font-size: 10.5px;
-            font-weight: 700;
-            background: rgba(164, 126, 79, 0.14);
-            color: #8c6639;
-            border: 1px solid rgba(164, 126, 79, 0.28);
-            cursor: pointer;
-        }
+        html.dark .quick-tool-chip { color: #5eead4; border-color: rgba(94, 234, 212, 0.22); }
+        .quick-tool-chip.active { background: linear-gradient(135deg, #0d5c3a, #a47e4f); color: #ffffff !important; border-color: transparent; box-shadow: 0 4px 12px -4px rgba(13, 92, 58, 0.45); }
+        .quick-chip { padding: 2px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; background: rgba(164, 126, 79, 0.14); color: #8c6639; border: 1px solid rgba(164, 126, 79, 0.28); cursor: pointer; }
         html.dark .quick-chip { color: #e2c79d; }
-        .k-pill { background: rgba(255, 255, 255, 0.84); color: #334155; }
+        .k-pill { background: var(--sij-surface); color: #334155; }
         html.dark .k-pill { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; }
         .k-pill.active { background: #0d5c3a !important; color: #ffffff !important; }
 
-        /* کارت‌های ابزار محاسباتی */
+        /* کارت‌های ابزار و حاشیه رنگی موضوعی */
         .tool-card { border-right: 4px solid #0d5c3a; }
         .tool-card[data-tool-cat="cat-finance"] { border-right-color: #a47e4f; }
         .tool-card[data-tool-cat="cat-execution"] { border-right-color: #0d5c3a; }
@@ -491,167 +335,65 @@
         .tool-card[data-tool-cat="cat-contracts"] { border-right-color: #0f766e; }
         .tool-card[data-tool-cat="cat-procedural"] { border-right-color: #0284c7; }
         .tool-card[data-tool-cat="cat-tax"] { border-right-color: #7c3aed; }
-
-        /* حاشیه رنگی موضوعی قوانین و اصطلاحات */
         .border-r-chroma-civil { border-right-color: #0d5c3a !important; }
         .border-r-chroma-criminal { border-right-color: #e11d48 !important; }
         .border-r-chroma-peace { border-right-color: #0284c7 !important; }
         .border-r-chroma-family { border-right-color: #a47e4f !important; }
         .border-r-chroma-commercial { border-right-color: #0f766e !important; }
 
-        /* رسیدهای رسمی محاسباتی با بافت کاغذ حقوقی، سلسله‌مراتب اعداد و واترمارک SIJ */
+        /* رسیدهای رسمی با بافت کاغذ، سلسله‌مراتب اعداد و واترمارک کنترل‌شده */
         .court-receipt {
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            background-color: #fcfbf8;
-            background-image: repeating-linear-gradient(
-                90deg,
-                rgba(13, 92, 58, 0.025) 0px,
-                rgba(13, 92, 58, 0.025) 1px,
-                transparent 1px,
-                transparent 24px
-            );
-            border: 1px dashed rgba(13, 92, 58, 0.35);
-            box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.12);
+            position: relative; overflow: hidden; border-radius: 20px; background-color: #fcfbf8;
+            background-image: repeating-linear-gradient(90deg, rgba(13, 92, 58, 0.025) 0px, rgba(13, 92, 58, 0.025) 1px, transparent 1px, transparent 24px);
+            border: 1px dashed rgba(13, 92, 58, 0.35); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.12);
         }
         html.dark .court-receipt {
             background-color: #0b120e;
-            background-image: repeating-linear-gradient(
-                90deg,
-                rgba(94, 234, 212, 0.03) 0px,
-                rgba(94, 234, 212, 0.03) 1px,
-                transparent 1px,
-                transparent 24px
-            );
+            background-image: repeating-linear-gradient(90deg, rgba(94, 234, 212, 0.03) 0px, rgba(94, 234, 212, 0.03) 1px, transparent 1px, transparent 24px);
             border-color: rgba(94, 234, 212, 0.26);
         }
+        body.oled-mode .court-receipt { background-color: #060908 !important; border-color: rgba(164, 126, 79, 0.35) !important; }
         .court-receipt::before {
-            content: "SIJ";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) rotate(-18deg);
-            font-size: 72px;
-            font-weight: 900;
-            letter-spacing: 8px;
-            color: rgba(164, 126, 79, 0.06);
-            pointer-events: none;
-            z-index: 0;
+            content: "SIJ"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-18deg);
+            font-size: 68px; font-weight: 900; letter-spacing: 8px; color: rgba(164, 126, 79, 0.045); pointer-events: none; z-index: 0;
         }
-        .receipt-final-amount {
-            font-size: 15px;
-            font-weight: 900;
-            letter-spacing: -0.01em;
-        }
-        .receipt-meta-unit {
-            font-size: 10.5px;
-            color: #64748b;
-            font-weight: 700;
-        }
+        .receipt-final-amount { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; }
+        .receipt-meta-unit { font-size: 10.5px; color: #64748b; font-weight: 700; }
         html.dark .receipt-meta-unit { color: #94a3b8; }
         .perforated-line { border-top: 1px dashed rgba(148, 163, 184, 0.42); margin: 6px 0; }
-        .hologram-badge {
-            background: linear-gradient(135deg, rgba(13, 92, 58, 0.14), rgba(164, 126, 79, 0.2));
-            color: #0d5c3a;
-            border: 1px solid rgba(164, 126, 79, 0.32);
-        }
+        .hologram-badge { background: linear-gradient(135deg, rgba(13, 92, 58, 0.14), rgba(164, 126, 79, 0.2)); color: #0d5c3a; border: 1px solid rgba(164, 126, 79, 0.32); }
         html.dark .hologram-badge { color: #5eead4; }
 
-        .sub-box {
-            background: rgba(13, 92, 58, 0.05);
-            border: 1px solid rgba(13, 92, 58, 0.12);
-            border-radius: 16px;
-            padding: 10px 12px;
-        }
-        html.dark .sub-box {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(94, 234, 212, 0.14);
-        }
+        .sub-box { background: var(--sij-surface-sub); border: 1px solid var(--sij-border); border-radius: 16px; padding: 10px 12px; }
+        .sij-svg-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-        .sij-svg-icon {
-            width: 18px;
-            height: 18px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.85;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            flex-shrink: 0;
-        }
-
-        /* سوییچ سفارشی */
-        .custom-toggle {
-            width: 38px;
-            height: 22px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.4);
-            position: relative;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.2s ease;
-        }
+        /* سوییچ سفارشی و پد امضا */
+        .custom-toggle { width: 38px; height: 22px; border-radius: 999px; background: rgba(148, 163, 184, 0.4); position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.2s ease; }
         .custom-toggle.active { background: #0d5c3a; }
-        .custom-toggle-thumb {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #ffffff;
-            position: absolute;
-            top: 3px;
-            right: 3px;
-            transition: transform 0.2s ease;
-        }
+        .custom-toggle-thumb { width: 16px; height: 16px; border-radius: 50%; background: #ffffff; position: absolute; top: 3px; right: 3px; transition: transform 0.2s ease; }
         .custom-toggle.active .custom-toggle-thumb { transform: translateX(-16px); }
-
-        /* پد امضای دیجیتال */
-        .signature-canvas {
-            width: 100%;
-            height: 120px;
-            border-radius: 16px;
-            border: 1px dashed rgba(164, 126, 79, 0.5);
-            background: rgba(255, 255, 255, 0.94);
-            cursor: crosshair;
-            touch-action: none;
-        }
+        .signature-canvas { width: 100%; height: 120px; border-radius: 16px; border: 1px dashed rgba(164, 126, 79, 0.5); background: rgba(255, 255, 255, 0.94); cursor: crosshair; touch-action: none; }
         html.dark .signature-canvas { background: rgba(15, 23, 20, 0.92); }
 
-        /* منوی تنظیمات مستقل */
+        /* منوی تنظیمات و باتم‌شیت */
         #settingsBackdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); z-index: 210; }
-        #settingsDropdown {
-            position: fixed; bottom: 12px; left: 12px; right: 12px; max-width: 420px;
-            margin: 0 auto; max-height: 82vh; overflow-y: auto; z-index: 220;
-        }
-        @media (min-width: 640px) {
-            #settingsDropdown { bottom: auto; top: 72px; left: 20px; right: auto; width: 340px; margin: 0; }
-        }
-
-        /* باتم‌شیت قوانین */
-        .bottom-drawer {
-            position: fixed; bottom: 0; left: 0; right: 0; z-index: 120;
-            border-radius: 28px 28px 0 0;
-            padding: 14px 16px max(18px, env(safe-area-inset-bottom)) 16px;
-            transform: translateY(105%);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex; flex-direction: column; pointer-events: none;
-        }
+        #settingsDropdown { position: fixed; bottom: 12px; left: 12px; right: 12px; max-width: 420px; margin: 0 auto; max-height: 82vh; overflow-y: auto; z-index: 220; }
+        @media (min-width: 640px) { #settingsDropdown { bottom: auto; top: 72px; left: 20px; right: auto; width: 340px; margin: 0; } }
+        .bottom-drawer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 120; border-radius: 28px 28px 0 0; padding: 14px 16px max(18px, env(safe-area-inset-bottom)) 16px; transform: translateY(105%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); display: flex; flex-direction: column; pointer-events: none; }
         .bottom-drawer.active-drawer { transform: translateY(0); pointer-events: auto; }
 
-        /* مودال استوری */
+        /* مودال استوری و پخش‌کننده صوتی */
         .story-modal-card { max-height: min(84dvh, 720px); min-height: 360px; background: #0b120e; color: #f1f5f9; border: 1px solid rgba(94, 234, 212, 0.25); }
         .story-progress-track { background: rgba(255, 255, 255, 0.16); }
         #storyProgressBar { background: linear-gradient(90deg, #5eead4, #a47e4f); }
         #storyCategoryBadge { background: rgba(164, 126, 79, 0.22); color: #e2c79d; }
         .story-nav-btn, .story-copy-btn { background: rgba(255, 255, 255, 0.1); color: #f1f5f9; }
         .story-close-btn { color: #cbd5e1; }
-
-        /* پخش‌کننده صوتی شناور */
         #floatingAudioPlayer {
-            position: fixed; bottom: calc(92px + env(safe-area-inset-bottom)); left: 12px; right: 12px;
-            max-width: 452px; margin: 0 auto; z-index: 110; display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(18px);
-            border: 1px solid rgba(13, 92, 58, 0.22); box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.28);
-            opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(24px);
+            position: fixed; bottom: calc(92px + env(safe-area-inset-bottom)); left: 12px; right: 12px; max-width: 452px; margin: 0 auto; z-index: 110;
+            display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 20px;
+            background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(18px); border: 1px solid rgba(13, 92, 58, 0.22);
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.28); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(24px);
             transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
         }
         html.dark #floatingAudioPlayer { background: rgba(11, 18, 14, 0.97); border-color: rgba(94, 234, 212, 0.24); }
@@ -659,58 +401,26 @@
         @media (min-width: 1024px) { #floatingAudioPlayer { bottom: 20px; } }
         #playerProgressBar::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #a47e4f; cursor: pointer; }
 
-        /* دکمه پرش به بالا */
-        #backToTopBtn {
-            position: fixed; bottom: calc(90px + env(safe-area-inset-bottom)); left: 16px;
-            width: 40px; height: 40px; border-radius: 50%; z-index: 95;
-            display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
-        }
+        #backToTopBtn { position: fixed; bottom: calc(90px + env(safe-area-inset-bottom)); left: 16px; width: 40px; height: 40px; border-radius: 50%; z-index: 95; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
         body.audio-playing #backToTopBtn { bottom: calc(166px + env(safe-area-inset-bottom)); }
-        @media (min-width: 1024px) {
-            #backToTopBtn { bottom: 24px; }
-            body.audio-playing #backToTopBtn { bottom: 96px; }
-        }
+        @media (min-width: 1024px) { #backToTopBtn { bottom: 24px; } body.audio-playing #backToTopBtn { bottom: 96px; } }
 
-        /* حالت‌های کاهش مصرف و کنتراست بالا */
         body.battery-saver * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
         body.high-contrast { filter: contrast(1.18) saturate(1.08); }
-
         .search-highlight { background: rgba(164, 126, 79, 0.3); color: inherit; border-radius: 4px; padding: 0 2px; }
-        .skeleton-card {
-            border-radius: 18px;
-            background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.22) 50%, rgba(148,163,184,0.12) 75%);
-            background-size: 200% 100%;
-            animation: skPulse 1.4s infinite;
-        }
+        .skeleton-card { border-radius: 18px; background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.22) 50%, rgba(148,163,184,0.12) 75%); background-size: 200% 100%; animation: skPulse 1.4s infinite; }
         @keyframes skPulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
         .zoom-pan-viewport { width: 100%; height: 60vh; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; }
         .zoom-pan-image { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; }
         .selectable-text { user-select: text; -webkit-user-select: text; }
 
-        /* تم چاپ رسمی (Print Skin) با کادر برنزی، مهر و امضا */
+        /* تم چاپ رسمی (Print Skin) بدون واترمارک مزاحم و با مهر و امضا */
         .print-official-footer { display: none; }
         @media print {
-            #appHeader, #desktopSidebar, .floating-nav, #storySectionCard, #toolSelectorWrapper, #floatingAudioPlayer, #backToTopBtn, footer {
-                display: none !important;
-            }
-            .court-receipt {
-                break-inside: avoid;
-                box-shadow: none !important;
-                border: 1.5px solid #a47e4f !important;
-                background: #ffffff !important;
-                color: #000000 !important;
-            }
-            .print-official-footer {
-                display: flex !important;
-                justify-content: space-between;
-                align-items: center;
-                margin-top: 16px;
-                padding-top: 12px;
-                border-top: 1px dashed #a47e4f;
-                font-size: 11px;
-                color: #334155;
-            }
+            #appHeader, #desktopSidebar, .floating-nav, #storySectionCard, #toolSelectorWrapper, #floatingAudioPlayer, #backToTopBtn, footer { display: none !important; }
+            .court-receipt { break-inside: avoid; box-shadow: none !important; border: 1.5px solid #a47e4f !important; background: #ffffff !important; color: #000000 !important; }
+            .court-receipt::before { display: none !important; }
+            .print-official-footer { display: flex !important; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #a47e4f; font-size: 11px; color: #334155; }
             body { background: #ffffff !important; color: #000000 !important; }
         }
     </style>
@@ -806,14 +516,18 @@
             </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 text-xs">
-            <button onclick="toggleBatterySaver();" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
-                <i class="fa-solid fa-bolt text-emerald-500 ml-1.5"></i>
+        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <button onclick="toggleBatterySaver();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-bolt text-emerald-500 ml-1"></i>
                 <span>کاهش مصرف</span>
             </button>
-            <button onclick="toggleHighContrast();" class="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
-                <i class="fa-solid fa-eye text-[#a47e4f] ml-1.5"></i>
-                <span>کنتراست بالا</span>
+            <button onclick="toggleHighContrast();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-eye text-[#a47e4f] ml-1"></i>
+                <span>کنتراست</span>
+            </button>
+            <button onclick="togglePresentationMode(); closeSettingsMenu();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-tv text-sky-500 ml-1"></i>
+                <span>حالت ارائه</span>
             </button>
         </div>
 
@@ -1196,7 +910,14 @@
                                 </div>
                             </div>
 
-                            <div id="jurisdictionResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="jurisdictionResult" class="selectable-text"></div>
+                                <div id="jurisdictionActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'صلاحیت مرجع', 'jurisdictionResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'صلاحیت مرجع', 'jurisdictionResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('صلاحیت مرجع', 'jurisdictionResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="checkJurisdictionCompetence(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 استعلام مرجع صالح، قطعی بودن رأی و مهلت اعتراض
@@ -1238,15 +959,9 @@
                                 <div id="executionFeeResult" class="selectable-text"></div>
                                 <div id="executionActionButtons" class="hidden space-y-1.5 pt-1">
                                     <div class="grid grid-cols-3 gap-1.5">
-                                        <button onclick="copyCalcResultText('executionFeeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
-                                        </button>
-                                        <button onclick="saveCalculationToNotes('نیم‌عشر اجرایی', document.getElementById('executionFeeResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل
-                                        </button>
-                                        <button onclick="exportResultToCard('قبض رسمی نیم‌عشر دولتی', document.getElementById('executionFeeResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-image ml-1"></i> کارت دادگاه
-                                        </button>
+                                        <button onclick="copyCalcResultText('executionFeeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن</button>
+                                        <button onclick="saveCalculationToNotes('نیم‌عشر اجرایی', document.getElementById('executionFeeResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل</button>
+                                        <button onclick="exportResultToCard('قبض رسمی نیم‌عشر دولتی', document.getElementById('executionFeeResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring"><i class="fa-solid fa-image ml-1"></i> کارت دادگاه</button>
                                     </div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         <button onclick="shareCalcChannel('telegram', 'نیم‌عشر اجرایی', 'executionFeeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
@@ -1313,15 +1028,9 @@
                                 <div id="delayResult" class="selectable-text"></div>
                                 <div id="delayActionButtons" class="hidden space-y-1.5 pt-1">
                                     <div class="grid grid-cols-3 gap-1.5">
-                                        <button onclick="copyCalcResultText('delayResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
-                                        </button>
-                                        <button onclick="saveCalculationToNotes('خسارت تأخیر تأدیه', document.getElementById('delayResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل
-                                        </button>
-                                        <button onclick="exportResultToCard('نتیجه محاسبه خسارت تأخیر تأدیه دین', document.getElementById('delayResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-image ml-1"></i> کارت دادگاه
-                                        </button>
+                                        <button onclick="copyCalcResultText('delayResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن</button>
+                                        <button onclick="saveCalculationToNotes('خسارت تأخیر تأدیه', document.getElementById('delayResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل</button>
+                                        <button onclick="exportResultToCard('نتیجه محاسبه خسارت تأخیر تأدیه دین', document.getElementById('delayResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring"><i class="fa-solid fa-image ml-1"></i> کارت دادگاه</button>
                                     </div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         <button onclick="shareCalcChannel('telegram', 'تأخیر تأدیه ۵۲۲', 'delayResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
@@ -1371,15 +1080,9 @@
                                 <div id="feeResult" class="selectable-text"></div>
                                 <div id="feeActionButtons" class="hidden space-y-1.5 pt-1">
                                     <div class="grid grid-cols-3 gap-1.5">
-                                        <button onclick="copyCalcResultText('feeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
-                                        </button>
-                                        <button onclick="saveCalculationToNotes('هزینه دادرسی', document.getElementById('feeResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل
-                                        </button>
-                                        <button onclick="exportResultToCard('برآورد هزینه دادرسی', document.getElementById('feeResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-image ml-1"></i> کارت گواهی
-                                        </button>
+                                        <button onclick="copyCalcResultText('feeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن</button>
+                                        <button onclick="saveCalculationToNotes('هزینه دادرسی', document.getElementById('feeResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل</button>
+                                        <button onclick="exportResultToCard('برآورد هزینه دادرسی', document.getElementById('feeResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring"><i class="fa-solid fa-image ml-1"></i> کارت گواهی</button>
                                     </div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         <button onclick="shareCalcChannel('telegram', 'هزینه دادرسی', 'feeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
@@ -1434,7 +1137,14 @@
                                 </div>
                             </div>
 
-                            <div id="presaleDelayResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="presaleDelayResult" class="selectable-text"></div>
+                                <div id="presaleActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'تأخیر پیش‌فروش', 'presaleDelayResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'تأخیر پیش‌فروش', 'presaleDelayResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('تأخیر پیش‌فروش', 'presaleDelayResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculatePresaleDelay(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه خسارت و تعهدات پیش‌فروشنده
@@ -1500,15 +1210,9 @@
                                 <div id="mahariyehResult" class="selectable-text"></div>
                                 <div id="mahariyehActionButtons" class="hidden space-y-1.5 pt-1">
                                     <div class="grid grid-cols-3 gap-1.5">
-                                        <button onclick="copyCalcResultText('mahariyehResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
-                                        </button>
-                                        <button onclick="saveCalculationToNotes('ارزش روز مهریه', document.getElementById('mahariyehResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل
-                                        </button>
-                                        <button onclick="exportResultToCard('گواهی ارزش روز مهریه', document.getElementById('mahariyehResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-image ml-1"></i> کارت ثبت
-                                        </button>
+                                        <button onclick="copyCalcResultText('mahariyehResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن</button>
+                                        <button onclick="saveCalculationToNotes('ارزش روز مهریه', document.getElementById('mahariyehResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل</button>
+                                        <button onclick="exportResultToCard('گواهی ارزش روز مهریه', document.getElementById('mahariyehResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring"><i class="fa-solid fa-image ml-1"></i> کارت ثبت</button>
                                     </div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         <button onclick="shareCalcChannel('telegram', 'ارزش روز مهریه', 'mahariyehResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
@@ -1571,15 +1275,9 @@
                                 <div id="inheritanceTreeResult" class="hidden selectable-text text-xs"></div>
                                 <div id="inheritanceActionButtons" class="hidden space-y-1.5 pt-1">
                                     <div class="grid grid-cols-3 gap-1.5">
-                                        <button onclick="copyCalcResultText('inheritanceTreeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
-                                        </button>
-                                        <button onclick="saveCalculationToNotes('تقسیم ترکه', document.getElementById('inheritanceTreeResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل
-                                        </button>
-                                        <button onclick="exportResultToCard('گواهی تقسیم سهم‌الارث', document.getElementById('inheritanceTreeResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-image ml-1"></i> کارت تقسیم
-                                        </button>
+                                        <button onclick="copyCalcResultText('inheritanceTreeResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن</button>
+                                        <button onclick="saveCalculationToNotes('تقسیم ترکه', document.getElementById('inheritanceTreeResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل</button>
+                                        <button onclick="exportResultToCard('گواهی تقسیم سهم‌الارث', document.getElementById('inheritanceTreeResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring"><i class="fa-solid fa-image ml-1"></i> کارت تقسیم</button>
                                     </div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         <button onclick="shareCalcChannel('telegram', 'تقسیم سهم‌الارث', 'inheritanceTreeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
@@ -1653,15 +1351,9 @@
                                 <div id="diyehResult" class="selectable-text"></div>
                                 <div id="diyehActionButtons" class="hidden space-y-1.5 pt-1">
                                     <div class="grid grid-cols-3 gap-1.5">
-                                        <button onclick="copyCalcResultText('diyehResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن
-                                        </button>
-                                        <button onclick="saveCalculationToNotes('دیه و ارش', document.getElementById('diyehResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل
-                                        </button>
-                                        <button onclick="exportResultToCard('گواهی محاسبه دیه و ارش', document.getElementById('diyehResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring">
-                                            <i class="fa-solid fa-image ml-1"></i> کارت دادگاه
-                                        </button>
+                                        <button onclick="copyCalcResultText('diyehResult', this);" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-copy ml-1 text-emerald-500"></i> کپی متن</button>
+                                        <button onclick="saveCalculationToNotes('دیه و ارش', document.getElementById('diyehResult')?.innerText || '', 'calc'); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-700 dark:text-slate-200 py-2 rounded-xl text-xs font-bold border border-black/10 dark:border-white/10 cursor-pointer btn-spring"><i class="fa-solid fa-floppy-disk ml-1 text-[#a47e4f]"></i> کارتابل</button>
+                                        <button onclick="exportResultToCard('گواهی محاسبه دیه و ارش', document.getElementById('diyehResult')?.innerText || ''); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer btn-spring"><i class="fa-solid fa-image ml-1"></i> کارت دادگاه</button>
                                     </div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         <button onclick="shareCalcChannel('telegram', 'دیه و ارش ۱۴۰۵', 'diyehResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
@@ -1706,7 +1398,14 @@
                                 </div>
                             </div>
 
-                            <div id="lawyerFeeResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="lawyerFeeResult" class="selectable-text"></div>
+                                <div id="lawyerActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'حق‌الوکاله وکیل', 'lawyerFeeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'حق‌الوکاله وکیل', 'lawyerFeeResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('حق‌الوکاله وکیل', 'lawyerFeeResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateLawyerFee(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه حق‌الوکاله و سهم صندوق حمایت
@@ -1742,7 +1441,14 @@
                                 </div>
                             </div>
 
-                            <div id="expertFeeResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="expertFeeResult" class="selectable-text"></div>
+                                <div id="expertActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'دستمزد کارشناس', 'expertFeeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'دستمزد کارشناس', 'expertFeeResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('دستمزد کارشناس', 'expertFeeResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateExpertFee(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه دستمزد و کسر سهم کانون کارشناسان
@@ -1793,7 +1499,14 @@
                                 </div>
                             </div>
 
-                            <div id="carDepreciationResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="carDepreciationResult" class="selectable-text"></div>
+                                <div id="carActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'افت قیمت خودرو', 'carDepreciationResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'افت قیمت خودرو', 'carDepreciationResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('افت قیمت خودرو', 'carDepreciationResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateCarDepreciation(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 برآورد خسارت افت قیمت قابل مطالبه
@@ -1848,11 +1561,15 @@
 
                             <div class="space-y-2">
                                 <div id="deadlineResult" class="selectable-text"></div>
-                                <div id="deadlineReminderActionBox" class="hidden pt-1">
+                                <div id="deadlineReminderActionBox" class="hidden pt-1 space-y-1.5">
                                     <button onclick="scheduleTelegramDeadlineReminder(); triggerHaptic('medium');" class="w-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-400 py-2 rounded-xl text-xs font-bold border border-sky-500/30 cursor-pointer flex items-center justify-center btn-spring">
                                         <i class="fa-brands fa-telegram ml-1.5 text-sm"></i>
                                         <span>ثبت یادآور خودکار در پی‌وی تلگرام من</span>
                                     </button>
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <button onclick="shareCalcChannel('whatsapp', 'موعد دادرسی', 'deadlineResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                        <button onclick="copyReportTable('موعد دادرسی', 'deadlineResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -1903,7 +1620,14 @@
                                 </div>
                             </div>
 
-                            <div id="dowryInsolvencyResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="dowryInsolvencyResult" class="selectable-text"></div>
+                                <div id="dowryInsolvencyActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'اعسار مهریه', 'dowryInsolvencyResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'اعسار مهریه', 'dowryInsolvencyResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('اعسار مهریه', 'dowryInsolvencyResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateDowryInsolvency(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 برآورد قضایی پیش‌قسط و فواصل اقساط سکه
@@ -1941,7 +1665,14 @@
                                 </div>
                             </div>
 
-                            <div id="notaryFeeResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="notaryFeeResult" class="selectable-text"></div>
+                                <div id="notaryActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'حق‌التحریر دفترخانه', 'notaryFeeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'حق‌التحریر دفترخانه', 'notaryFeeResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('حق‌التحریر دفترخانه', 'notaryFeeResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateNotaryFee(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه حق‌التحریر، ارزش افزوده و سهم کانون
@@ -2090,7 +1821,7 @@
                                         <i class="fa-solid fa-copy ml-1 text-emerald-500"></i>
                                         <span>کپی متن قرارداد</span>
                                     </button>
-                                    <button onclick="exportContractPDF(); triggerHaptic('light');" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2.5 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer flex items-center justify-center btn-spring">
+                                    <button onclick="exportContractPDF();" class="bg-black/5 dark:bg-white/10 hover:bg-black/10 text-[#8c6639] dark:text-[#c4a071] py-2.5 rounded-xl text-xs font-bold border border-amber-500/20 cursor-pointer flex items-center justify-center btn-spring">
                                         <i class="fa-solid fa-file-pdf ml-1 text-rose-500"></i>
                                         <span>صدور فایل PDF</span>
                                     </button>
@@ -2136,7 +1867,14 @@
                                 </div>
                             </div>
 
-                            <div id="vehicleTaxResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="vehicleTaxResult" class="selectable-text"></div>
+                                <div id="vehicleTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'مالیات خودرو', 'vehicleTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'مالیات خودرو', 'vehicleTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('مالیات خودرو', 'vehicleTaxResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateVehicleTransferTax(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه مالیات قطعی انتقال خودرو
@@ -2169,7 +1907,14 @@
                                 </div>
                             </div>
 
-                            <div id="propertyTaxResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="propertyTaxResult" class="selectable-text"></div>
+                                <div id="propertyTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'مالیات ملک ۵۹', 'propertyTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'مالیات ملک ۵۹', 'propertyTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('مالیات ملک ۵۹', 'propertyTaxResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculatePropertyTransferTax(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه مالیات نقل و انتقال ملک و سرقفلی
@@ -2211,7 +1956,14 @@
                                 </div>
                             </div>
 
-                            <div id="salaryTaxResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="salaryTaxResult" class="selectable-text"></div>
+                                <div id="salaryTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'مالیات حقوق', 'salaryTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'مالیات حقوق', 'salaryTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('مالیات حقوق', 'salaryTaxResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateSalaryTax(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه مالیات پلکانی و خالص دریافتی
@@ -2249,7 +2001,14 @@
                                 </div>
                             </div>
 
-                            <div id="businessTaxResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="businessTaxResult" class="selectable-text"></div>
+                                <div id="businessTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'مالیات مشاغل', 'businessTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'مالیات مشاغل', 'businessTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('مالیات مشاغل', 'businessTaxResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateBusinessTax(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه مالیات عملکرد و مقایسه با تبصره ۱۰۰
@@ -2282,7 +2041,14 @@
                                 </div>
                             </div>
 
-                            <div id="vatReturnResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="vatReturnResult" class="selectable-text"></div>
+                                <div id="vatActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'ارزش افزوده VAT', 'vatReturnResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'ارزش افزوده VAT', 'vatReturnResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('ارزش افزوده VAT', 'vatReturnResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculateVatReturn(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه مانده قابل پرداخت / بستانکاری VAT
@@ -2340,7 +2106,14 @@
                                 </div>
                             </div>
 
-                            <div id="partnershipResult" class="selectable-text"></div>
+                            <div class="space-y-2">
+                                <div id="partnershipResult" class="selectable-text"></div>
+                                <div id="partnershipActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                                    <button onclick="shareCalcChannel('telegram', 'تسویه شرکا', 'partnershipResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
+                                    <button onclick="shareCalcChannel('whatsapp', 'تسویه شرکا', 'partnershipResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
+                                    <button onclick="copyReportTable('تسویه شرکا', 'partnershipResult', this);" class="bg-amber-500/15 text-[#8c6639] dark:text-[#c4a071] py-1.5 rounded-xl text-[11px] font-bold border border-amber-500/25 cursor-pointer btn-spring"><i class="fa-solid fa-table ml-1"></i>گزارش مدیر</button>
+                                </div>
+                            </div>
 
                             <button onclick="calculatePartnershipSettlement(); triggerHaptic('medium');" class="w-full bg-gradient-to-r text-white font-bold py-2.5 rounded-xl text-xs border-none cursor-pointer shadow-md transition hover:opacity-90 btn-spring">
                                 محاسبه نسبت سرمایه، سود/زیان و مانده تسویه
@@ -3164,6 +2937,7 @@
         /* ثبت Manifest و Service Worker داخلی برای قابلیت PWA */
         function registerInlinePWA() {
             try {
+                if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
                 const manifest = {
                     name: 'سامانه هوشمند قضایی SIJ',
                     short_name: 'SIJ v7.0',
@@ -3182,7 +2956,7 @@
                 mLink.href = URL.createObjectURL(mBlob);
                 document.head.appendChild(mLink);
 
-                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                if ('serviceWorker' in navigator) {
                     const swCode = `
                         const CACHE_NAME = 'sij-v7-shell';
                         self.addEventListener('install', e => {
@@ -4093,6 +3867,7 @@
             const type = document.getElementById('jurisdictionClaimType')?.value;
             const amount = getNumericValueFromMasked('jurisdictionAmountInput');
             const resBox = document.getElementById('jurisdictionResult');
+            const btns = document.getElementById('jurisdictionActionButtons');
 
             let competentCourt = '';
             let finality = '';
@@ -4151,6 +3926,7 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('صلاحیت مرجع', competentCourt.split('(')[0].trim(), 'toolCard-0');
         };
 
@@ -4303,6 +4079,7 @@
             const rent = getNumericValueFromMasked('presaleRentMonthly');
             const mode = document.getElementById('presaleClauseType')?.value;
             const resBox = document.getElementById('presaleDelayResult');
+            const btns = document.getElementById('presaleActionButtons');
 
             if (days <= 0) {
                 window.showToast('مدت روزهای تأخیر را وارد کنید.', 'error');
@@ -4336,6 +4113,7 @@
                 `;
                 animateNumberCount('presalePenaltyCount', penalty);
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('تأخیر پیش‌فروش', formatToman(penalty), 'toolCard-4');
         };
 
@@ -4547,6 +4325,7 @@
             const amount = getNumericValueFromMasked('lawyerClaimAmount');
             const stage = document.getElementById('lawyerStageSelect')?.value;
             const resBox = document.getElementById('lawyerFeeResult');
+            const btns = document.getElementById('lawyerActionButtons');
             if (amount <= 0) { window.showToast('مبلغ خواسته را وارد فرمایید.', 'error'); return; }
             let fee = amount <= 500000000 ? amount * 0.08 : amount <= 2000000000 ? 40000000 + ((amount - 500000000) * 0.07) : amount <= 10000000000 ? 145000000 + ((amount - 2000000000) * 0.05) : 545000000 + ((amount - 10000000000) * 0.04);
             if (stage === 'badvi') fee *= 0.6;
@@ -4562,12 +4341,14 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('حق‌الوکاله وکیل', formatToman(fee), 'toolCard-8');
         };
 
         window.calculateExpertFee = function() {
             const val = getNumericValueFromMasked('expertValueInput');
             const resBox = document.getElementById('expertFeeResult');
+            const btns = document.getElementById('expertActionButtons');
             if (val <= 0) { window.showToast('ارزش موضوع ارزیابی را وارد کنید.', 'error'); return; }
             let fee = val <= 500000000 ? 40000000 : val <= 2000000000 ? 40000000 + ((val - 500000000) * 0.004) : val <= 10000000000 ? 46000000 + ((val - 2000000000) * 0.002) : 62000000 + ((val - 10000000000) * 0.001);
             if (resBox) {
@@ -4580,6 +4361,7 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('دستمزد کارشناس', formatToman(fee), 'toolCard-9');
         };
         /* ۱۱. موتورهای محاسباتی دادرسی و مالیاتی/تجاری (ابزارهای ۱۰ تا ۲۱) */
@@ -4588,6 +4370,7 @@
             const area = document.getElementById('carDamageArea')?.value;
             const ageFactor = parseFloat(document.getElementById('carAgeSelect')?.value);
             const resBox = document.getElementById('carDepreciationResult');
+            const btns = document.getElementById('carActionButtons');
 
             if (carVal <= 0) {
                 window.showToast('ارزش خودرو قبل از تصادف را وارد کنید.', 'error');
@@ -4626,6 +4409,7 @@
                 `;
                 animateNumberCount('carLossCount', lossAmount);
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('افت قیمت خودرو', formatToman(lossAmount), 'toolCard-10');
         };
 
@@ -4748,6 +4532,7 @@
             const housing = document.getElementById('debtorHousingStatus')?.value;
             const deps = parseInt(toEnglishDigits(document.getElementById('debtorDependentsCount')?.value)) || 0;
             const resBox = document.getElementById('dowryInsolvencyResult');
+            const btns = document.getElementById('dowryInsolvencyActionButtons');
 
             if (!totalCoins || totalCoins <= 0 || income <= 0) {
                 window.showToast('تعداد سکه و درآمد را وارد کنید.', 'error');
@@ -4783,6 +4568,7 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('اعسار مهریه', `پیش‌قسط ${prepayCoins} سکه`, 'toolCard-12');
         };
 
@@ -4794,6 +4580,7 @@
             const type = document.getElementById('notaryDocType')?.value;
             const val = getNumericValueFromMasked('notaryDocValueInput');
             const resBox = document.getElementById('notaryFeeResult');
+            const btns = document.getElementById('notaryActionButtons');
 
             let fee = 0;
             if (type === 'general_attorney') fee = 3200000;
@@ -4831,6 +4618,7 @@
                 `;
                 animateNumberCount('notaryTotalCount', total);
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('حق‌التحریر ثبت', formatToman(total), 'toolCard-13');
         };
 
@@ -5063,11 +4851,12 @@
             if (!text) { window.showToast('ابتدا متن قرارداد را ایجاد فرمایید.', 'error'); return; }
 
             window.showToast('در حال بارگذاری موتور ساخت سند PDF...', 'info');
+            let container = null;
             try {
                 await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
                 await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
 
-                const container = document.createElement('div');
+                container = document.createElement('div');
                 container.style.position = 'fixed';
                 container.style.left = '-9999px';
                 container.style.top = '-9999px';
@@ -5099,10 +4888,11 @@
                 const pdf = new jsPDF('p', 'mm', 'a4');
                 pdf.addImage(imgData, 'PNG', 0, 0, 210, (canvas.height * 210) / canvas.width);
                 pdf.save(`SIJ-contract-${Date.now()}.pdf`);
-                container.remove();
                 window.showToast('فایل PDF قرارداد دانلود شد', 'success');
             } catch (err) {
                 window.showToast('خطا در اتصال به سرور تولید PDF؛ از دکمه چاپ A4 استفاده کنید.', 'error');
+            } finally {
+                if (container && container.parentNode) container.remove();
             }
         };
 
@@ -5111,6 +4901,7 @@
             const baseVal = getNumericValueFromMasked('carBaseTaxValue');
             const mYear = parseInt(toEnglishDigits(document.getElementById('carManufactureYear')?.value)) || 1403;
             const resBox = document.getElementById('vehicleTaxResult');
+            const btns = document.getElementById('vehicleTaxActionButtons');
 
             if (baseVal <= 0) { window.showToast('ارزش مبنای مالیاتی خودرو را وارد کنید.', 'error'); return; }
 
@@ -5134,6 +4925,7 @@
                 `;
                 animateNumberCount('carTaxCount', taxAmount);
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('مالیات انتقال خودرو', formatToman(taxAmount), 'toolCard-16');
         };
 
@@ -5141,6 +4933,7 @@
             const regionalVal = getNumericValueFromMasked('propertyRegionalValue');
             const goodwillVal = getNumericValueFromMasked('propertyGoodwillValue');
             const resBox = document.getElementById('propertyTaxResult');
+            const btns = document.getElementById('propertyTaxActionButtons');
 
             if (regionalVal <= 0 && goodwillVal <= 0) { window.showToast('ارزش معاملاتی ملک یا سرقفلی را وارد نمایید.', 'error'); return; }
 
@@ -5166,6 +4959,7 @@
                 `;
                 animateNumberCount('propTaxCount', totalTax);
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('مالیات انتقال ملک', formatToman(totalTax), 'toolCard-17');
         };
 
@@ -5194,6 +4988,7 @@
             const exempt = getNumericValueFromMasked('salaryTaxFreeInput');
             const insRate = (parseFloat(document.getElementById('salaryInsuranceMode')?.value) || 0) / 100;
             const resBox = document.getElementById('salaryTaxResult');
+            const btns = document.getElementById('salaryTaxActionButtons');
 
             if (gross <= 0) { window.showToast('حقوق و مزایای مشمول را وارد کنید.', 'error'); return; }
 
@@ -5220,6 +5015,7 @@
                 `;
                 animateNumberCount('salaryNetCount', netSalary);
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('مالیات حقوق', formatToman(monthlyTax), 'toolCard-18');
         };
 
@@ -5228,6 +5024,7 @@
             const expense = getNumericValueFromMasked('businessExpenseInput');
             const exempt = getNumericValueFromMasked('businessExemptInput');
             const resBox = document.getElementById('businessTaxResult');
+            const btns = document.getElementById('businessTaxActionButtons');
 
             if (revenue <= 0) { window.showToast('درآمد ناخالص سالانه را وارد کنید.', 'error'); return; }
 
@@ -5250,6 +5047,7 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('مالیات مشاغل', formatToman(declaredTax), 'toolCard-19');
         };
 
@@ -5257,6 +5055,7 @@
             const sales = getNumericValueFromMasked('vatSalesInput');
             const purchases = getNumericValueFromMasked('vatPurchasesInput');
             const resBox = document.getElementById('vatReturnResult');
+            const btns = document.getElementById('vatActionButtons');
 
             if (sales <= 0 && purchases <= 0) { window.showToast('مبالغ فروش یا خرید را وارد کنید.', 'error'); return; }
 
@@ -5281,6 +5080,7 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('ارزش افزوده', formatToman(Math.abs(balance)), 'toolCard-20');
         };
 
@@ -5292,6 +5092,7 @@
             const drawA = getNumericValueFromMasked('partnerDrawA');
             const drawB = getNumericValueFromMasked('partnerDrawB');
             const resBox = document.getElementById('partnershipResult');
+            const btns = document.getElementById('partnershipActionButtons');
 
             const totalCap = capA + capB;
             if (totalCap <= 0) { window.showToast('سرمایه شرکا را وارد کنید.', 'error'); return; }
@@ -5321,6 +5122,7 @@
                     </div>
                 `;
             }
+            btns?.classList.remove('hidden');
             pushRecentCalculation('تسویه شرکا', formatToman(totalCap), 'toolCard-21');
         };
 
@@ -5667,7 +5469,29 @@
             attachSwipeToClose(document.getElementById('settingsDropdown'), '#settingsDragHandle', closeSettingsMenu);
         }
 
-        /* قفل PIN محلی ۴ رقمی کارتابل */
+        /* قفل PIN محلی ۴ رقمی کارتابل + قفل خودکار پس از عدم فعالیت */
+        let autoLockTimer = null;
+        function resetAutoLockTimer() {
+            clearTimeout(autoLockTimer);
+            const savedPin = localStorage.getItem('SIJ_ws_pin') || '';
+            if (!savedPin || !workspaceUnlocked) return;
+            autoLockTimer = setTimeout(() => {
+                workspaceUnlocked = false;
+                syncWorkspacePinGate();
+                window.showToast('کارتابل به دلیل عدم فعالیت قفل شد');
+            }, 5 * 60 * 1000);
+        }
+
+        ['pointerdown', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, resetAutoLockTimer, { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && (localStorage.getItem('SIJ_ws_pin') || '')) {
+                workspaceUnlocked = false;
+                syncWorkspacePinGate();
+            }
+        });
+
         function updateWorkspacePinBadge() {
             const pin = localStorage.getItem('SIJ_ws_pin') || '';
             const badge = document.getElementById('workspacePinStatusBadge');
@@ -5690,6 +5514,7 @@
             localStorage.setItem('SIJ_ws_pin', val);
             document.getElementById('workspacePinInput').value = '';
             workspaceUnlocked = true;
+            resetAutoLockTimer();
             updateWorkspacePinBadge();
             syncWorkspacePinGate();
             window.showToast('قفل PIN کارتابل فعال شد', 'success');
@@ -5697,6 +5522,7 @@
 
         window.clearWorkspacePin = function() {
             localStorage.removeItem('SIJ_ws_pin');
+            clearTimeout(autoLockTimer);
             workspaceUnlocked = true;
             updateWorkspacePinBadge();
             syncWorkspacePinGate();
@@ -5705,6 +5531,7 @@
 
         window.lockWorkspaceManual = function() {
             workspaceUnlocked = false;
+            clearTimeout(autoLockTimer);
             syncWorkspacePinGate();
             window.showToast('کارتابل قفل شد');
         };
@@ -5714,6 +5541,7 @@
             const entered = toEnglishDigits(document.getElementById('unlockPinInput')?.value || '').replace(/\D/g, '');
             if (!savedPin || entered === savedPin) {
                 workspaceUnlocked = true;
+                resetAutoLockTimer();
                 document.getElementById('unlockPinInput').value = '';
                 syncWorkspacePinGate();
                 window.showToast('کارتابل باز شد', 'success');
@@ -6214,12 +6042,13 @@
         window.exportNotesPDF = async function() {
             if (personalNotes.length === 0) { window.showToast('یادداشتی جهت استخراج موجود نیست.', 'error'); return; }
             window.showToast('در حال آماده‌سازی فایل PDF کارتابل...', 'info');
+            let container = null;
             try {
                 let full = "کارتابل یادداشت‌های پرونده سامانه قضایی SIJ\n\n";
                 personalNotes.forEach((n, i) => { full += `${i + 1}. ${n.title} (${n.date})\n${n.text}\n----------------------\n`; });
                 await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
                 await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-                const container = document.createElement('div');
+                container = document.createElement('div');
                 container.style.cssText = "position:fixed;left:-9999px;top:-9999px;width:794px;padding:40px;background:#fff;color:#000;font-family:'Vazirmatn FD',Tahoma,sans-serif;direction:rtl;font-size:13px;line-height:2;white-space:pre-wrap;";
                 container.textContent = full;
                 document.body.appendChild(container);
@@ -6228,10 +6057,11 @@
                 const pdf = new jsPDF('p', 'mm', 'a4');
                 pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, (canvas.height * 210) / canvas.width);
                 pdf.save(`SIJ-case-notes-${Date.now()}.pdf`);
-                container.remove();
                 window.showToast('فایل PDF یادداشت‌ها دانلود شد', 'success');
             } catch (err) {
                 window.showToast('خطا در تولید PDF؛ از چاپ A4 استفاده کنید.', 'error');
+            } finally {
+                if (container && container.parentNode) container.remove();
             }
         };
 
@@ -6710,12 +6540,12 @@
             const liveBox = document.getElementById('liveChannelsSelector');
             if (liveBox) {
                 const list = (appData.livestream || fallbackData.livestream || []).filter(i => !localQuery?.trim() || fuzzyPersianMatch(i.title, localQuery) || fuzzyPersianMatch(i.description, localQuery));
-                liveBox.innerHTML = list.map(item => `
+                liveBox.innerHTML = list.length ? list.map(item => `
                     <button onclick="playLiveHlsStream('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.url)}');" class="p-2 rounded-xl ultra-glass hover:border-[#0d5c3a] text-right space-y-0.5 border border-black/5 dark:border-white/10 cursor-pointer transition btn-spring">
                         <span class="font-bold text-xs text-[#8c6639] dark:text-[#c4a071] block truncate">${highlightTextSafe(item.title, localQuery)}</span>
                         <span class="text-xs text-slate-400 block truncate">${highlightTextSafe(item.description || 'استریم آنلاین', localQuery)}</span>
                     </button>
-                `).join('');
+                `).join('') : `<div class="col-span-full text-center p-4 text-xs text-slate-500">کانال پخش زنده‌ای یافت نشد.</div>`;
             }
 
             const serBox = document.getElementById('seriesContainer');
@@ -6732,12 +6562,12 @@
             const infoBox = document.getElementById('infographicsContainer');
             if (infoBox) {
                 const list = (appData.infographics || fallbackData.infographics || []).filter(i => !localQuery?.trim() || fuzzyPersianMatch(i.title, localQuery));
-                infoBox.innerHTML = list.map(item => `
+                infoBox.innerHTML = list.length ? list.map(item => `
                     <div onclick="openInfographicModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.image)}');" class="ultra-glass p-2 rounded-2xl space-y-1.5 cursor-pointer hover:border-[#a47e4f] transition btn-spring">
                         <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 flex items-center justify-center"><img src="${escapeHTML(item.image)}" onerror="this.style.display='none'" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover"></div>
                         <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block text-center truncate">${highlightTextSafe(item.title, localQuery)}</span>
                     </div>
-                `).join('');
+                `).join('') : `<div class="col-span-2 text-center p-4 text-xs text-slate-500">اینفوگرافی یافت نشد.</div>`;
             }
 
             const newsBox = document.getElementById('newsContainer');
@@ -6877,7 +6707,7 @@
             } catch (e) { window.showToast('خطا در صدور کارت تصویری', 'error'); }
         };
 
-        /* ۱۷. تنظیمات تم، تاریخ، هوا، Escape و راه‌اندازی نهایی */
+        /* ۱۷. تنظیمات تم، تاریخ، هوا، حالت ارائه، Escape و راه‌اندازی نهایی */
         function syncTelegramChromeColors() {
             if (!tg) return;
             const isDark = document.documentElement.classList.contains('dark') || document.body.classList.contains('oled-mode');
@@ -6891,6 +6721,10 @@
         window.toggleOledMode = async function() { const isOled = document.body.classList.toggle('oled-mode'); await AppStorage.set('oled_mode', isOled); syncTelegramChromeColors(); };
         window.toggleBatterySaver = function() { window.showToast(document.body.classList.toggle('battery-saver') ? 'حالت کاهش مصرف فعال شد' : 'حالت کاهش مصرف غیرفعال شد'); };
         window.toggleHighContrast = function() { window.showToast(document.body.classList.toggle('high-contrast') ? 'کنتراست بالا فعال شد' : 'کنتراست به حالت استاندارد برگشت'); };
+        window.togglePresentationMode = function() {
+            const active = document.body.classList.toggle('presentation-mode');
+            window.showToast(active ? 'حالت ارائه فعال شد (ESC برای خروج)' : 'حالت ارائه غیرفعال شد');
+        };
 
         let currentAppFontSize = 13.5;
         window.adjustAppFontSize = function(delta) {
@@ -6898,7 +6732,11 @@
             document.documentElement.style.setProperty('--app-font-size', currentAppFontSize + 'px');
             window.showToast(`اندازه قلم: ${currentAppFontSize}px`);
         };
-        window.changeFontFamily = function(font) { document.documentElement.style.setProperty('--selected-font', font); };
+        window.changeFontFamily = function(font) {
+            document.documentElement.style.setProperty('--selected-font', font);
+            const sel = document.getElementById('fontSelect');
+            if (sel && typeof sel.blur === 'function') setTimeout(() => sel.blur(), 30);
+        };
 
         window.closeSettingsMenu = function() {
             document.getElementById('settingsDropdown')?.classList.add('hidden');
@@ -7039,6 +6877,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                document.body.classList.remove('presentation-mode');
                 closeSettingsMenu();
                 closeAdvancedSearchModal();
                 closeFeedbackModal();
@@ -7075,6 +6914,7 @@
 
                 updateWorkspacePinBadge();
                 syncWorkspacePinGate();
+                resetAutoLockTimer();
                 initJalaliDaySelector();
                 loadAdliranDraft();
                 loadContractDraft();
@@ -7115,7 +6955,7 @@
             const backToTop = document.getElementById('backToTopBtn');
             if (backToTop) {
                 backToTop.classList.toggle('hidden', window.scrollY <= 300);
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight - document.innerHeight;
                 const pct = docHeight > 0 ? Math.min(100, Math.round((window.scrollY / docHeight) * 100)) : 0;
                 backToTop.style.background = `conic-gradient(#0d5c3a ${pct}%, rgba(148, 163, 184, 0.2) ${pct}%)`;
             }
