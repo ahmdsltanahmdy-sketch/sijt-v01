@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0d5c3a">
+    <meta name="sij-version" content="7.0-ultra-enterprise">
     <title>سامانه هوشمند قضایی SIJ | نسخه v7.0 Ultra Enterprise</title>
 
     <!-- فونت‌های رسمی فارسی (Vazirmatn FD و Shabnam) -->
@@ -46,19 +47,25 @@
             --sij-dark: #070b09;
             --sij-surface: #ffffff;
             --sij-surface-sub: rgba(13, 92, 58, 0.05);
-            --sij-border: rgba(13, 92, 58, 0.13);
+            --sij-border: rgba(13, 92, 58, 0.14);
+            --sij-ink: #1e293b;
+            --sij-ink-muted: #64748b;
         }
 
         html.dark {
             --sij-surface: #0e1612;
             --sij-surface-sub: rgba(255, 255, 255, 0.045);
-            --sij-border: rgba(94, 234, 212, 0.15);
+            --sij-border: rgba(94, 234, 212, 0.16);
+            --sij-ink: #f1f5f9;
+            --sij-ink-muted: #94a3b8;
         }
 
         body.oled-mode {
             --sij-surface: #060908;
-            --sij-surface-sub: rgba(164, 126, 79, 0.07);
-            --sij-border: rgba(164, 126, 79, 0.28);
+            --sij-surface-sub: rgba(164, 126, 79, 0.075);
+            --sij-border: rgba(164, 126, 79, 0.30);
+            --sij-ink: #f8fafc;
+            --sij-ink-muted: #cbd5e1;
         }
 
         * {
@@ -73,41 +80,42 @@
             padding: 0;
             overflow-x: hidden;
             scroll-behavior: smooth;
+            font-variant-numeric: tabular-nums;
         }
 
         body {
             background-color: var(--sij-ivory);
-            color: #1e293b;
+            color: var(--sij-ink);
         }
 
         html.dark body {
             background-color: var(--sij-dark);
-            color: #f1f5f9;
+            color: var(--sij-ink);
         }
 
         body.oled-mode {
             background-color: #000000 !important;
-            color: #f8fafc !important;
+            color: var(--sij-ink) !important;
         }
 
         /* اسکرول‌بارهای سفارشی هم‌رنگ پالت */
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(164, 126, 79, 0.38); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(13, 92, 58, 0.7); }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(13, 92, 58, 0.72); }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* افکت شیشه‌ای (Glassmorphism) با پس‌زمینه مستقل برای جلوگیری از تداخل */
+        /* افکت شیشه‌ای با پس‌زمینه مستقل و مرز دقیق در OLED */
         .ultra-glass {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--sij-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
         }
         html.dark .ultra-glass {
-            background: rgba(14, 22, 18, 0.86);
+            background: rgba(14, 22, 18, 0.88);
             box-shadow: inset 0 1px 0 rgba(94, 234, 212, 0.12);
         }
         body.oled-mode .ultra-glass {
@@ -128,23 +136,23 @@
         .prismatic-border {
             position: relative;
             background-clip: padding-box;
-            box-shadow: 0 8px 30px -12px rgba(13, 92, 58, 0.18), inset 0 0 0 1px rgba(164, 126, 79, 0.32);
+            box-shadow: 0 8px 30px -12px rgba(13, 92, 58, 0.18), inset 0 0 0 1px rgba(164, 126, 79, 0.34);
         }
 
         /* هدر ثابت و تفکیک لبه‌های اسکرول‌شده */
         #appHeader {
-            background: rgba(247, 244, 239, 0.92);
+            background: rgba(247, 244, 239, 0.93);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(13, 92, 58, 0.1);
+            border-bottom: 1px solid rgba(13, 92, 58, 0.11);
         }
         html.dark #appHeader {
-            background: rgba(7, 11, 9, 0.92);
-            border-bottom: 1px solid rgba(94, 234, 212, 0.14);
+            background: rgba(7, 11, 9, 0.93);
+            border-bottom: 1px solid rgba(94, 234, 212, 0.15);
         }
         body.oled-mode #appHeader {
-            background: rgba(0, 0, 0, 0.96) !important;
-            border-bottom: 1px solid rgba(164, 126, 79, 0.32) !important;
+            background: rgba(0, 0, 0, 0.97) !important;
+            border-bottom: 1px solid rgba(164, 126, 79, 0.34) !important;
         }
         #appHeader.header-scrolled {
             background: rgba(255, 255, 255, 0.98);
@@ -155,14 +163,13 @@
             box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.72);
         }
 
-        /* نوار پیشرفت اسپلش‌اسکرین */
+        /* انیمیشن اسپلش و ورود تب‌ها */
         @keyframes splashProgressFill {
             0% { transform: translateX(100%); }
             100% { transform: translateX(0%); }
         }
         .splash-progress-fill { animation: splashProgressFill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        /* انیمیشن نرم ورود تب‌ها و زیرتب‌ها */
         @keyframes tabFadeSlideIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -171,7 +178,7 @@
             animation: tabFadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* دکمه‌ها و افکت فنری */
+        /* دکمه‌ها و گرادیان برند */
         .btn-spring {
             transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -180,7 +187,7 @@
             background-image: linear-gradient(135deg, #0d5c3a 0%, #147a4e 52%, #a47e4f 100%);
         }
 
-        /* ورودی‌ها و سلکت اختصاصی + خوانایی کامل optionها در تمام تم‌ها */
+        /* ورودی‌ها و سلکت اختصاصی با کنتراست کامل در همه تم‌ها */
         input[type="text"], input[type="number"], input[type="password"], textarea, select {
             background-color: var(--sij-surface);
             border: 1px solid var(--sij-border);
@@ -214,7 +221,7 @@
             outline-offset: 2px;
         }
 
-        /* چیدمان اصلی، سایدبار دسکتاپ و فضای پایین ایمن بالای داک */
+        /* چیدمان اصلی و دو‌ستونه دسکتاپ */
         #appRoot { width: 100%; min-height: calc(100vh - 64px); }
         .layout-container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; }
         #mainContentArea { flex: 1; width: 100%; padding: 10px 14px calc(114px + env(safe-area-inset-bottom)) 14px; }
@@ -251,14 +258,20 @@
             .tool-card > #contractOutputBox { margin-top: 0 !important; }
         }
 
-        /* حالت ارائه / جلسه موکل (Presentation Mode) */
+        /* حالت ارائه / تمرکز جلسه موکل و ماسک حریم خصوصی */
         body.presentation-mode #desktopSidebar,
         body.presentation-mode .floating-nav,
         body.presentation-mode #storySectionCard,
         body.presentation-mode #toolSelectorWrapper,
         body.presentation-mode footer { display: none !important; }
-        body.presentation-mode .court-receipt { font-size: 14px; padding: 20px; }
+        body.presentation-mode .court-receipt { font-size: 14px; padding: 22px; }
         body.presentation-mode .receipt-final-amount { font-size: 18px; }
+
+        body.privacy-mask .sensitive-data {
+            filter: blur(5px);
+            user-select: none;
+            transition: filter 0.2s ease;
+        }
 
         .desktop-nav-item {
             width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
@@ -274,7 +287,7 @@
             color: #ffffff !important; box-shadow: 0 8px 18px -6px rgba(13, 92, 58, 0.45);
         }
 
-        /* داک کپسولی درخشان با مرز واضح در حالت شب و OLED */
+        /* داک کپسولی شناور */
         .floating-nav {
             position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; right: 12px;
             height: 68px; max-width: 452px; margin: 0 auto; padding: 5px; z-index: 100;
@@ -311,7 +324,7 @@
             display: flex; align-items: center; justify-content: center;
         }
 
-        /* استوری‌ها و چیپ‌ها */
+        /* استوری‌ها، چیپ‌ها و کارت‌ها */
         .story-ring-unread { padding: 2px; background: linear-gradient(135deg, #0d5c3a, #5eead4, #a47e4f); }
         .story-ring-viewed { padding: 2px; background: rgba(148, 163, 184, 0.42); }
         .quick-tool-chip {
@@ -326,7 +339,6 @@
         html.dark .k-pill { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; }
         .k-pill.active { background: #0d5c3a !important; color: #ffffff !important; }
 
-        /* کارت‌های ابزار و حاشیه رنگی موضوعی */
         .tool-card { border-right: 4px solid #0d5c3a; }
         .tool-card[data-tool-cat="cat-finance"] { border-right-color: #a47e4f; }
         .tool-card[data-tool-cat="cat-execution"] { border-right-color: #0d5c3a; }
@@ -341,25 +353,24 @@
         .border-r-chroma-family { border-right-color: #a47e4f !important; }
         .border-r-chroma-commercial { border-right-color: #0f766e !important; }
 
-        /* رسیدهای رسمی با بافت کاغذ، سلسله‌مراتب اعداد و واترمارک کنترل‌شده */
+        /* رسیدهای رسمی با نمودار تفکیکی و واترمارک کنترل‌شده */
         .court-receipt {
             position: relative; overflow: hidden; border-radius: 20px; background-color: #fcfbf8;
-            background-image: repeating-linear-gradient(90deg, rgba(13, 92, 58, 0.025) 0px, rgba(13, 92, 58, 0.025) 1px, transparent 1px, transparent 24px);
+            background-image: repeating-linear-gradient(90deg, rgba(13, 92, 58, 0.022) 0px, rgba(13, 92, 58, 0.022) 1px, transparent 1px, transparent 24px);
             border: 1px dashed rgba(13, 92, 58, 0.35); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.12);
         }
         html.dark .court-receipt {
             background-color: #0b120e;
-            background-image: repeating-linear-gradient(90deg, rgba(94, 234, 212, 0.03) 0px, rgba(94, 234, 212, 0.03) 1px, transparent 1px, transparent 24px);
+            background-image: repeating-linear-gradient(90deg, rgba(94, 234, 212, 0.028) 0px, rgba(94, 234, 212, 0.028) 1px, transparent 1px, transparent 24px);
             border-color: rgba(94, 234, 212, 0.26);
         }
         body.oled-mode .court-receipt { background-color: #060908 !important; border-color: rgba(164, 126, 79, 0.35) !important; }
         .court-receipt::before {
             content: "SIJ"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-18deg);
-            font-size: 68px; font-weight: 900; letter-spacing: 8px; color: rgba(164, 126, 79, 0.045); pointer-events: none; z-index: 0;
+            font-size: 68px; font-weight: 900; letter-spacing: 8px; color: rgba(164, 126, 79, 0.035); pointer-events: none; z-index: 0;
         }
         .receipt-final-amount { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; }
-        .receipt-meta-unit { font-size: 10.5px; color: #64748b; font-weight: 700; }
-        html.dark .receipt-meta-unit { color: #94a3b8; }
+        .receipt-meta-unit { font-size: 10.5px; color: var(--sij-ink-muted); font-weight: 700; }
         .perforated-line { border-top: 1px dashed rgba(148, 163, 184, 0.42); margin: 6px 0; }
         .hologram-badge { background: linear-gradient(135deg, rgba(13, 92, 58, 0.14), rgba(164, 126, 79, 0.2)); color: #0d5c3a; border: 1px solid rgba(164, 126, 79, 0.32); }
         html.dark .hologram-badge { color: #5eead4; }
@@ -414,12 +425,13 @@
         .zoom-pan-image { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; }
         .selectable-text { user-select: text; -webkit-user-select: text; }
 
-        /* تم چاپ رسمی (Print Skin) بدون واترمارک مزاحم و با مهر و امضا */
+        /* تم چاپ رسمی A4 بدون واترمارک و با مهر و امضا */
         .print-official-footer { display: none; }
         @media print {
             #appHeader, #desktopSidebar, .floating-nav, #storySectionCard, #toolSelectorWrapper, #floatingAudioPlayer, #backToTopBtn, footer { display: none !important; }
             .court-receipt { break-inside: avoid; box-shadow: none !important; border: 1.5px solid #a47e4f !important; background: #ffffff !important; color: #000000 !important; }
             .court-receipt::before { display: none !important; }
+            .sensitive-data { filter: blur(4px) !important; }
             .print-official-footer { display: flex !important; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #a47e4f; font-size: 11px; color: #334155; }
             body { background: #ffffff !important; color: #000000 !important; }
         }
@@ -516,7 +528,7 @@
             </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
             <button onclick="toggleBatterySaver();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
                 <i class="fa-solid fa-bolt text-emerald-500 ml-1"></i>
                 <span>کاهش مصرف</span>
@@ -528,6 +540,10 @@
             <button onclick="togglePresentationMode(); closeSettingsMenu();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
                 <i class="fa-solid fa-tv text-sky-500 ml-1"></i>
                 <span>حالت ارائه</span>
+            </button>
+            <button onclick="togglePrivacyMask();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer border-none btn-spring">
+                <i class="fa-solid fa-user-shield text-[#a47e4f] ml-1"></i>
+                <span>ماسک حریم</span>
             </button>
         </div>
 
@@ -586,11 +602,10 @@
         </div>
     </div>
 
-    <!-- ۲. هدر ثابت و خلوت با لوگوی جدید SIJ + ادغام تاریخ و دمای هوا + دکمه خروج متقارن -->
+    <!-- ۲. هدر ثابت و خلوت -->
     <header id="appHeader" class="w-full sticky top-0 z-[150] transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-3.5 py-2 flex items-center justify-between gap-2 relative">
 
-            <!-- هویت بصری: لوگوی جدید + عنوان تک‌خطی + تاریخ و دمای هوا -->
             <div class="flex items-center space-x-2.5 space-x-reverse cursor-pointer btn-spring group min-w-0" onclick="switchHub('hub-tools'); triggerHaptic('light');">
                 <div class="relative w-10 h-10 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#0d5c3a] via-[#5eead4] to-[#a47e4f] shadow-md group-hover:shadow-glow-cyan transition-shadow flex-shrink-0">
                     <div class="w-full h-full rounded-[14.5px] bg-[#0b120e] flex items-center justify-center relative overflow-hidden">
@@ -610,7 +625,6 @@
                 </div>
             </div>
 
-            <!-- کلیدهای ضروری و خلوت هدر (ذره‌بین جستجو، تنظیمات، بستن) -->
             <div class="flex items-center space-x-1.5 space-x-reverse flex-shrink-0">
                 <button id="offlineQueueBadge" onclick="processOfflineQueue(true);" title="همگام‌سازی صف آفلاین" class="hidden items-center space-x-1 space-x-reverse px-2 py-1 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-bold border border-amber-500/30 cursor-pointer btn-spring flex-shrink-0">
                     <svg viewBox="0 0 24 24" class="sij-svg-icon w-3.5 h-3.5 animate-bounce"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -636,7 +650,7 @@
             </div>
         </div>
 
-        <!-- نوار جستجوی سراسری (مخفی به‌صورت پیش‌فرض) -->
+        <!-- نوار جستجوی سراسری -->
         <div id="collapsingSearchRow" class="hidden max-w-7xl mx-auto px-3.5 pb-2.5 pt-0.5 transition-all duration-200">
             <div class="relative w-full">
                 <input type="text" id="searchInput" oninput="debouncedSearch(this.value);" placeholder="جستجوی فراگیر با تطبیق املایی (قوانین، اصطلاحات، ۲۲ ابزار، کارتابل)..." class="w-full rounded-2xl px-4 py-2 pr-10 pl-20 text-xs focus:outline-none transition shadow-sm">
@@ -669,7 +683,7 @@
     <div id="appRoot">
         <div class="layout-container">
 
-            <!-- ۳. سایدبار دسکتاپ جمع‌شو با لوگوی جدید SIJ -->
+            <!-- ۳. سایدبار دسکتاپ جمع‌شو -->
             <aside id="desktopSidebar" class="ultra-glass rounded-none border-y-0 border-r-0">
                 <div class="sidebar-header-row flex items-center justify-between pb-4 mb-3 border-b border-black/10 dark:border-white/10">
                     <div class="flex items-center space-x-2.5 space-x-reverse min-w-0">
@@ -746,7 +760,7 @@
                 </div>
             </aside>
 
-            <!-- ۴. داک کپسولی درخشان با نشانگر لغزنده شیشه‌ای -->
+            <!-- ۴. داک کپسولی درخشان -->
             <nav id="mainNavContainer" class="floating-nav" aria-label="ناوبری اصلی">
                 <div class="floating-nav-glass"></div>
                 <svg class="neon-wave-svg" viewBox="0 0 420 68" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1442,7 +1456,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="expertFeeResult" class="selectable-text"></div>
+                                <div id="expertFeeResult" class="selectable-text sensitive-data"></div>
                                 <div id="expertActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'دستمزد کارشناس', 'expertFeeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'دستمزد کارشناس', 'expertFeeResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -1500,7 +1514,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="carDepreciationResult" class="selectable-text"></div>
+                                <div id="carDepreciationResult" class="selectable-text sensitive-data"></div>
                                 <div id="carActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'افت قیمت خودرو', 'carDepreciationResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'افت قیمت خودرو', 'carDepreciationResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -1621,7 +1635,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="dowryInsolvencyResult" class="selectable-text"></div>
+                                <div id="dowryInsolvencyResult" class="selectable-text sensitive-data"></div>
                                 <div id="dowryInsolvencyActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'اعسار مهریه', 'dowryInsolvencyResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'اعسار مهریه', 'dowryInsolvencyResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -1666,7 +1680,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="notaryFeeResult" class="selectable-text"></div>
+                                <div id="notaryFeeResult" class="selectable-text sensitive-data"></div>
                                 <div id="notaryActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'حق‌التحریر دفترخانه', 'notaryFeeResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'حق‌التحریر دفترخانه', 'notaryFeeResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -1701,11 +1715,11 @@
                                 <div class="grid grid-cols-2 gap-2">
                                     <div class="space-y-1">
                                         <label for="adliranPlaintiff" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">مشخصات خواهان / شاکی:</label>
-                                        <input type="text" id="adliranPlaintiff" oninput="saveAdliranDraft();" placeholder="نام و کدملی خواهان" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none">
+                                        <input type="text" id="adliranPlaintiff" oninput="saveAdliranDraft();" placeholder="نام و کدملی خواهان" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none sensitive-data">
                                     </div>
                                     <div class="space-y-1">
                                         <label for="adliranDefendant" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">مشخصات خوانده / متهم:</label>
-                                        <input type="text" id="adliranDefendant" oninput="saveAdliranDraft();" placeholder="نام و کدملی خوانده" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none">
+                                        <input type="text" id="adliranDefendant" oninput="saveAdliranDraft();" placeholder="نام و کدملی خوانده" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none sensitive-data">
                                     </div>
                                 </div>
 
@@ -1756,11 +1770,11 @@
                                 <div class="grid grid-cols-2 gap-2">
                                     <div class="space-y-1">
                                         <label for="partyFirst" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">طرف اول (موجر/فروشنده):</label>
-                                        <input type="text" id="partyFirst" oninput="saveContractDraft();" placeholder="نام، نام خانوادگی و کدملی" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none">
+                                        <input type="text" id="partyFirst" oninput="saveContractDraft();" placeholder="نام، نام خانوادگی و کدملی" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none sensitive-data">
                                     </div>
                                     <div class="space-y-1">
                                         <label for="partySecond" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">طرف دوم (مستاجر/خریدار):</label>
-                                        <input type="text" id="partySecond" oninput="saveContractDraft();" placeholder="نام، نام خانوادگی و کدملی" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none">
+                                        <input type="text" id="partySecond" oninput="saveContractDraft();" placeholder="نام، نام خانوادگی و کدملی" class="w-full rounded-xl px-2 py-2 text-xs focus:outline-none sensitive-data">
                                     </div>
                                 </div>
 
@@ -1868,7 +1882,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="vehicleTaxResult" class="selectable-text"></div>
+                                <div id="vehicleTaxResult" class="selectable-text sensitive-data"></div>
                                 <div id="vehicleTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'مالیات خودرو', 'vehicleTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'مالیات خودرو', 'vehicleTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -1908,7 +1922,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="propertyTaxResult" class="selectable-text"></div>
+                                <div id="propertyTaxResult" class="selectable-text sensitive-data"></div>
                                 <div id="propertyTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'مالیات ملک ۵۹', 'propertyTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'مالیات ملک ۵۹', 'propertyTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -1957,7 +1971,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="salaryTaxResult" class="selectable-text"></div>
+                                <div id="salaryTaxResult" class="selectable-text sensitive-data"></div>
                                 <div id="salaryTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'مالیات حقوق', 'salaryTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'مالیات حقوق', 'salaryTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -2002,7 +2016,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="businessTaxResult" class="selectable-text"></div>
+                                <div id="businessTaxResult" class="selectable-text sensitive-data"></div>
                                 <div id="businessTaxActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'مالیات مشاغل', 'businessTaxResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'مالیات مشاغل', 'businessTaxResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -2042,7 +2056,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="vatReturnResult" class="selectable-text"></div>
+                                <div id="vatReturnResult" class="selectable-text sensitive-data"></div>
                                 <div id="vatActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'ارزش افزوده VAT', 'vatReturnResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'ارزش افزوده VAT', 'vatReturnResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -2107,7 +2121,7 @@
                             </div>
 
                             <div class="space-y-2">
-                                <div id="partnershipResult" class="selectable-text"></div>
+                                <div id="partnershipResult" class="selectable-text sensitive-data"></div>
                                 <div id="partnershipActionButtons" class="hidden grid grid-cols-3 gap-1.5 pt-1">
                                     <button onclick="shareCalcChannel('telegram', 'تسویه شرکا', 'partnershipResult');" class="bg-sky-500/15 text-sky-700 dark:text-sky-300 py-1.5 rounded-xl text-[11px] font-bold border border-sky-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-telegram ml-1"></i>تلگرام</button>
                                     <button onclick="shareCalcChannel('whatsapp', 'تسویه شرکا', 'partnershipResult');" class="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-500/25 cursor-pointer btn-spring"><i class="fa-brands fa-whatsapp ml-1"></i>واتساپ</button>
@@ -2410,7 +2424,7 @@
                                         <i class="fa-solid fa-copy ml-1"></i> کپی کامل
                                     </button>
                                 </div>
-                                <textarea id="ocrOutputText" class="w-full rounded-2xl p-3 text-xs h-32 focus:outline-none leading-relaxed selectable-text"></textarea>
+                                <textarea id="ocrOutputText" class="w-full rounded-2xl p-3 text-xs h-32 focus:outline-none leading-relaxed selectable-text sensitive-data"></textarea>
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <button onclick="sendOcrToChatbot();" class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-slate-800 dark:text-slate-200 text-xs font-bold transition cursor-pointer border border-black/10 dark:border-white/15 flex items-center justify-center btn-spring">
@@ -2466,7 +2480,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <div class="sm:col-span-2 space-y-1">
                                         <label for="caseTitleInput" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">عنوان پرونده یا موضوع لایحه:</label>
-                                        <input type="text" id="caseTitleInput" placeholder="مثلاً: پرونده کلاسه ۱۴۰۵۰۱ - دادگاه صلح شعبه ۳" class="w-full rounded-xl px-3 py-2 text-xs focus:outline-none transition">
+                                        <input type="text" id="caseTitleInput" placeholder="مثلاً: پرونده کلاسه ۱۴۰۵۰۱ - دادگاه صلح شعبه ۳" class="w-full rounded-xl px-3 py-2 text-xs focus:outline-none transition sensitive-data">
                                     </div>
                                     <div class="space-y-1">
                                         <label for="caseTagSelect" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">برچسب:</label>
@@ -2480,7 +2494,7 @@
 
                                 <div class="relative space-y-1">
                                     <label for="caseNoteInput" class="text-xs font-bold text-slate-700 dark:text-slate-300 block text-right">گردش کار، دفاعیات، نکات ادله و اقرار شهود:</label>
-                                    <textarea id="caseNoteInput" placeholder="متن خلاصه دفاعیه یا اقدامات بعدی پرونده..." class="w-full rounded-2xl p-3 pl-9 text-xs h-28 resize-none focus:outline-none transition leading-relaxed"></textarea>
+                                    <textarea id="caseNoteInput" placeholder="متن خلاصه دفاعیه یا اقدامات بعدی پرونده..." class="w-full rounded-2xl p-3 pl-9 text-xs h-28 resize-none focus:outline-none transition leading-relaxed sensitive-data"></textarea>
                                     <button onclick="startVoiceDictation('caseNoteInput'); triggerHaptic('light');" aria-label="ورود صوتی یادداشت" title="تایپ صوتی" class="absolute left-2.5 top-8 text-[#0d5c3a] dark:text-[#5eead4] hover:opacity-80 p-1 cursor-pointer transition border-none bg-transparent btn-spring">
                                         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                             <rect x="9" y="3" width="6" height="11" rx="3"/>
@@ -2522,7 +2536,7 @@
                                 </svg>
                             </div>
 
-                            <div id="personalNotesContainer" class="space-y-2 selectable-text"></div>
+                            <div id="personalNotesContainer" class="space-y-2 selectable-text sensitive-data"></div>
                         </div>
 
                         <!-- تقویم و شمارش معکوس مواعد -->
@@ -2623,7 +2637,9 @@
                         </div>
 
                         <div id="mSub-info" class="subtab-animate hidden space-y-2.5">
-                            <div id="infographicsContainer" class="grid grid-cols-2 gap-2.5"></div>
+                            <div id="infographicsContainer" class="grid grid-cols-2 gap-2.5">
+                                <div class="skeleton-card h-28 w-full"></div>
+                            </div>
                         </div>
 
                         <div id="mSub-news" class="subtab-animate hidden space-y-2.5">
@@ -3547,8 +3563,8 @@
             },
             {
                 icon: 'fa-lock',
-                title: 'قفل PIN کارتابل، تقویم مواعد و PWA',
-                desc: 'یادداشت‌های پرونده را با رمز ۴ رقمی قفل کنید، مواعد دادرسی را در تقویم کارتابل دنبال کنید و سامانه را روی صفحه اصلی نصب نمایید.'
+                title: 'قفل PIN کارتابل، ماسک حریم خصوصی و PWA',
+                desc: 'یادداشت‌های پرونده را با رمز ۴ رقمی قفل کنید، داده‌های حساس را در خروجی ماسک نمایید و سامانه را روی صفحه اصلی نصب کنید.'
             }
         ];
         let currentOnboardStep = 0;
@@ -6685,6 +6701,7 @@
         window.exportResultToCard = async function(title, bodyText) {
             const shareBox = document.getElementById('shareRenderBox');
             if (!shareBox) return;
+            const masked = document.body.classList.contains('privacy-mask');
             shareBox.innerHTML = `
                 <div style="background:#070b09;color:#f1efe9;padding:28px;border-radius:28px;border:2px solid #0d5c3a;font-family:'Vazirmatn FD',sans-serif;direction:rtl;text-align:right;">
                     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(94,234,212,0.2);padding-bottom:14px;margin-bottom:16px;">
@@ -6692,7 +6709,7 @@
                         <div style="width:44px;height:44px;border:1px solid #a47e4f;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#5eead4;font-size:20px;">⚖</div>
                     </div>
                     <div style="font-weight:800;font-size:13px;color:#c4a071;margin-bottom:12px;">${escapeHTML(title)}</div>
-                    <div style="font-size:12px;line-height:2.2;color:#f1efe9;white-space:pre-wrap;background:rgba(255,255,255,0.03);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);">${escapeHTML(bodyText)}</div>
+                    <div style="font-size:12px;line-height:2.2;color:#f1efe9;white-space:pre-wrap;background:rgba(255,255,255,0.03);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);${masked ? 'filter:blur(6px);' : ''}">${escapeHTML(bodyText)}</div>
                 </div>
             `;
             window.showToast('در حال صدور کارت تصویری...');
@@ -6707,7 +6724,7 @@
             } catch (e) { window.showToast('خطا در صدور کارت تصویری', 'error'); }
         };
 
-        /* ۱۷. تنظیمات تم، تاریخ، هوا، حالت ارائه، Escape و راه‌اندازی نهایی */
+        /* ۱۷. تنظیمات تم، تاریخ، هوا، ماسک حریم خصوصی، حالت ارائه، Escape و راه‌اندازی نهایی */
         function syncTelegramChromeColors() {
             if (!tg) return;
             const isDark = document.documentElement.classList.contains('dark') || document.body.classList.contains('oled-mode');
@@ -6724,6 +6741,10 @@
         window.togglePresentationMode = function() {
             const active = document.body.classList.toggle('presentation-mode');
             window.showToast(active ? 'حالت ارائه فعال شد (ESC برای خروج)' : 'حالت ارائه غیرفعال شد');
+        };
+        window.togglePrivacyMask = function() {
+            const active = document.body.classList.toggle('privacy-mask');
+            window.showToast(active ? 'ماسک حریم خصوصی فعال شد' : 'ماسک حریم خصوصی غیرفعال شد');
         };
 
         let currentAppFontSize = 13.5;
